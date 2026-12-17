@@ -225,7 +225,7 @@ def apply_action(s, x):
 def app_for(root=None):
     app = FastAPI(
         title="网络问辩 · 学生模拟答辩",
-        version="2.2.0",
+        version="2.2.1",
         docs_url=None,
         redoc_url=None,
         openapi_url=None,

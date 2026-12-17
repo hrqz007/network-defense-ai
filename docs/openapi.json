@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "网络问辩 · Network Defense AI",
-    "version": "2.2.0",
+    "version": "2.2.1",
     "description": "使用同源会话 Cookie，写请求携带 X-NDA 值 1。演示与正式环境严格分库。"
   },
   "paths": {

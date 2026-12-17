@@ -23,7 +23,7 @@ async def lifespan(app):
 
 app = FastAPI(
     title="网络问辩 · Network Defense AI",
-    version="2.2.0",
+    version="2.2.1",
     lifespan=lifespan,
     docs_url="/api/docs" if DEMO else None,
     redoc_url=None,
