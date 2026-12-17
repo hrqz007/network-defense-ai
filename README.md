@@ -5,19 +5,32 @@
 
 **在自己的电脑上练习计算机网络项目答辩。** 带上一份设计方案、一张 Packet Tracer 拓扑截图，或让 AI 出一个新项目。模拟甲方会结合你的设计逐轮提问，听完回答再决定追问、核算参数或转到下一个考察点。课堂正式答辩和评分由教师组织。
 
-## 2.1.0 两种使用方式
+## 下载 v2.1.0
 
-- **在线预答辩**　双击根目录的 [启动在线预答辩演示.bat](启动在线预答辩演示.bat)，分别在普通窗口和隐私窗口体验教师、学生。教师可按班导入账号、设置有效期、指定练习范围或对每份作品人工提问并点评。学生可随时自选范围练习。正式部署请读[在线预答辩和智能体](docs/在线预答辩和智能体.md)。
-- **学生便携版**　解压 2.1.0 的学生包，在自己的电脑上打开。两个版本共用[53 个知识点、示范作答与验证方法](docs/课程知识点与参考回答.md)和按题隔离的记忆。便携版不要求课程账号，不自动同步到在线版。
-- **长对话验证**　运行 `python scripts/check_agent_memory.py` 可复现 60 轮模拟对话的长度对比、第 26 轮参数召回及纠错测试。[结果文件](docs/智能体记忆验证.json)使用合成数据。
+| 使用场景 | 下载 | 入门 |
+|---|---|---|
+| 学生在自己的电脑上练习 | **[学生便携版 · Windows x64](https://github.com/hrqz007/network-defense-ai/releases/download/v2.1.0/NetworkDefenseAI-v2.1.0-Windows-x64.zip)** | 完整解压后双击“启动网络问辩.bat”。无需课程账号，记录保存在本机。[学生指南](docs/手册/00%20学生模拟答辩使用指南.pdf) |
+| 教师组织在线预答辩，或学校自行部署 | **[在线部署版 · 含完整源码和已构建的网页](https://github.com/hrqz007/network-defense-ai/releases/download/v2.1.0/NetworkDefenseAI-v2.1.0-Online-Source.zip)** | Windows 本机演示可双击“启动在线预答辩演示.bat”。首次运行需 Python 3.12 或 uv。正式部署请看[部署说明](docs/在线预答辩和智能体.md) |
 
-以下公开下载链接对应旧版 2.0.2。运行本版功能请使用 2.1.0 软件包或该版本源码。
+[版本说明](https://github.com/hrqz007/network-defense-ai/releases/tag/v2.1.0)　·　[SHA-256 校验值](https://github.com/hrqz007/network-defense-ai/releases/download/v2.1.0/SHA256SUMS.txt)　·　[53 个知识点与参考回答](docs/课程知识点与参考回答.md)
 
-**[下载旧版 Windows x64 便携版](https://github.com/hrqz007/network-defense-ai/releases/download/v2.0.2/NetworkDefenseAI-v2.0.2-Windows-x64.zip)**　·　[学生使用指南](docs/手册/00%20学生模拟答辩使用指南.pdf)　·　[版本与校验值](https://github.com/hrqz007/network-defense-ai/releases/latest)
+两个版本共用课程索引、选题和分层记忆，练习记录各自保存。在线版部署后，学生用教师分配的账号访问学校的网址，无需下载服务器软件。
+
+## 在线预答辩
+
+教师在“课程与任务”里按班[导入账号](demo/在线账号模板.csv)。学生账号从创建时起默认有效 150 天，教师可为个人或全班调整。学生可以自选范围，也可以完成教师指定知识点和轮数的练习。
+
+人工预答辩中，学生先交作品，教师按作品逐题提问。学生可使用个人 AI 讨论，再独立提交回答。教师可以逐题点评、退回补充或发布最终点评。私人讨论和草稿不会随回答提交。个人密钥由课程服务器转发给选定的服务商，应用不会将密钥写入数据库。
+
+![在线预答辩演示，左侧查看教师问题与考察范围，右侧讨论并独立作答](docs/images/pre-defense.png)
+
+本机演示可用普通窗口和隐私窗口分别登录教师与学生。正式环境请使用独立数据库和 HTTPS。详见[操作流程与智能体设计](docs/在线预答辩和智能体.md)。
+
+## 学生便携版
 
 ![网络问辩首页，支持 AI 出项目、方案答辩和拓扑图答辩](docs/images/practice.png)
 
-## 第一次练习
+### 第一次练习
 
 1. 解压完整的 Windows 便携包，双击 **启动网络问辩.bat**，保留启动窗口。无需另装 Python、Node.js 或本地模型。
 2. 打开右上角 **AI 设置**，选择服务商，粘贴自己的 API Key 并保存。没有密钥时可点击 **免密钥体验示例流程**。示例使用固定规则，不能读图。
@@ -71,6 +84,7 @@ npm.cmd --prefix frontend run build:all
 
 ### 代码与测试
 
+- 运行 `python scripts/check_agent_memory.py` 可复现 60 轮合成对话的长度对比、第 26 轮参数召回和纠错测试。[查看验证结果](docs/智能体记忆验证.json)。
 - [智能体流程](docs/学生智能体.md) 说明阶段调度、工具核算和断点恢复。[调度器](app/coach.py) 决定当前考察点，[提问校验](app/questioning.py) 处理引用与异常返回，[服务商模块](app/providers.py) 提供预设。
 - [提示词和结构约束](docs/学生版提示词和响应约束.json) 与 [OpenAPI](docs/学生版接口.json) 由 `scripts/export_studio.py` 导出。页面从 `frontend/src/practice.tsx` 进入。
 - 在虚拟环境执行 `python -m pytest -q`。测试使用临时目录、虚构材料和模拟响应，无需 API Key。可选浏览器测试需要 Playwright、Chromium 和 httpx，执行 `python tests/browser_practice.py`。
