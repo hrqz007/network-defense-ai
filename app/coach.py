@@ -9,7 +9,7 @@ from . import questioning, syllabus, tutor
 from .catalog import RUBRIC, ROLES, LABS
 from .math_tools import Calculation, compute
 
-VERSION = "practice-2.1.0"
+VERSION = "practice-2.2.0"
 PARTS = ["明确需求", "拓扑与路径", "技术取舍", "模拟变更", "实验验证"]
 MODE = {"generate": "AI 出项目", "document": "方案答辩", "image": "拓扑图答辩"}
 NODES = {
@@ -246,6 +246,8 @@ def prepare(s):
             image_count=len(s["images"]),
         )
     context = project_context(s)
+    if node == "diagnose":
+        context["lab_checks"] = syllabus.lab_checks(s)
     if node == "ask":
         context["project"] = s["project"] | {
             "facts": [f | {"ref": i} for i, f in enumerate(s["project"]["facts"], 1)]
@@ -337,7 +339,7 @@ def use_outline(s, reason):
     meta = next_question(s)
     out = Question.model_validate(
         syllabus.local_question(s, meta)
-        if s.get("scope")
+        if s.get("scope") or meta["lesson"] in syllabus.REPORTS
         else questioning.outline_question(s, meta)
     ).model_dump()
     s["events"].append(
@@ -400,7 +402,9 @@ async def advance(s, checkpoint, invoke):
                 checkpoint(s)
                 continue
         else:
-            if op == "ask" and s.get("scope"):
+            if op == "ask" and (
+                s.get("scope") or payload["lesson"] in syllabus.REPORTS
+            ):
                 out = syllabus.local_question(s, next_question(s))
             else:
                 try:

@@ -1,7 +1,16 @@
 name: network-defense-ai
+x-logging: &bounded-logs
+  driver: local
+  options:
+    max-size: "10m"
+    max-file: "3"
 services:
   db:
     image: postgres:15-bookworm
+    cpus: "${NDA_DB_CPUS:-0.20}"
+    mem_limit: "${NDA_DB_MEMORY:-448m}"
+    logging: *bounded-logs
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "work_mem=2MB", "-c", "maintenance_work_mem=32MB", "-c", "max_connections=40"]
     restart: unless-stopped
     environment:
       POSTGRES_USER: nda
@@ -16,6 +25,9 @@ services:
       timeout: 4s
   web:
     build: .
+    cpus: "${NDA_WEB_CPUS:-0.40}"
+    mem_limit: "${NDA_WEB_MEMORY:-768m}"
+    logging: *bounded-logs
     restart: unless-stopped
     depends_on:
       db:
@@ -29,7 +41,7 @@ services:
       NDA_MASTER_KEY: ${NDA_MASTER_KEY:?configure encryption key}
       NDA_ALLOWED_HOSTS: ${NDA_ALLOWED_HOSTS:-api.deepseek.com,dashscope.aliyuncs.com,api.moonshot.cn,api.openai.com}
       NDA_HTTPS: "1"
-      NDA_PARALLEL: ${NDA_PARALLEL:-6}
+      NDA_PARALLEL: ${NDA_PARALLEL:-2}
     volumes:
       - uploads:/srv/storage
 volumes:

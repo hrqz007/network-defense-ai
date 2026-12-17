@@ -154,7 +154,7 @@ def example(op, p, s):
             verdict="示例练习仅按材料关键词组织问题，设计合理性请结合实测核对。",
             strengths=[],
             risks=[g[0]],
-            tests=[g[2]],
+            tests=[c["verify"] for c in p.get("lab_checks", [])] or [g[2]],
             topics=[guide["goal"], g[1], guide["knowledge"], "分析单一条件变化", g[2]],
             tools=[],
         )
@@ -234,7 +234,7 @@ def example(op, p, s):
             comment=comment,
             gap=(
                 CARDS[t["lesson"]]["verify"]
-                if s.get("scope")
+                if s.get("scope") or t.get("lesson", "").startswith("R")
                 else g[min(t["index"], 2)]
             ),
             action="追问" if need else "推进",

@@ -231,7 +231,7 @@ def test_free_and_teacher_ranges_and_portability(client, tmp_path, monkeypatch):
     login(c, "student2")
     desktop = local(tmp_path)
     desk = req(c, "GET", "prep/desk")
-    assert len(desk["curriculum"]["catalog"]) == 53
+    assert len(desk["curriculum"]["catalog"]) == 80
     assert desk["curriculum"] == req(desktop, "GET", "studio")["curriculum"]
     args = dict(
         mode="document",
@@ -274,6 +274,89 @@ def test_free_and_teacher_ranges_and_portability(client, tmp_path, monkeypatch):
     assert len(work["answers"]) == 3 and "discussions" not in work
     req(c, "POST", path + "/submit", 409)
     assert req(t, "GET", "prep/works/" + work["id"])["status"] == "submitted"
+
+
+def test_private_picture_and_small_draft(client, monkeypatch):
+    import base64
+    from sqlalchemy import event
+    from app.db import engine
+
+    c, other, teacher = [client_for(client) for _ in range(3)]
+    login(c, "student2")
+    login(other, "student1")
+    task_id = assignment(teacher, "scoped")
+    raw = topology()
+    img = "data:image/png;base64," + base64.b64encode(raw).decode()
+    seen = []
+
+    async def model(key, system, user, pictures):
+        seen.append((module(system), pictures))
+        return await fake(key, system, user, pictures)
+
+    monkeypatch.setattr(providers, "complete", model)
+    run = req(
+        c,
+        "POST",
+        "prep/runs",
+        json=dict(
+            online=True,
+            consent=True,
+            provider="deepseek",
+            mode="image",
+            images=[img],
+            assignment=task_id,
+            scope=["5-3", "5-4"],
+            limit=3,
+        ),
+    )
+    path = "prep/runs/" + run["id"]
+    url = "/api/" + path + "/images/0"
+    assert run["images"] == [url] and img not in json.dumps(run)
+    out = c.get(url)
+    assert out.content == raw and out.headers["content-type"] == "image/png"
+    assert "private" in out.headers["cache-control"]
+    conditional = {"If-None-Match": out.headers["etag"]}
+    cached = c.get(url, headers=conditional)
+    assert cached.status_code == 304 and not cached.content
+    assert other.get(url, headers=conditional).status_code == 404
+    assert teacher.get(url, headers=conditional).status_code == 403
+    assert client_for(c).get(url, headers=conditional).status_code == 401
+    assert c.get(url[:-1] + "1").status_code == 404
+    # Old rows have the picture array but no count in the state.
+    with Session() as db:
+        row = db.get(PersonalRun, run["id"])
+        row.content = {k: v for k, v in row.content.items() if k != "image_count"}
+        db.commit()
+    assert req(c, "GET", path)["images"] == [url]
+    r = req(c, "POST", path + "/continue", json={"key": "example-personal"})
+    assert r["images"] == [url] and img not in json.dumps(r)
+    assert seen[0] == ("image", [img]) and not any(p for _, p in seen[1:])
+    queries = []
+
+    def capture(conn, cursor, statement, *args):
+        queries.append(statement.lower())
+
+    event.listen(engine, "before_cursor_execute", capture)
+    try:
+        ack = c.post(
+            "/api/" + path + "/action", json=dict(kind="draft", turn=1, text="先看上联")
+        )
+        assert ack.json() == {"saved": True, "turn": 1} and len(ack.content) < 32
+        assert req(c, "GET", path)["draft"] == "先看上联"
+        r = req(
+            c,
+            "POST",
+            path + "/action",
+            json=dict(kind="answer", turn=1, text="需要验证上联故障时的路径。"),
+        )
+        assert r["images"] == [url] and img not in json.dumps(r)
+        req(c, "POST", path + "/continue", json={"key": "example-personal"})
+        assert not any("pictures" in v for v in queries)
+    finally:
+        event.remove(engine, "before_cursor_execute", capture)
+    assert not any(p for _, p in seen[1:])
+    req(c, "DELETE", path)
+    assert c.get(url, headers=conditional).status_code == 404
 
 
 def test_scope_guard_and_memory_bound(client, monkeypatch):
@@ -351,6 +434,121 @@ def test_illustrations_only_in_reference():
         answer = syllabus.answer(key)
         assert answer["question"] == original["question"]
         assert len(answer["worked"]) >= 40
+
+
+def test_report_cards_stay_in_scope_and_keep_example_out_of_prompts():
+    from app import coach, practice, syllabus
+    from scripts.export_course import guide
+    from pathlib import Path
+
+    assert Path("docs/课程知识点与参考回答.md").read_text(encoding="utf8") == guide()
+    assert len(syllabus.REPORTS) == 27
+    for num in range(1, 10):
+        assert sum(k.startswith(f"R{num}") for k in syllabus.REPORTS) == 3
+    for k in syllabus.REPORTS:
+        c = syllabus.CARDS[k]
+        assert c["worked"] not in str(syllabus.context_card(k))
+        assert all(
+            not syllabus.contains_unselected_topic([k], c[f])
+            for f in (
+                "question",
+                "followup",
+                "verify",
+                "principle",
+                "pitfall",
+                "worked",
+            )
+        )
+        assert all(syllabus.match(c, c[f]) for f in ("question", "followup"))
+        assert syllabus.contains_unselected_topic([k], "OSPF")
+        state = practice.start_state(
+            practice.New(mode="document", online=False, text=c["name"], scope=[k]), True
+        )
+        coach.transition(
+            state,
+            "document",
+            dict(
+                title=c["name"],
+                brief="仿真",
+                facts=[dict(location="图中", detail=c["name"])],
+            ),
+        )
+        op, payload = coach.prepare(state)
+        assert op == "diagnose" and payload["lab_checks"] == [syllabus.context_card(k)]
+        state["diagnosis"] = dict(topics=["实验验证"] * 5)
+        state["node"] = "ask"
+        op, payload = coach.prepare(state)
+        assert (
+            payload["lesson"] == k and payload["course_card"]["pitfall"] == c["pitfall"]
+        )
+        asked = syllabus.local_question(state, payload)
+        assert (
+            c["question"] in syllabus.check_question(state, payload, asked)["question"]
+        )
+        coach.transition(state, "ask", asked)
+        practice.apply_action(
+            state, practice.Action(turn=1, kind="answer", text="还需要验证。")
+        )
+        op, check = coach.prepare(state)
+        assert op == "evaluate" and check["course_card"]["verify"] == c["verify"]
+        assert c["worked"] not in str(check)
+        coach.transition(
+            state,
+            "evaluate",
+            dict(
+                action="求证",
+                tools=[],
+                status="需补充",
+                comment="说明依据。",
+                gap="待验证",
+            ),
+        )
+        meta = coach.next_question(state)
+        assert (
+            meta["follow"]
+            and c["followup"] in syllabus.local_question(state, meta)["question"]
+        )
+        assert state["turns"][0]["reference"]["pitfall"] == c["pitfall"]
+    project = dict(title="无线", brief="网关冗余 HSRP 主备切换 虚拟网关", facts=[])
+    assert syllabus.lab_checks(dict(project=project))[0]["id"] == "R9a"
+    assert not syllabus.lab_checks(dict(project=project, scope=["2-1", "R1a"]))
+
+
+def test_report_lesson_matches_both_apps(client, tmp_path):
+    from app import syllabus
+
+    student = client_for(client)
+    login(student, "student3")
+    desktop = local(tmp_path)
+    args = dict(
+        mode="document",
+        text="DHCP 中继从客户端侧 SVI 转发。",
+        scope=["R8b"],
+        online=False,
+        limit=3,
+    )
+    pairs = []
+    for cl, prefix in [(student, "prep/"), (desktop, "")]:
+        path = prefix + "runs/" + req(cl, "POST", prefix + "runs", json=args)["id"]
+        first = req(cl, "POST", path + "/continue", json={})
+        q = first["turns"][0]
+        assert "reference" not in q and "pitfall" not in q and "worked" not in q
+        assert first["diagnosis"]["tests"] == [syllabus.CARDS["R8b"]["verify"]]
+        ack = req(
+            cl, "POST", path + "/action", json=dict(turn=1, kind="draft", text="补充")
+        )
+        assert ack == dict(saved=True, turn=1)
+        req(
+            cl,
+            "POST",
+            path + "/action",
+            json=dict(turn=1, kind="answer", text="不知道"),
+        )
+        nxt = req(cl, "POST", path + "/continue", json={})
+        assert nxt["turns"][0]["reference"]["worked"] == syllabus.CARDS["R8b"]["worked"]
+        assert nxt["turns"][0]["reference"]["followup"] in nxt["turns"][1]["question"]
+        pairs.append(nxt["turns"])
+    assert pairs[0] == pairs[1]
 
 
 def test_synthetic_recall_and_correction():

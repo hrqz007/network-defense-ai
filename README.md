@@ -5,16 +5,22 @@
 
 **在自己的电脑上练习计算机网络项目答辩。** 带上一份设计方案、一张 Packet Tracer 拓扑截图，或让 AI 出一个新项目。模拟甲方会结合你的设计逐轮提问，听完回答再决定追问、核算参数或转到下一个考察点。课堂正式答辩和评分由教师组织。
 
-## 下载 v2.1.0
+## 下载 v2.2.0
 
 | 使用场景 | 下载 | 入门 |
 |---|---|---|
-| 学生在自己的电脑上练习 | **[学生便携版 · Windows x64](https://github.com/hrqz007/network-defense-ai/releases/download/v2.1.0/NetworkDefenseAI-v2.1.0-Windows-x64.zip)** | 完整解压后双击“启动网络问辩.bat”。无需课程账号，记录保存在本机。[学生指南](docs/手册/00%20学生模拟答辩使用指南.pdf) |
-| 教师组织在线预答辩，或学校自行部署 | **[在线部署版 · 含完整源码和已构建的网页](https://github.com/hrqz007/network-defense-ai/releases/download/v2.1.0/NetworkDefenseAI-v2.1.0-Online-Source.zip)** | Windows 本机演示可双击“启动在线预答辩演示.bat”。首次运行需 Python 3.12 或 uv。正式部署请看[部署说明](docs/在线预答辩和智能体.md) |
+| 学生在自己的电脑上练习 | **[学生便携版 · Windows x64](https://github.com/hrqz007/network-defense-ai/releases/download/v2.2.0/NetworkDefenseAI-v2.2.0-Windows-x64.zip)** | 完整解压后双击“启动网络问辩.bat”。无需课程账号，记录保存在本机。[学生指南](docs/手册/00%20学生模拟答辩使用指南.pdf) |
+| 教师组织在线预答辩，或学校自行部署 | **[在线部署版 · 含完整源码和已构建的网页](https://github.com/hrqz007/network-defense-ai/releases/download/v2.2.0/NetworkDefenseAI-v2.2.0-Online-Source.zip)** | Windows 本机演示可双击“启动在线预答辩演示.bat”。首次运行需 Python 3.12 或 uv。正式部署请看[部署说明](docs/在线预答辩和智能体.md) |
 
-[版本说明](https://github.com/hrqz007/network-defense-ai/releases/tag/v2.1.0)　·　[SHA-256 校验值](https://github.com/hrqz007/network-defense-ai/releases/download/v2.1.0/SHA256SUMS.txt)　·　[53 个知识点与参考回答](docs/课程知识点与参考回答.md)
+[版本说明](https://github.com/hrqz007/network-defense-ai/releases/tag/v2.2.0)　·　[SHA-256 校验值](https://github.com/hrqz007/network-defense-ai/releases/download/v2.2.0/SHA256SUMS.txt)　·　[80 个知识点与参考回答](docs/课程知识点与参考回答.md)
 
 两个版本共用课程索引、选题和分层记忆，练习记录各自保存。在线版部署后，学生用教师分配的账号访问学校的网址，无需下载服务器软件。
+
+## 用实验报告练习
+
+在“考察范围”点 **实验报告专题** 可选择全部 27 个知识点。练习单次实验时，先清空已选项，按章节选择“实验8 · VLAN 与链路聚合”，点“全选当前”再确认。学生和教师都能这样操作。
+
+例如选择 **R8b**，以“有线终端有租约，无线终端一直等不到地址”为现象。先解释哪台设备负责分配地址，再沿请求与回复路径找证据。智能体可根据解释继续追问中继地址和地址池的关系。反馈中可查看常见误区、验证方法和同类示范作答。教室模拟会在复盘时统一显示参考回答。
 
 ## 在线预答辩
 

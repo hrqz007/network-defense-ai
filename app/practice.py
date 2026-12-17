@@ -44,7 +44,7 @@ class Config(Input):
 
 
 class New(Input):
-    scope: list[str] = Field(default_factory=list, max_length=80)
+    scope: list[str] = Field(default_factory=list, max_length=len(syllabus.CARDS))
     mode: Literal["generate", "document", "image"]
     topic: str = Field(default="", max_length=180)
     text: str = Field(default="", max_length=32000)
@@ -76,7 +76,6 @@ def read_material(file, mode):
         ),
         "请选择对应格式。Packet Tracer 工程请先截图。",
     )
-    b = file.file.read(25_000_001)
     previews = []
 
     def save(raw, where):
@@ -92,6 +91,7 @@ def read_material(file, mode):
 
     try:
         with parser_lock:
+            b = file.file.read(25_000_001)
             blocks = extract(
                 "material." + ("png" if ext == "webp" else ext),
                 b,
@@ -225,7 +225,7 @@ def apply_action(s, x):
 def app_for(root=None):
     app = FastAPI(
         title="网络问辩 · 学生模拟答辩",
-        version="2.1.0",
+        version="2.2.0",
         docs_url=None,
         redoc_url=None,
         openapi_url=None,
@@ -415,9 +415,11 @@ def app_for(root=None):
     @app.post("/api/runs/{uid}/action")
     def action(uid: str, x: Action):
         with exclusive(uid):
-            s = store.read(uid)
+            s = store.read(uid, pictures=x.kind != "draft")
             apply_action(s, x)
             store.save(s)
+            if x.kind == "draft":
+                return {"saved": True, "turn": x.turn}
             return tutor.window(s)
 
     @app.post("/api/runs/{uid}/talk")

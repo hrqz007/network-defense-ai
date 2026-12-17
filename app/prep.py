@@ -5,7 +5,8 @@ import base64
 import os
 from sqlalchemy.orm.attributes import flag_modified
 
-from fastapi import APIRouter, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Form, HTTPException, Request, Response, UploadFile
+from sqlalchemy import func, select
 from fastapi.responses import FileResponse
 from pydantic import Field, SecretStr
 from sqlalchemy.orm import defer
@@ -45,7 +46,7 @@ class AssignmentIn(Input):
     group_id: str
     mode: Literal["manual", "scoped"]
     instructions: str = Field(max_length=1500, default="")
-    scope: list[str] = Field(min_length=1, max_length=60)
+    scope: list[str] = Field(min_length=1, max_length=len(syllabus.CARDS))
     rounds: Literal[3, 5, 8, 10] = 5
 
 
@@ -100,7 +101,8 @@ def profile(x):
 
 
 def get_task(s, u, id, write=False):
-    row = get(s, PrepTask, id)
+    row = s.get(PrepTask, id, populate_existing=write)
+    check(row, "记录不存在", 404)
     group(s, u, row.group_id, write=u.role == "teacher")
     if write:
         check(row.active, "教师已暂停任务，当前仅供查阅。", 409)
@@ -377,20 +379,25 @@ async def discuss(i: str, idx: int, x: Talk, u=AUTH, s=DB):
     check(x.message.turn == idx + 1)
     q = w.questions[idx]
     keys = t.scope
-    pics = []
+    picture_path = None
     if x.message.picture:
         a = file_for(s, w, x.message.picture, True)
         require((FILES / a.id).stat().st_size <= 8_000_000, "预览图过大。")
-        pics = [
-            "data:image/png;base64,"
-            + base64.b64encode((FILES / a.id).read_bytes()).decode()
-        ]
+        picture_path = FILES / a.id
     key = profile(x)
     existing = row.memory if row else {}
     version = row.revision if row else 0
     s.commit()
     with exclusive("prep-model-" + u.id):
         async with slots:
+            pics = (
+                [
+                    "data:image/png;base64,"
+                    + base64.b64encode(picture_path.read_bytes()).decode()
+                ]
+                if picture_path
+                else []
+            )
             updated = await tutor.respond(
                 existing,
                 x.message,
@@ -425,15 +432,29 @@ def material(file: UploadFile, mode: str = Form(), u=AUTH):
 
 def private_run(s, u, i, write=False):
     role(u, "student")
-    row = get(s, PersonalRun, i)
+    row = s.get(PersonalRun, i, options=[defer(PersonalRun.pictures, raiseload=True)])
+    check(row, "记录不存在", 404)
     check(row.student == u.id)
     if row.assignment and write:
         get_task(s, u, row.assignment, True)
     return row
 
 
-def full(row):
-    return row.content | dict(images=row.pictures)
+def full(s, row):
+    # Older sessions did not store a count. Both supported databases can count
+    # a JSON array without sending its base64 contents to the web process.
+    count = row.content.get("image_count")
+    if count is None:
+        count = s.scalar(
+            select(func.json_array_length(PersonalRun.pictures)).where(
+                PersonalRun.id == row.id
+            )
+        )
+    return row.content | dict(image_count=count, images=image_urls(row.id, count))
+
+
+def image_urls(run, count):
+    return [f"/api/prep/runs/{run}/images/{n}" for n in range(count)]
 
 
 def store_run(s, row, state):
@@ -485,13 +506,46 @@ def begin(x: Begin, u=AUTH, s=DB):
         pictures=state["images"],
     )
     s.add(row)
+    state["image_count"] = len(state["images"])
+    state["images"] = image_urls(row.id, state["image_count"])
     store_run(s, row, state)
     return tutor.window(state)
 
 
+@router.get("/runs/{i}/images/{index}")
+def preview(i: str, index: int, request: Request, u=AUTH, s=DB):
+    role(u, "student")
+    check(0 <= index < 3, "图片不存在", 404)
+    # Images are immutable. Authorise even a cached preview before a 304.
+    count = s.scalar(
+        select(
+            func.coalesce(
+                PersonalRun.content["image_count"].as_integer(),
+                func.json_array_length(PersonalRun.pictures),
+            )
+        ).where(PersonalRun.id == i, PersonalRun.student == u.id)
+    )
+    check(count is not None and index < count, "图片不存在", 404)
+    etag = f'"{i}-{index}"'
+    headers = {"Cache-Control": "private, no-cache, must-revalidate", "ETag": etag}
+    if request.headers.get("if-none-match") == etag:
+        return Response(status_code=304, headers=headers)
+    value = s.scalar(
+        select(PersonalRun.pictures[index].as_string()).where(
+            PersonalRun.id == i, PersonalRun.student == u.id
+        )
+    )
+    check(value, "图片不存在", 404)
+    return Response(
+        base64.b64decode(value.partition(",")[2]),
+        media_type="image/png",
+        headers=headers,
+    )
+
+
 @router.get("/runs/{i}")
 def read_run(i: str, u=AUTH, s=DB):
-    return tutor.window(full(private_run(s, u, i)))
+    return tutor.window(full(s, private_run(s, u, i)))
 
 
 @router.delete("/runs/{i}")
@@ -507,11 +561,13 @@ def delete_run(i: str, u=AUTH, s=DB):
 def action(i: str, x: practice.Action, u=AUTH, s=DB):
     with exclusive("prep-run-" + i):
         row = private_run(s, u, i, True)
-        state = full(row)
+        state = full(s, row)
         if row.assignment and (x.finish or x.kind == "finish"):
             raise HTTPException(422, "请按老师指定的轮数完成练习。")
         practice.apply_action(state, x)
         store_run(s, row, state)
+        if x.kind == "draft":
+            return {"saved": True, "turn": x.turn}
         return tutor.window(state)
 
 
@@ -525,11 +581,19 @@ def binding(state, x):
 async def advance(i: str, x: Provider, u=AUTH, s=DB):
     with exclusive("prep-run-" + i), exclusive("prep-model-" + u.id):
         row = private_run(s, u, i, True)
-        state = full(row)
+        state = full(s, row)
         if state["node"] in ("done", "ready"):
             return tutor.window(state)
         key = binding(state, x)
         s.commit()
+
+        def recheck():
+            # Recheck account and task after a queue wait or a model call. Expiring
+            # the entire session would reload the large immutable picture column.
+            s.refresh(u)
+            check_account(u)
+            if row.assignment:
+                get_task(s, u, row.assignment, True)
 
         async def invoke(a, b, c):
             check(
@@ -538,14 +602,21 @@ async def advance(i: str, x: Provider, u=AUTH, s=DB):
                 409,
             )
             async with slots:
+                recheck()
+                if c:
+                    # Wait for a model slot before loading the pictures. Never put
+                    # base64 in the public state or hold a connection across I/O.
+                    c = s.scalar(
+                        select(PersonalRun.pictures).where(
+                            PersonalRun.id == i, PersonalRun.student == u.id
+                        )
+                    )
+                    check(c, "练习图片已删除", 404)
+                s.commit()
                 return await providers.complete(key, a, b, c)
 
         def checkpoint(v):
-            s.refresh(u)
-            check_account(u)
-            if row.assignment:
-                s.expire_all()
-                get_task(s, u, row.assignment, True)
+            recheck()
             store_run(s, row, v)
 
         state["error"] = ""
@@ -563,7 +634,7 @@ async def advance(i: str, x: Provider, u=AUTH, s=DB):
 async def private_chat(i: str, x: Talk, u=AUTH, s=DB):
     with exclusive("prep-run-" + i), exclusive("prep-model-" + u.id):
         row = private_run(s, u, i, True)
-        state = full(row)
+        state = full(s, row)
         key = binding(state, x)
         s.commit()
         async with slots:
@@ -582,7 +653,7 @@ async def private_chat(i: str, x: Talk, u=AUTH, s=DB):
 def clear_chat(i: str, turn: int, u=AUTH, s=DB):
     with exclusive("prep-run-" + i):
         row = private_run(s, u, i)
-        state = full(row)
+        state = full(s, row)
         state.get("discussions", {}).pop(str(turn), None)
         store_run(s, row, state)
         return {}

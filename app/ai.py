@@ -20,7 +20,7 @@ from .math_tools import compute
 from .mock_service import mock
 from .prompts import GENERAL, PROMPTS, SCHEMAS, VERSION, Calculation, Strict
 
-MAX_PARALLEL = max(1, min(16, int(os.getenv("NDA_PARALLEL", "6"))))
+MAX_PARALLEL = max(1, min(16, int(os.getenv("NDA_PARALLEL", "6" if DEMO else "2"))))
 slots = asyncio.Semaphore(MAX_PARALLEL)
 stats = {"running": 0, "waiting": 0, "peak": 0}
 

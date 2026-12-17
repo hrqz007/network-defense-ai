@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "网络问辩 · Network Defense AI",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "description": "使用同源会话 Cookie，写请求携带 X-NDA 值 1。演示与正式环境严格分库。"
   },
   "paths": {
@@ -2737,6 +2737,52 @@
         ]
       }
     },
+    "/api/prep/runs/{i}/images/{index}": {
+      "get": {
+        "summary": "Preview",
+        "operationId": "preview_api_prep_runs__i__images__index__get",
+        "parameters": [
+          {
+            "name": "i",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "I"
+            }
+          },
+          {
+            "name": "index",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Index"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/prep/runs/{i}": {
       "get": {
         "summary": "Read Run",
@@ -3284,7 +3330,7 @@
               "type": "string"
             },
             "type": "array",
-            "maxItems": 60,
+            "maxItems": 80,
             "minItems": 1,
             "title": "Scope"
           },

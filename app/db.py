@@ -45,8 +45,8 @@ SQLITE = URL.startswith("sqlite")
 engine = create_engine(
     URL,
     pool_pre_ping=True,
-    pool_size=12,
-    max_overflow=24,
+    pool_size=12 if DEMO else 5,
+    max_overflow=24 if DEMO else 7,
     pool_timeout=60,
     connect_args={"check_same_thread": False, "timeout": 45} if SQLITE else {},
 )

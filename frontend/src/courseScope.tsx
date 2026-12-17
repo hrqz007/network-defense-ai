@@ -108,7 +108,7 @@ export function ScopePicker({
               </div>
               <div className="scopeFilters">
                 <input
-                  placeholder="搜索 VLAN、DHCP、测试…"
+                  placeholder="搜索实验7、VLAN、DHCP…"
                   aria-label="搜索知识点"
                   value={filter}
                   onChange={(e) => search(e.target.value)}
@@ -201,6 +201,16 @@ export function Reference({ value: v }: any) {
       <p>
         <b>验证方法</b>　{v.verify}
       </p>
+      {v.pitfall && (
+        <p>
+          <b>常见误区</b>　{v.pitfall}
+        </p>
+      )}
+      {v.followup && (
+        <p>
+          <b>延伸追问</b>　{v.followup}
+        </p>
+      )}
       {v.worked && (
         <details className="courseExample">
           <summary>同类例题　·　{v.question}</summary>

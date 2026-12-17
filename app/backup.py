@@ -70,7 +70,8 @@ def backup():
                     continue
                 key = db.name if f == db else "files/" + f.name
                 z.write(f, key)
-                manifest[key] = hashlib.sha256(f.read_bytes()).hexdigest()
+                with f.open("rb") as source:
+                    manifest[key] = hashlib.file_digest(source, "sha256").hexdigest()
             z.writestr("manifest.json", json.dumps(dict(mode=MODE, hashes=manifest)))
     return dest.name
 
@@ -86,11 +87,11 @@ def restore(path, target):
         if MODE != info["mode"]:
             raise ValueError("演示和正式环境不匹配")
         for key, sha in info["hashes"].items():
-            if (
-                not re.fullmatch(r"defense\.db|pg\.dump|files/[0-9a-f]{32}", key)
-                or hashlib.sha256(z.read(key)).hexdigest() != sha
-            ):
+            if not re.fullmatch(r"defense\.db|pg\.dump|files/[0-9a-f]{32}", key):
                 raise ValueError("归档校验未通过")
+            with z.open(key) as source:
+                if hashlib.file_digest(source, "sha256").hexdigest() != sha:
+                    raise ValueError("归档校验未通过")
         if not (("defense.db" in info["hashes"]) ^ ("pg.dump" in info["hashes"])):
             raise ValueError("数据库内容不完整")
         root.mkdir(parents=True)

@@ -1,3 +1,4 @@
+import asyncio
 import os
 from contextlib import asynccontextmanager
 
@@ -16,12 +17,13 @@ from .init import initialize
 @asynccontextmanager
 async def lifespan(app):
     initialize()
+    app.state.upload_gate = asyncio.Semaphore(1)
     yield
 
 
 app = FastAPI(
     title="网络问辩 · Network Defense AI",
-    version="2.1.0",
+    version="2.2.0",
     lifespan=lifespan,
     docs_url="/api/docs" if DEMO else None,
     redoc_url=None,
@@ -55,12 +57,21 @@ async def protect(req: Request, call_next):
         return JSONResponse({"detail": "请求来源未验证"}, 403)
     if int(req.headers.get("content-length", "0") or 0) > 53000000:
         return JSONResponse({"detail": "请求体过大"}, 413)
-    res = await call_next(req)
+    # Queue large bodies before multipart parsing or JSON decoding, not after.
+    large = req.method == "POST" and (
+        "multipart/form-data" in req.headers.get("content-type", "").lower()
+        or req.url.path.rstrip("/") == "/api/prep/runs"
+    )
+    if large:
+        async with app.state.upload_gate:
+            res = await call_next(req)
+    else:
+        res = await call_next(req)
     res.headers["X-Content-Type-Options"] = "nosniff"
     res.headers["Referrer-Policy"] = "no-referrer"
     res.headers["X-Frame-Options"] = "DENY"
     if req.url.path.startswith("/api") or req.url.path == "/":
-        res.headers["Cache-Control"] = "no-store"
+        res.headers.setdefault("Cache-Control", "no-store")
     if not req.url.path.startswith("/api/docs"):
         res.headers["Content-Security-Policy"] = (
             "default-src 'self'; object-src 'none'; frame-ancestors 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'"

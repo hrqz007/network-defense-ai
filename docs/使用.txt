@@ -66,7 +66,7 @@ Windows 本地体验与多人教学使用独立配置。双击启动脚本总是
 |NDA_ADMIN_PASSWORD|首次创建 admin 的随机密码。首次登录立即更新。正式库不自动生成演示班或学生。
 |NDA_MASTER_KEY|模型密钥加密与解密所需的独立密钥，遗失后须重新录入模型密钥。
 |NDA_DATABASE_URL|Compose 内使用 PostgreSQL，数据库由独立卷保存。上传件及归档在 /srv/storage。
-|NDA_PARALLEL|默认 6。保持一个应用进程。入口反向代理请启用 HTTPS 并关闭响应缓冲，见 scripts/proxy.conf。
+|NDA_PARALLEL|正式环境默认 2，演示环境默认 6。保持一个应用进程。入口反向代理请启用 HTTPS 并关闭响应缓冲，见 scripts/proxy.conf。
 # 服务启用与恢复演练
 正式服务仅绑定宿主机回环端口。由学校 HTTPS 网关转发，检查 /api/status 中 demo 为 false。使用管理员账号创建两位教师，确认“模型与限额”仍关闭，再核对数据处理授权。
 ## 接入获准的外部模型

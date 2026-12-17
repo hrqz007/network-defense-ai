@@ -9,7 +9,9 @@ if "--serve" in sys.argv:
     import uvicorn
     from app import providers
     from app.main import app
-    from studio_fixtures import fake
+    from studio_fixtures import fake, topology
+
+    (Path(os.environ["NDA_DATA"]).parent / "topology.png").write_bytes(topology())
 
     async def chat(profile, system, user, images):
         if "课程助教" in system:
@@ -204,7 +206,10 @@ def run():
                 click(u, "全部任务")
                 click(u, "自选范围练习")
                 u.locator(".scopeBtn").click()
-                u.get_by_label("搜索知识点").fill("5-3")
+                click(u, "实验报告专题")
+                see(u, "已选 27 项")
+                click(u, "清空")
+                u.get_by_label("搜索知识点").fill("R8b")
                 u.locator(".catalogList input").first.check()
                 click(u, "确定范围")
                 click(u, "3 轮")
@@ -217,6 +222,8 @@ def run():
                 u.locator(".courseRef summary").first.click()
                 u.locator(".courseExample summary").first.click()
                 see(u, "示例中的条件只用于演示答题方法，请换成自己作品的证据。")
+                see(u, "常见误区")
+                see(u, "延伸追问")
                 snap(u, "参考回答")
                 click(u, "全部任务")
                 task(return_home(t, click), "指定范围课堂", True)
@@ -241,6 +248,23 @@ def run():
                 see(u, "继续练习")
                 click(t, "新建预答辩")
                 see(t, "发布到本班")
+                # Online image runs keep the preview behind a student-only URL.
+                click(u, "新建练习")
+                click(u, "拓扑图答辩")
+                u.locator('input[type="file"]').first.set_input_files(
+                    qa / "topology.png"
+                )
+                u.locator(".previewPic").first.wait_for()
+                click(u, "点评拓扑并开始答辩")
+                see(u, "从 PC1 访问 R1 时，SW1 负责什么？")
+                preview = u.get_by_alt_text("拓扑材料 1")
+                expect(preview).to_have_js_property("naturalWidth", 760)
+                assert preview.get_attribute("src").startswith("/api/prep/runs/")
+                with u.expect_response(lambda r: r.url.endswith("/action")) as draft:
+                    u.get_by_label("我的回答", exact=True).fill("先核对接入链路")
+                assert draft.value.json() == {"saved": True, "turn": 1}
+                expect(u.locator(".compose small")).to_contain_text("草稿已保存")
+                snap(u, "拓扑草稿")
                 print("navigation OK")
                 print("errors", errors)
                 assert not errors, errors
