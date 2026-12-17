@@ -9,6 +9,7 @@
   --line: #e0e7ef;
   --light: #f5f8fb;
   --side: 218px;
+  --credit-height: calc(33px + env(safe-area-inset-bottom, 0px));
   font-size: 14px;
   line-height: 1.65;
   font-synthesis: none;
@@ -29,6 +30,36 @@ dd {
 body {
   min-width: 320px;
 }
+
+.projectCredit {
+  display: block;
+  margin: 0;
+  padding: 7px 12px calc(7px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid #dce5eb;
+  background: #fff;
+  color: #486176;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  text-align: center;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+@media screen {
+  #root {
+    display: grid;
+    grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  #appViewport {
+    overflow: auto;
+  }
+}
+
 button,
 input,
 textarea,
@@ -380,7 +411,7 @@ header,
 .shell aside {
   width: var(--side);
   position: fixed;
-  inset: 0 auto 0 0;
+  inset: 0 auto var(--credit-height) 0;
   display: flex;
   flex-direction: column;
   overflow: auto;
@@ -917,7 +948,7 @@ details[open] summary {
 .replay .doc {
   display: flex;
   flex-direction: column;
-  height: calc(100dvh - 218px);
+  height: calc(100dvh - var(--credit-height) - 218px);
   min-height: 520px;
 }
 .docBody,
@@ -1147,7 +1178,7 @@ pre {
 }
 .login {
   background: #eef4f8;
-  min-height: 100dvh;
+  min-height: 100%;
   display: grid;
   place-items: center;
   padding: 38px 20px;
@@ -1269,7 +1300,7 @@ pre {
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 38px;
+  bottom: calc(12px + var(--credit-height));
   transform: translateX(-50%);
   z-index: 70;
   max-width: 90%;
@@ -1519,6 +1550,11 @@ pre {
   }
   .numbers {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  :root {
+    --credit-height: calc(51px + env(safe-area-inset-bottom, 0px));
   }
 }
 @media (prefers-reduced-motion: reduce) {

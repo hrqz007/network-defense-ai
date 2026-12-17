@@ -26,6 +26,8 @@ import {
   LoaderCircle,
 } from "lucide-react";
 import {
+  AppFrame,
+  scrollPageTop,
   Ctx,
   api,
   labels,
@@ -230,7 +232,7 @@ function App() {
     setState(x);
     setPage(n);
     open(false);
-    window.scrollTo(0, 0);
+    scrollPageTop();
   }
   const refresh = async () => {
     const data = await api("home");
@@ -523,4 +525,8 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  <AppFrame>
+    <App />
+  </AppFrame>,
+);

@@ -106,6 +106,17 @@ def run():
                 assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), (
                     name
                 )
+                assert p.locator("footer.projectCredit").inner_text() == (
+                    (root / "LICENSE").read_text(encoding="utf8").splitlines()[2]
+                )
+                assert p.locator("#appViewport").evaluate(
+                    """el => {
+                       const f = document.querySelector('footer.projectCredit').getBoundingClientRect();
+                       return Math.abs(f.bottom - innerHeight) < 1 &&
+                           el.getBoundingClientRect().bottom <= f.top + 1 &&
+                           el.scrollWidth <= el.clientWidth + 1;
+                    }"""
+                )
                 print("OK", name, flush=True)
 
             def task(p, name, ai=False):

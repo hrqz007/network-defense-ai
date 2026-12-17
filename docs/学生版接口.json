@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "网络问辩 · 学生模拟答辩",
-    "version": "2.2.1"
+    "version": "2.2.2"
   },
   "paths": {
     "/api/studio": {

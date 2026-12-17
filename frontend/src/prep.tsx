@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import {
   useApp,
+  scrollPageTop,
   api,
   Btn,
   Field,
@@ -641,7 +642,7 @@ function PracticeOnline({ t, d, auth, prior, back, submitted }: any) {
       : (keys: string[]) => {
           edit({ ...initial, scope: keys });
           set(null);
-          window.scrollTo(0, 0);
+          scrollPageTop();
         },
     auth,
     config: { provider: auth.provider, configured: !!auth.key },
@@ -887,7 +888,7 @@ export default function Prep() {
     pick(task?.id || "");
     put(work);
     nav(tab);
-    window.scrollTo(0, 0);
+    scrollPageTop();
   }
   const openWork = (task, v) =>
     run(async () => enter(task, await api(workPath(v.id))));
@@ -918,7 +919,7 @@ export default function Prep() {
     put(v);
     show(false);
     await refresh();
-    window.scrollTo(0, 0);
+    scrollPageTop();
   }
   function update(op, x) {
     run(

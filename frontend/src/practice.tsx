@@ -28,7 +28,7 @@ import {
   Lightbulb,
   RefreshCw,
 } from "lucide-react";
-import { api, Btn, Field, Modal, Pill } from "./core";
+import { AppFrame, scrollPageTop, api, Btn, Field, Modal, Pill } from "./core";
 import { Setup, initial } from "./setup";
 import { Room, Report, Material } from "./practiceRoom";
 import "./style.css";
@@ -331,7 +331,7 @@ function App() {
     tick(null);
     navigate(p);
     history.replaceState(null, "", location.pathname);
-    window.scrollTo(0, 0);
+    scrollPageTop();
     if (p === "history") refresh().catch((e) => err(e.message));
   }
   function select(r) {
@@ -389,7 +389,7 @@ function App() {
     await guard(async () => {
       const r = await api("runs/" + id);
       select(r);
-      window.scrollTo(0, 0);
+      scrollPageTop();
       if (r.busy) await step(r, true);
       else if (r.can_recover) {
         select(await api("runs/" + id + "/continue?recover_only=true", {}));
@@ -418,7 +418,7 @@ function App() {
       });
       saved(false);
       edit({ ...initial });
-      window.scrollTo(0, 0);
+      scrollPageTop();
       await step(r);
     });
   }
@@ -760,4 +760,8 @@ function App() {
     </div>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+createRoot(document.getElementById("root")!).render(
+  <AppFrame>
+    <App />
+  </AppFrame>,
+);

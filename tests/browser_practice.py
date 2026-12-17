@@ -133,6 +133,17 @@ def run():
                 p.wait_for_timeout(145)
                 p.screenshot(path=qa / (x + ".png"))
                 assert p.evaluate("document.body.scrollWidth<=window.innerWidth"), x
+                assert p.locator("footer.projectCredit").inner_text() == (
+                    (root / "LICENSE").read_text(encoding="utf8").splitlines()[2]
+                )
+                assert p.locator("#appViewport").evaluate(
+                    """el => {
+                       const f = document.querySelector('footer.projectCredit').getBoundingClientRect();
+                       return Math.abs(f.bottom - innerHeight) < 1 &&
+                           el.getBoundingClientRect().bottom <= f.top + 1 &&
+                           el.scrollWidth <= el.clientWidth + 1;
+                    }"""
+                )
                 print("ok", x, flush=True)
 
             def answer(txt):

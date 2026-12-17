@@ -5,14 +5,14 @@
 
 **在自己的电脑上练习计算机网络项目答辩。** 带上一份设计方案、一张 Packet Tracer 拓扑截图，或让 AI 出一个新项目。模拟甲方会结合你的设计逐轮提问，听完回答再决定追问、核算参数或转到下一个考察点。课堂正式答辩和评分由教师组织。
 
-## 下载 v2.2.1
+## 下载 v2.2.2
 
 | 使用场景 | 下载 | 入门 |
 |---|---|---|
-| 学生在自己的电脑上练习 | **[学生便携版 · Windows x64](https://github.com/hrqz007/network-defense-ai/releases/download/v2.2.1/NetworkDefenseAI-v2.2.1-Windows-x64.zip)** | 完整解压后双击“启动网络问辩.bat”。无需课程账号，记录保存在本机。[学生指南](docs/手册/00%20学生模拟答辩使用指南.pdf) |
-| 教师组织在线预答辩，或学校自行部署 | **[在线部署版 · 含完整源码和已构建的网页](https://github.com/hrqz007/network-defense-ai/releases/download/v2.2.1/NetworkDefenseAI-v2.2.1-Online-Source.zip)** | Windows 本机演示可双击“启动在线预答辩演示.bat”。首次运行需 Python 3.12 或 uv。正式部署请看[部署说明](docs/在线预答辩和智能体.md) |
+| 学生在自己的电脑上练习 | **[学生便携版 · Windows x64](https://github.com/hrqz007/network-defense-ai/releases/download/v2.2.2/NetworkDefenseAI-v2.2.2-Windows-x64.zip)** | 完整解压后双击“启动网络问辩.bat”。无需课程账号，记录保存在本机。[学生指南](docs/手册/00%20学生模拟答辩使用指南.pdf) |
+| 教师组织在线预答辩，或学校自行部署 | **[在线部署版 · 含完整源码和已构建的网页](https://github.com/hrqz007/network-defense-ai/releases/download/v2.2.2/NetworkDefenseAI-v2.2.2-Online-Source.zip)** | Windows 本机演示可双击“启动在线预答辩演示.bat”。首次运行需 Python 3.12 或 uv。正式部署请看[部署说明](docs/在线预答辩和智能体.md) |
 
-[版本说明](https://github.com/hrqz007/network-defense-ai/releases/tag/v2.2.1)　·　[SHA-256 校验值](https://github.com/hrqz007/network-defense-ai/releases/download/v2.2.1/SHA256SUMS.txt)　·　[80 个知识点与参考回答](docs/课程知识点与参考回答.md)
+[版本说明](https://github.com/hrqz007/network-defense-ai/releases/tag/v2.2.2)　·　[SHA-256 校验值](https://github.com/hrqz007/network-defense-ai/releases/download/v2.2.2/SHA256SUMS.txt)　·　[80 个知识点与参考回答](docs/课程知识点与参考回答.md)
 
 两个版本共用课程索引、选题和分层记忆，练习记录各自保存。在线版部署后，学生用教师分配的账号访问学校的网址，无需下载服务器软件。
 

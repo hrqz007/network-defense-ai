@@ -9,7 +9,7 @@ from . import questioning, syllabus, tutor
 from .catalog import RUBRIC, ROLES, LABS
 from .math_tools import Calculation, compute
 
-VERSION = "practice-2.2.1"
+VERSION = "practice-2.2.2"
 PARTS = ["明确需求", "拓扑与路径", "技术取舍", "模拟变更", "实验验证"]
 MODE = {"generate": "AI 出项目", "document": "方案答辩", "image": "拓扑图答辩"}
 NODES = {

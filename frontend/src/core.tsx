@@ -8,6 +8,21 @@ import {
   ArrowRight,
   Inbox,
 } from "lucide-react";
+export function AppFrame({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <div id="appViewport">{children}</div>
+      <footer className="projectCredit" aria-label="版权声明">
+        Copyright (c) 2026 包头师范学院-人工智能科研虚拟教研室、计算机网络课程教学团队
+      </footer>
+    </>
+  );
+}
+
+export function scrollPageTop() {
+  document.getElementById("appViewport")?.scrollTo(0, 0);
+}
+
 export const Ctx = createContext<any>({});
 export const useApp = () => useContext(Ctx);
 export const labels = { student: "学生", teacher: "教师", admin: "管理员" };

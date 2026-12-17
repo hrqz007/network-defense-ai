@@ -301,7 +301,7 @@
   scroll-margin-top: 76px;
 }
 .prep .webPractice .session {
-  height: calc(100dvh - 300px);
+  height: calc(100dvh - var(--credit-height) - 300px);
   min-height: 562px;
 }
 @media (max-width: 900px) {

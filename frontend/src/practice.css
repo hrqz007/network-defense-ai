@@ -6,7 +6,7 @@ body {
   --line: #dce5ef;
   --soft: #ebf7f4;
   --navy: #102b48;
-  min-height: 100dvh;
+  min-height: 100%;
 }
 .studentApp .spread,
 .line,
@@ -712,7 +712,7 @@ summary:focus-visible {
 }
 .session {
   grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
-  height: calc(100dvh - 192px);
+  height: calc(100dvh - var(--credit-height) - 192px);
   min-height: 530px;
 }
 .convo,
@@ -1129,7 +1129,7 @@ summary:focus-visible {
     min-height: 0;
   }
   .session .convo {
-    height: max(570px, calc(100dvh - 272px));
+    height: max(510px, calc(100dvh - var(--credit-height) - 272px));
   }
   .roundTitle,
   .matBody,
