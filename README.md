@@ -5,7 +5,15 @@
 
 **在自己的电脑上练习计算机网络项目答辩。** 带上一份设计方案、一张 Packet Tracer 拓扑截图，或让 AI 出一个新项目。模拟甲方会结合你的设计逐轮提问，听完回答再决定追问、核算参数或转到下一个考察点。课堂正式答辩和评分由教师组织。
 
-**[下载 Windows x64 便携版](https://github.com/hrqz007/network-defense-ai/releases/download/v2.0.2/NetworkDefenseAI-v2.0.2-Windows-x64.zip)**　·　[学生使用指南](docs/手册/00%20学生模拟答辩使用指南.pdf)　·　[版本与校验值](https://github.com/hrqz007/network-defense-ai/releases/latest)
+## 2.1.0 两种使用方式
+
+- **在线预答辩**　双击根目录的 [启动在线预答辩演示.bat](启动在线预答辩演示.bat)，分别在普通窗口和隐私窗口体验教师、学生。教师可按班导入账号、设置有效期、指定练习范围或对每份作品人工提问并点评。学生可随时自选范围练习。正式部署请读[在线预答辩和智能体](docs/在线预答辩和智能体.md)。
+- **学生便携版**　解压 2.1.0 的学生包，在自己的电脑上打开。两个版本共用[53 个知识点、示范作答与验证方法](docs/课程知识点与参考回答.md)和按题隔离的记忆。便携版不要求课程账号，不自动同步到在线版。
+- **长对话验证**　运行 `python scripts/check_agent_memory.py` 可复现 60 轮模拟对话的长度对比、第 26 轮参数召回及纠错测试。[结果文件](docs/智能体记忆验证.json)使用合成数据。
+
+以下公开下载链接对应旧版 2.0.2。运行本版功能请使用 2.1.0 软件包或该版本源码。
+
+**[下载旧版 Windows x64 便携版](https://github.com/hrqz007/network-defense-ai/releases/download/v2.0.2/NetworkDefenseAI-v2.0.2-Windows-x64.zip)**　·　[学生使用指南](docs/手册/00%20学生模拟答辩使用指南.pdf)　·　[版本与校验值](https://github.com/hrqz007/network-defense-ai/releases/latest)
 
 ![网络问辩首页，支持 AI 出项目、方案答辩和拓扑图答辩](docs/images/practice.png)
 
@@ -13,7 +21,7 @@
 
 1. 解压完整的 Windows 便携包，双击 **启动网络问辩.bat**，保留启动窗口。无需另装 Python、Node.js 或本地模型。
 2. 打开右上角 **AI 设置**，选择服务商，粘贴自己的 API Key 并保存。没有密钥时可点击 **免密钥体验示例流程**。示例使用固定规则，不能读图。
-3. 选择一种练习方式。初次使用建议先试 **引导练习** 和 **3 轮**。选择 **教室模拟** 时，反馈会留到复盘阶段。可选 3、5、8 或 10 轮。
+3. 选择一种练习方式。在“考察范围”里按章节、实验或专题选题，留空则按项目匹配。初次使用建议先试 **引导练习** 和 **3 轮**。选择 **教室模拟** 时，反馈会留到复盘阶段。可选 3、5、8 或 10 轮。
 
 | 练习方式 | 从哪里开始 | 练习内容 |
 | --- | --- | --- |
@@ -29,7 +37,7 @@
 
 **从 2.0 升级**时，在同一个 Windows 用户下运行新版，在“练习记录”点击“继续练习”。如果旧版在准备问题时因格式或引用校验失败而暂停，新版会按已保存的材料和提纲整理本题，不重复请求模型。提交回答仍需对应服务商的密钥。
 
-## 接入和隐私
+## 学生便携版的接入和隐私
 
 | 预设 | 文本 | 图片 | 服务商接口文档 |
 |---|---|---|---|
@@ -43,7 +51,7 @@
 
 网页与后端只监听本机 127.0.0.1，默认从 8795 选择空闲端口。练习文本、所选图片、阶段记录与反馈以普通 SQLite 文件保存在当前系统用户的 %LOCALAPPDATA%\NetworkDefenseAI\practice\practice.sqlite3。不要把这个数据库一起打包。默认仅进程内保存密钥，选择记住后用 Windows 当前用户的 DPAPI 保护密钥。同一 Windows 账号下的程序和使用者共用此练习环境，公用机务必清除记录和密钥。教学包不含密钥、原始数据库、真实材料和本地模型。
 
-主动测试连接，以及开始、提交回答、更正、继续线上练习和请求复盘等操作可能调用云端接口。材料中的文字可自行检查和删除，图片需要手工遮挡所有敏感信息。首次图像理解成功后保存结构化证据，后续答辩按证据提问，更正时发送文字。首步读图失败时手动重试或重开一场会重新发送图片。每轮可能包括多次请求。真实账单以供应商为准。
+主动测试连接、开始、提交回答、更正、继续线上练习、讨论本题和请求复盘等操作可能调用云端接口。材料中的文字可自行检查和删除，图片需要手工遮挡所有敏感信息。首次图像理解成功后保存结构化证据，后续答辩按证据提问，更正时发送文字。首步读图失败时手动重试或重开一场会重新发送图片。每轮可能包括多次请求。真实账单以供应商为准。
 
 ## 从源码运行
 
@@ -67,6 +75,7 @@ npm.cmd --prefix frontend run build:all
 - [提示词和结构约束](docs/学生版提示词和响应约束.json) 与 [OpenAPI](docs/学生版接口.json) 由 `scripts/export_studio.py` 导出。页面从 `frontend/src/practice.tsx` 进入。
 - 在虚拟环境执行 `python -m pytest -q`。测试使用临时目录、虚构材料和模拟响应，无需 API Key。可选浏览器测试需要 Playwright、Chromium 和 httpx，执行 `python tests/browser_practice.py`。
 - Windows x64 便携包需要可分发的 CPython 3.12 和 uv。完成前端构建后，在虚拟环境执行 `python scripts/prepare_runtime.py artifacts/runtime` 创建全新运行目录，再执行 `python scripts/package_student.py artifacts/runtime artifacts/NetworkDefenseAI-Windows-x64.zip`。
+- 课程管理版的前端由 `frontend/src/main.tsx` 加载 `prep.tsx`。在线预答辩与便携版共用 `app/coach.py`、`app/syllabus.py` 和 `app/tutor.py`。运行 `python tests/browser_prep.py` 可联测两个角色。更新课程后用 `python scripts/export_course.py` 重新生成例题手册。
 - [独立课程管理版](课程管理版说明.md) 保留原课程管理、教学评阅、Docker 和研究分析代码，入口为“启动教师管理演示.bat”。学生便携包不包含课程管理服务。
 
 ## 开源许可

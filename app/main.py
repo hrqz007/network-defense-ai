@@ -6,8 +6,9 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import IntegrityError
+from sqlalchemy.orm.exc import StaleDataError
 
-from . import access, admin, defense, exports, parse, teaching
+from . import access, admin, defense, exports, parse, teaching, prep
 from .db import DEMO, ROOT
 from .init import initialize
 
@@ -20,16 +21,17 @@ async def lifespan(app):
 
 app = FastAPI(
     title="网络问辩 · Network Defense AI",
-    version="1.0.0",
+    version="2.1.0",
     lifespan=lifespan,
     docs_url="/api/docs" if DEMO else None,
     redoc_url=None,
     openapi_url="/api/openapi.json" if DEMO else None,
 )
-for m in (access, teaching, parse, defense, exports, admin):
+for m in (access, teaching, parse, defense, exports, admin, prep):
     app.include_router(m.router)
 
 
+@app.exception_handler(StaleDataError)
 @app.exception_handler(IntegrityError)
 async def conflict(req, exc):
     return JSONResponse({"detail": "记录重复或已提交，请刷新后核对"}, 409)

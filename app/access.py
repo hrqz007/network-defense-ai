@@ -51,12 +51,21 @@ class Input(BaseModel):
     )
 
 
+def check_account(u):
+    check(u.enabled, "账号已停用", 401)
+    check(
+        u.role != "student" or (u.expires_at and u.expires_at > now()),
+        "学生账号已到期，请联系负责教师延长有效期。",
+        401,
+    )
+
+
 def user(request: Request, s=DB):
     token = request.cookies.get("nda")
     ticket = s.get(Ticket, digest(token)) if token else None
     check(ticket and ticket.expires > now(), "请重新登录", 401)
     u = get(s, User, ticket.user)
-    check(u.enabled, "账号已停用", 401)
+    check_account(u)
     return u
 
 
@@ -113,7 +122,7 @@ def available(t):
 
 
 def brief(u):
-    return data(u, "id name login role enabled")
+    return data(u, "id name login role enabled expires_at")
 
 
 class Login(Input):
@@ -126,7 +135,12 @@ failures = defaultdict(deque)
 
 @router.get("/status")
 def status(request: Request):
-    return {"demo": DEMO, "time": now(), "signed_in": bool(request.cookies.get("nda"))}
+    return {
+        "demo": DEMO,
+        "time": now(),
+        "signed_in": bool(request.cookies.get("nda")),
+        "prep_home": not DEMO or os.getenv("NDA_PREP_HOME") == "1",
+    }
 
 
 @router.post("/login")
@@ -144,10 +158,17 @@ def login(x: Login, request: Request, response: Response, s=DB):
     if not ok:
         q.append(now())
         raise HTTPException(401, "账号或密码不正确")
+    check_account(u)
     q.clear()
     token = secrets.token_urlsafe(36)
     s.query(Ticket).filter(Ticket.expires < now()).delete()
-    s.add(Ticket(id=digest(token), user=u.id, expires=now() + 36000))
+    s.add(
+        Ticket(
+            id=digest(token),
+            user=u.id,
+            expires=min(now() + 36000, u.expires_at or now() + 36000),
+        )
+    )
     audit(s, u, "登录")
     s.commit()
     response.set_cookie(

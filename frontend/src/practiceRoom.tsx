@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { api, Btn, Field, Pill, Modal } from "./core";
 
+import { TalkButton, Reference } from "./courseScope";
 function List({ items }: any) {
   return (
     <ul>
@@ -293,8 +294,15 @@ function Trace({ s, studio }: any) {
     <details className="trace">
       <summary>
         处理记录　{Object.keys(counts).length} 类步骤 · {s.calls.length}{" "}
-        次模型响应
+        次答辩模型响应
       </summary>
+      {s.discussion_usage && (
+        <div>
+          另有逐题讨论共 {s.discussion_usage.calls} 次
+          {s.discussion_usage.tokens != null &&
+            "，" + s.discussion_usage.tokens + " tokens"}
+        </div>
+      )}
       {Object.keys(counts).map((k) => (
         <div key={k}>
           {studio.nodes[k]}　× {counts[k]}
@@ -314,7 +322,7 @@ function Trace({ s, studio }: any) {
     </details>
   );
 }
-function Answer({ s, act, busy }: any) {
+function Answer({ s, act, busy, studio }: any) {
   const [answer, set] = useState(s.draft),
     [saved, show] = useState(""),
     lastSaved = useRef(s.draft),
@@ -325,7 +333,11 @@ function Answer({ s, act, busy }: any) {
   useEffect(() => {
     if (busy || answer === lastSaved.current) return;
     const t = window.setTimeout(() => {
-      api("runs/" + s.id + "/action", { turn: n, kind: "draft", text: answer })
+      api((studio?.prefix || "") + "runs/" + s.id + "/action", {
+        turn: n,
+        kind: "draft",
+        text: answer,
+      })
         .then(() => {
           lastSaved.current = answer;
           show("草稿已保存");
@@ -395,7 +407,7 @@ function Answer({ s, act, busy }: any) {
           >
             暂时不会
           </Btn>
-          {(n > 1 || answer.trim()) && n < s.limit && (
+          {!s.assignment_id && (n > 1 || answer.trim()) && n < s.limit && (
             <Btn kind="text" disabled={busy} onClick={finish}>
               提前复盘
             </Btn>
@@ -412,7 +424,7 @@ function Answer({ s, act, busy }: any) {
     </div>
   );
 }
-function Transcript({ s, all = false, locate }: any) {
+function Transcript({ s, all = false, locate, studio, busy }: any) {
   return (
     <>
       {s.turns.map((t, i) => {
@@ -458,11 +470,15 @@ function Transcript({ s, all = false, locate }: any) {
               </button>
             )}
             <p className="question">{t.question}</p>
+            {(all || s.level === "引导练习") && (
+              <TalkButton {...{ s, i, studio, busy }} />
+            )}
             {t.answer && <p className="myAnswer">{t.answer}</p>}
             {t.review && (all || s.level === "引导练习") && (
               <div className="feedbackRow">
                 <b>{t.review.status}</b>　{t.review.comment}
                 {t.review.gap && <p>再想一步　{t.review.gap}</p>}
+                <Reference value={t.reference} />
               </div>
             )}
           </div>
@@ -524,6 +540,8 @@ export function Room({ s, studio, act, busy, enlarge, pending }: any) {
           <div className="thread" ref={box}>
             <Transcript
               s={s}
+              studio={studio}
+              busy={busy}
               locate={(ref) => {
                 if (window.innerWidth <= 790) change("mat");
                 window.dispatchEvent(
@@ -537,7 +555,7 @@ export function Room({ s, studio, act, busy, enlarge, pending }: any) {
               <RefreshIcon className="spin" /> {pending}…
             </div>
           ) : (
-            <Answer key={n} {...{ s, act, busy }} />
+            <Answer key={n} {...{ s, act, busy, studio }} />
           )}
         </section>
       </div>
@@ -547,6 +565,9 @@ export function Room({ s, studio, act, busy, enlarge, pending }: any) {
 }
 export function Report({ s, studio, enlarge }: any) {
   const a = s.report;
+  const gaps = Object.entries(s.learning_memory?.unresolved || {}).filter(
+    ([k]) => studio.curriculum?.catalog.some((v) => k === v.id),
+  );
   return (
     <>
       <div className="pgrid reviewGrid">
@@ -554,6 +575,25 @@ export function Report({ s, studio, enlarge }: any) {
           <Pill>练习复盘 · 仅供自查</Pill>
           <h1>下一次，你可以这样讲</h1>
           <p>{a.summary}</p>
+          {gaps.length > 0 && (
+            <div className="courseRef">
+              <b>还需要验证的知识点</b>
+              {gaps.map(([k, g]) => (
+                <p key={k}>
+                  {k} {studio.curriculum.catalog.find((v) => v.id === k)?.name}
+                  　{String(g)}
+                </p>
+              ))}
+              {studio.repeatGaps && (
+                <Btn
+                  kind="text"
+                  onClick={() => studio.repeatGaps(gaps.map(([k]) => k))}
+                >
+                  按这些薄弱点再练 <ArrowRight />
+                </Btn>
+              )}
+            </div>
+          )}
           <h2>答辩前补做</h2>
           {a.todo.map((x, i) => (
             <div className="seq" key={i}>
@@ -599,7 +639,7 @@ export function Report({ s, studio, enlarge }: any) {
       <div className="pgrid reviewBottom">
         <section className="paper recapList">
           <h2>答辩回放</h2>
-          <Transcript s={s} all />
+          <Transcript s={s} studio={studio} all />
         </section>
         <div>
           <Material s={s} enlarge={enlarge} report />

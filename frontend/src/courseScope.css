@@ -1,0 +1,182 @@
+.syllabus {
+  margin: 12px 0;
+  min-width: 0;
+}
+.scopeBtn,
+.scopeFoot,
+.scopeFilters,
+.packs,
+.chatInput,
+.mind .row,
+.mind h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.scopeBtn {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #f7fafc;
+}
+.scopeBtn span {
+  margin-left: auto;
+  color: #00766d;
+}
+.syllabus small,
+.courseRef small,
+.mind small,
+.catalogList small,
+.sourceList small {
+  display: block;
+  color: #546f85;
+  font-size: 12px;
+  line-height: 1.65;
+  margin-top: 5px;
+}
+.packs,
+.scopeFoot,
+.courseExample {
+  margin: 10px 0;
+  padding: 8px 12px;
+  border-left: 3px solid #159585;
+  background: white;
+}
+.courseExample summary {
+  cursor: pointer;
+  color: #0d7067;
+}
+.mind .row {
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.packs button {
+  border: 1px solid #b9d8da;
+  border-radius: 6px;
+  padding: 4px 10px;
+  color: #106d65;
+}
+.scopeFoot b {
+  margin-right: auto;
+}
+.scopeFilters select {
+  width: 37%;
+}
+.scopeFilters input {
+  flex: 1;
+  min-width: 0;
+}
+.catalogList {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  max-height: 44dvh;
+  overflow: auto;
+  margin-top: 10px;
+}
+.catalogList label,
+.sourceList > div {
+  padding: 10px;
+  border-radius: 7px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1px solid var(--line);
+}
+.sourceList > div {
+  display: block;
+  margin-bottom: 8px;
+}
+.catalogList input {
+  width: auto;
+  flex: 0 0 auto;
+  accent-color: #008174;
+  margin-top: 5px;
+}
+.catalogList label.picked {
+  color: #00766d;
+  background: #eaf9f6;
+  border-color: #78c5b8;
+}
+.courseRef {
+  margin: 10px 0;
+  background: #f2f7fb;
+  border-radius: 7px;
+  padding: 10px 13px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.courseRef summary {
+  color: #175576;
+  font-weight: 600;
+}
+.courseRef p {
+  margin: 7px 0;
+}
+.courseExample {
+  margin: 10px 0;
+  padding: 8px 12px;
+  border-left: 3px solid #159585;
+  background: white;
+}
+.courseExample summary {
+  cursor: pointer;
+  color: #0d7067;
+}
+.mind .row {
+  justify-content: space-between;
+}
+.mind h3 {
+  margin: 0 !important;
+  color: #12334d;
+}
+.mind h3 svg {
+  color: #008074;
+}
+.chatWindow {
+  max-height: 280px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.chatWindow p {
+  background: #f2f6fb;
+  padding: 12px 15px;
+  margin: 0 0 10px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+.chatWindow .mine {
+  background: #e2f5f0;
+  margin-left: 15%;
+}
+.quotePick {
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.quotePick img {
+  max-width: 100%;
+  max-height: 220px;
+}
+.quotePick summary {
+  color: #426e84;
+}
+.chatInput input {
+  flex: 1;
+  min-width: 0;
+}
+@media (max-width: 620px) {
+  .catalogList {
+    grid-template-columns: 1fr;
+  }
+  .scopeBtn {
+    font-size: 13px;
+  }
+}
+@media print {
+  .mind,
+  .syllabus,
+  .oneQA button.btn.text {
+    display: none;
+  }
+}

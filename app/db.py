@@ -12,6 +12,7 @@ from dotenv import load_dotenv
 from fastapi import HTTPException
 from sqlalchemy import (
     JSON,
+    BigInteger,
     Boolean,
     Column,
     Float,
@@ -112,6 +113,8 @@ class User(Base):
     role = title()
     password = Column(Text)
     enabled = Column(Boolean, default=True)
+    expires_at = Column(BigInteger)
+    sponsor = Column(String(40))
 
 
 class Ticket(Base):
@@ -295,3 +298,58 @@ def get(s, cls, i):
 
 def data(row, keys):
     return {k: getattr(row, k) for k in keys.split()}
+
+
+class PrepTask(Base):
+    __tablename__ = "prep_tasks"
+    id = key()
+    group_id = fk("groups")
+    name = title()
+    mode = title()
+    instructions = Column(Text, nullable=False)
+    scope = Column(JSON, nullable=False)
+    curriculum = title()
+    rounds = Column(Integer, nullable=False)
+    active = Column(Boolean, default=True, nullable=False)
+    created = stamp()
+
+
+class PrepWork(Base):
+    __tablename__ = "prep_works"
+    id = key()
+    assignment = fk("prep_tasks")
+    student = fk("users")
+    status = title()
+    revision = Column(Integer, nullable=False, default=1)
+    updated = stamp()
+    material = Column(JSON, default=dict, nullable=False)
+    questions = Column(JSON, default=list, nullable=False)
+    notes = Column(JSON, default=list, nullable=False)
+    answers = Column(JSON, default=list, nullable=False)
+    journal = Column(JSON, default=list, nullable=False)
+    __table_args__ = (UniqueConstraint("student", "assignment"),)
+    __mapper_args__ = {"version_id_col": revision}
+
+
+class PersonalRun(Base):
+    __tablename__ = "personal_runs"
+    id = key()
+    student = fk("users")
+    assignment = fk("prep_tasks", True)
+    title_text = title()
+    stage = title()
+    progress = Column(Integer, default=0)
+    updated = stamp()
+    content = Column(JSON, nullable=False)
+    pictures = Column(JSON, nullable=False)
+    revision = Column(Integer, nullable=False, default=1)
+    __mapper_args__ = {"version_id_col": revision}
+
+
+class PrivateThread(Base):
+    __tablename__ = "prep_dialogues"
+    id = key()
+    student = fk("users")
+    memory = Column(JSON, nullable=False)
+    revision = Column(Integer, nullable=False, default=1)
+    __mapper_args__ = {"version_id_col": revision}

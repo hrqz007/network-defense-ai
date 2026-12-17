@@ -1,6 +1,5 @@
 """Build the portable runtime in a new directory using a redistributable managed CPython."""
 
-import json
 from pathlib import Path
 import os
 import shutil

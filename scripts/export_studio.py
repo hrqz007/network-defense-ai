@@ -7,7 +7,7 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
-from app import coach
+from app import coach, syllabus
 from app.practice import app_for
 
 with tempfile.TemporaryDirectory() as d:
@@ -29,6 +29,14 @@ for name, content in [
         dict(
             version=coach.VERSION,
             general=coach.COMMON,
+            curriculum=syllabus.public(),
+            discussion=dict(
+                source="app/tutor.py",
+                recent=3,
+                max_notes=48,
+                max_recall=3,
+                max_summary_chars=740,
+            ),
             steps=coach.NODES,
             question_contract=dict(
                 source="app/questioning.py",

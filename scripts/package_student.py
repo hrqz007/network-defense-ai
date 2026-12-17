@@ -6,8 +6,8 @@ import zipfile
 import hashlib
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULES = "__init__ practice_launch practice local_store coach questioning rehearsal materials providers math_tools catalog"
-WEB = "practice.tsx setup.tsx practiceRoom.tsx core.tsx style.css practice.css"
+MODULES = "__init__ practice_launch practice local_store coach questioning syllabus tutor rehearsal materials providers math_tools catalog"
+WEB = "courseScope.tsx courseScope.css practice.tsx setup.tsx practiceRoom.tsx core.tsx style.css practice.css"
 
 
 def build(runtime, dest):
@@ -33,6 +33,7 @@ def build(runtime, dest):
         )
         put("docs/学生版先读.txt", "先读我.txt")
         put("LICENSE")
+        put("app/course_knowledge.json")
         put("THIRD_PARTY_NOTICES.md")
         assert any(
             (runtime / "Lib/site-packages").glob(
@@ -55,6 +56,9 @@ def build(runtime, dest):
             "demo/机房方案.md",
             "demo/无线方案.txt",
             "docs/学生智能体.md",
+            "docs/课程知识点与参考回答.md",
+            "docs/智能体记忆验证.json",
+            "scripts/check_agent_memory.py",
             "docs/学生版接口.json",
             "docs/学生版提示词和响应约束.json",
             "requirements-student.txt",

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "网络问辩 · 学生模拟答辩",
-    "version": "2.0.2"
+    "version": "2.1.0"
   },
   "paths": {
     "/api/studio": {
@@ -492,6 +492,117 @@
           }
         }
       }
+    },
+    "/api/runs/{uid}/talk": {
+      "post": {
+        "summary": "Discuss",
+        "operationId": "discuss_api_runs__uid__talk_post",
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Uid"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-NDA",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Message"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/runs/{uid}/talk/{turn}": {
+      "delete": {
+        "summary": "Clear",
+        "operationId": "clear_api_runs__uid__talk__turn__delete",
+        "parameters": [
+          {
+            "name": "uid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Uid"
+            }
+          },
+          {
+            "name": "turn",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Turn"
+            }
+          },
+          {
+            "in": "header",
+            "name": "X-NDA",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -607,8 +718,57 @@
         "type": "object",
         "title": "HTTPValidationError"
       },
+      "Message": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 900,
+            "minLength": 1,
+            "title": "Text"
+          },
+          "turn": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 1.0,
+            "title": "Turn"
+          },
+          "quote": {
+            "type": "string",
+            "maxLength": 2400,
+            "title": "Quote",
+            "default": ""
+          },
+          "picture": {
+            "type": "string",
+            "maxLength": 40,
+            "title": "Picture",
+            "default": ""
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Count",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "text",
+          "turn"
+        ],
+        "title": "Message"
+      },
       "New": {
         "properties": {
+          "scope": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 80,
+            "title": "Scope"
+          },
           "mode": {
             "type": "string",
             "enum": [

@@ -5,11 +5,11 @@ import json
 from typing import Literal, Annotated
 from pydantic import BaseModel, Field, ConfigDict
 from fastapi import HTTPException
-from . import questioning
+from . import questioning, syllabus, tutor
 from .catalog import RUBRIC, ROLES, LABS
 from .math_tools import Calculation, compute
 
-VERSION = "practice-2.0.2"
+VERSION = "practice-2.1.0"
 PARTS = ["明确需求", "拓扑与路径", "技术取舍", "模拟变更", "实验验证"]
 MODE = {"generate": "AI 出项目", "document": "方案答辩", "image": "拓扑图答辩"}
 NODES = {
@@ -20,6 +20,7 @@ NODES = {
     "evaluate": "核对回答与依据",
     "resolve": "结合核算结果复核",
     "report": "整理复盘建议",
+    "talk": "课程讨论",
     "ready": "等你回答",
     "done": "完成复盘",
 }
@@ -75,6 +76,7 @@ class Question(Model):
 
 
 class Finding(Model):
+    reference: str | None = Field(default=None, max_length=780)
     status: Literal["已说明", "需补充", "需修正", "待验证"]
     comment: Short
     gap: str = Field(default="", max_length=350)
@@ -172,12 +174,11 @@ def project_context(s):
         level=s["level"],
         project=s["project"],
         diagnosis=s.get("diagnosis"),
-        history=s["turns"],
-        focus_memory=[
-            dict(phase=t["phase"], status=t["review"]["status"], gap=t["review"]["gap"])
-            for t in s["turns"]
-            if t.get("review")
+        history=[
+            {k: v for k, v in t.items() if k != "reference"} for t in s["turns"][-3:]
         ],
+        memory=tutor.brief(s["turns"]),
+        completed_count=len(s["turns"]),
         unvisited=[
             name
             for i, name in enumerate(PARTS)
@@ -220,7 +221,7 @@ def next_question(s):
         if category == 3
         else ""
     )
-    return dict(
+    meta = dict(
         index=category,
         role=role,
         phase=PARTS[category],
@@ -229,6 +230,10 @@ def next_question(s):
         follow=follow,
         change=change,
     )
+    meta["lesson"] = syllabus.pick(s, meta)
+    if s.get("scope"):
+        meta["topic"] = syllabus.CARDS[meta["lesson"]]["name"]
+    return meta
 
 
 def prepare(s):
@@ -245,7 +250,12 @@ def prepare(s):
         context["project"] = s["project"] | {
             "facts": [f | {"ref": i} for i, f in enumerate(s["project"]["facts"], 1)]
         }
-        return node, context | next_question(s)
+        meta = next_question(s)
+        return node, context | meta | {
+            "course_card": syllabus.context_card(meta["lesson"])
+        }
+    if node in ("evaluate", "resolve") and s["turns"][-1].get("lesson"):
+        context["course_card"] = syllabus.context_card(s["turns"][-1]["lesson"])
     if node == "report":
         return node, context | dict(rubric=[v["name"] for v in RUBRIC], labs=list(LABS))
     return node, context
@@ -254,9 +264,9 @@ def prepare(s):
 def validate_answer(op, raw, s):
     raw = re.sub(r"^\x60{3}(?:json)?\s*|\s*\x60{3}$", "", raw.strip(), flags=re.I)
     if op == "ask":
-        return Question.model_validate(
-            questioning.normalize(raw, s, next_question(s))
-        ).model_dump()
+        meta = next_question(s)
+        out = Question.model_validate(questioning.normalize(raw, s, meta)).model_dump()
+        return syllabus.check_question(s, meta, out)
     out = SCHEMAS[op].model_validate_json(raw).model_dump()
     if op == "generate" and not out["facts"]:
         raise ValueError("需要可核对的项目条件")
@@ -294,7 +304,15 @@ def transition(s, op, out):
     elif op in ("evaluate", "resolve"):
         t = s["turns"][-1]
         tools = out.pop("tools", [])
+        reference = out.pop("reference", None) or ""
+        keys = s.get("scope") or []
+        if keys and syllabus.contains_unselected_topic(keys, reference):
+            reference = ""
+        if not t.get("lesson"):
+            t["lesson"] = syllabus.pick(s, t)
+        t["reference"] = syllabus.answer(t["lesson"], scrub(reference))
         t["review"] = out
+        s["learning_memory"] = tutor.brief(s["turns"])
         if op == "evaluate" and t["answer"]:
             claimed = {v["network"] for v in tools if v["tool"] == "子网"}
             tools.extend(
@@ -317,7 +335,11 @@ def transition(s, op, out):
 def use_outline(s, reason):
     # Reuse validated evidence and phase. Never count a local assembly as a model call.
     meta = next_question(s)
-    out = Question.model_validate(questioning.outline_question(s, meta)).model_dump()
+    out = Question.model_validate(
+        syllabus.local_question(s, meta)
+        if s.get("scope")
+        else questioning.outline_question(s, meta)
+    ).model_dump()
     s["events"].append(
         {"step": "ask", "turn": len(s["turns"]), "source": "outline", "reason": reason}
     )
@@ -328,6 +350,10 @@ def instruction_for(op, s):
     instruction = (
         COMMON + "\n" + PROMPTS[op] + "\n" + as_json(SCHEMAS[op].model_json_schema())
     )
+    instruction += syllabus.instruction(
+        s, op, next_question(s) if op == "ask" else None
+    )
+    instruction += "\nhistory 仅展示最近三轮，memory 含已完成轮次和仍待解决的疑点。以最新纠正为准，优先核实仍未解决的依据，已澄清内容不重复追问。复盘按全局轮次编号。"
     if op == "ask":
         instruction += questioning.contract(s, next_question(s))
     if s["repair"]:
@@ -374,7 +400,15 @@ async def advance(s, checkpoint, invoke):
                 checkpoint(s)
                 continue
         else:
-            out = validate_answer(op, as_json(example(op, payload, s)), s)
+            if op == "ask" and s.get("scope"):
+                out = syllabus.local_question(s, next_question(s))
+            else:
+                try:
+                    out = validate_answer(op, as_json(example(op, payload, s)), s)
+                except ValueError:
+                    if op != "ask":
+                        raise
+                    out = syllabus.local_question(s, next_question(s))
         s["events"].append({"step": s["node"], "turn": len(s["turns"])})
         transition(s, op, out)
         checkpoint(s)

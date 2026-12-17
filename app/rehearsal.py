@@ -2,6 +2,7 @@
 
 import re
 from .catalog import scenarios
+from .syllabus import CARDS
 
 GUIDES = [
     (
@@ -231,7 +232,11 @@ def example(op, p, s):
         return dict(
             status="需补充" if need else "待验证",
             comment=comment,
-            gap=g[min(t["index"], 2)],
+            gap=(
+                CARDS[t["lesson"]]["verify"]
+                if s.get("scope")
+                else g[min(t["index"], 2)]
+            ),
             action="追问" if need else "推进",
             tools=[],
         )

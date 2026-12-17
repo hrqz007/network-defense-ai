@@ -18,18 +18,28 @@ from .db import (
     User,
     add,
     ph,
+    now,
     require,
 )
 
 
-def create_user(s, login, name, role, password):
+def create_user(s, login, name, role, password, days=150, sponsor=None):
     require(
         2 <= len(login) <= 60
         and len(name.strip()) in range(1, 61)
         and 10 <= len(password) <= 128,
         "账号 2–60 位，姓名 1–60 位，密码 10–128 位",
     )
-    user = add(s, User, login=login, name=name, role=role, password=ph.hash(password))
+    user = add(
+        s,
+        User,
+        login=login,
+        name=name,
+        role=role,
+        password=ph.hash(password),
+        expires_at=now() + 86400 * days if role == "student" else None,
+        sponsor=sponsor,
+    )
     if role == "teacher":
         for item in scenarios():
             add(s, Case, owner=user.id, info=item)
@@ -63,7 +73,9 @@ def initialize():
             for i, name in enumerate(
                 ["林一", "许宁", "方舟", "宋遥", "陈星", "江明"], 1
             ):
-                u = create_user(s, "student" + str(i), name, "student", pw)
+                u = create_user(
+                    s, "student" + str(i), name, "student", pw, sponsor=t.id
+                )
                 add(s, Member, group_id=g.id, student=u.id)
             add(
                 s,

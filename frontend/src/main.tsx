@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import {
   Network,
   PanelsTopLeft,
+  MonitorPlay,
   School,
   BookOpen,
   BarChart3,
@@ -40,6 +41,7 @@ import { Home, Cases, Manage, CalculatorPage } from "./teacher";
 import { Submit, Room, Playback, History } from "./student";
 import "./style.css";
 const Analysis = lazy(() => import("./analysis"));
+const Prep = lazy(() => import("./prep"));
 const Admin = lazy(() => import("./admin"));
 function Brand() {
   return (
@@ -53,7 +55,7 @@ function Brand() {
     </div>
   );
 }
-function Login({ demo, login }: any) {
+function Login({ demo, login, prep }: any) {
   const [id, setId] = useState(""),
     [pw, setPw] = useState("");
   return (
@@ -63,26 +65,42 @@ function Login({ demo, login }: any) {
           <Brand />
           <div>
             <h1>
-              网络规划
+              {prep ? "计算机网络" : "网络规划"}
               <br />
-              智能答辩系统
+              {prep ? "模拟答辩" : "智能答辩系统"}
             </h1>
-            <p>计算机网络 · 项目式教学</p>
+            <p>
+              {prep
+                ? "用自己的设计，练习讲清每一次选择"
+                : "计算机网络 · 项目式教学"}
+            </p>
           </div>
           <div className="loginSteps">
-            {[
-              [BookOpen, "选择建设场景"],
-              [NotebookPen, "提交规划方案"],
-              [Mic, "与 AI 甲方答辩"],
-              [ClipboardCheck, "核对证据与评价"],
-            ].map(([Icon, name]: any, i) => (
+            {(prep
+              ? [
+                  [BookOpen, "自选或按教师指定范围练习"],
+                  [NotebookPen, "上传方案或拓扑图"],
+                  [Mic, "围绕作品逐题讨论"],
+                  [ClipboardCheck, "查看反馈并重练薄弱项"],
+                ]
+              : [
+                  [BookOpen, "选择建设场景"],
+                  [NotebookPen, "提交规划方案"],
+                  [Mic, "与 AI 甲方答辩"],
+                  [ClipboardCheck, "核对证据与评价"],
+                ]
+            ).map(([Icon, name]: any, i) => (
               <div key={name}>
                 <Icon />
                 {name}
               </div>
             ))}
           </div>
-          <small>计算机网络　·　课程管理版</small>
+          <small>
+            {prep
+              ? "预答辩用于练习，正式答辩在教室进行。"
+              : "计算机网络　·　课程管理版"}
+          </small>
         </section>
         <section className="sign">
           <h1>登录网络问辩</h1>
@@ -119,7 +137,7 @@ function Login({ demo, login }: any) {
             <div className="demoEntry">
               <div className="sectionHead">
                 <h3>演示体验</h3>
-                <Pill>虚构数据 · 模拟服务</Pill>
+                <Pill>虚构账号 · 自配 AI 可能计费</Pill>
               </div>
               <div className="two">
                 {[
@@ -150,15 +168,52 @@ const menus = {
     ["答辩与盲评", FileCheck2, History],
     ["教学分析", BarChart3, Analysis],
     ["网络计算", Calculator, CalculatorPage],
+    ["在线预答辩", MonitorPlay, Prep],
   ],
   student: [
     ["我的任务", PanelsTopLeft, Home],
     ["方案提交", NotebookPen, Submit],
     ["答辩室", Mic, Room],
     ["学习报告", FileCheck2, History],
+    ["在线预答辩", MonitorPlay, Prep],
   ],
   admin: [["系统管理", Settings, Admin]],
 };
+function Expiry({ h, refresh }: any) {
+  const [seconds, set] = useState(h.user.expires_at - h.now);
+  useEffect(() => {
+    const start = Date.now();
+    let fetching = false;
+    const tick = () => {
+      const left =
+        h.user.expires_at - h.now - Math.floor((Date.now() - start) / 1000);
+      set(left);
+      if (left <= 0 && !fetching) {
+        fetching = true;
+        refresh()
+          .catch(() => {})
+          .finally(() => {
+            fetching = false;
+          });
+      }
+    };
+    tick();
+    const timer = window.setInterval(tick, 15000);
+    window.addEventListener("focus", tick);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus", tick);
+    };
+  }, [h.user.expires_at, h.now]);
+  return (
+    <small title={new Date(h.user.expires_at * 1000).toLocaleString()}>
+      剩余{" "}
+      {seconds >= 86400
+        ? Math.ceil(seconds / 86400) + " 天"
+        : Math.max(0, Math.ceil(seconds / 60)) + " 分钟"}
+    </small>
+  );
+}
 function App() {
   const [h, setH] = useState<any>(),
     [status, setStatus] = useState<any>(),
@@ -207,7 +262,13 @@ function App() {
     api("status")
       .then((v) => {
         setStatus(v);
-        if (v.signed_in) refresh().catch(() => {});
+        if (v.signed_in)
+          refresh()
+            .then((data) => {
+              if (v.prep_home && data.user.role !== "admin")
+                go(menus[data.user.role].length - 1);
+            })
+            .catch(() => {});
       })
       .catch(() => msg("无法连接服务，请刷新页面"));
     return () => window.removeEventListener("sessionExpired", expired);
@@ -221,8 +282,12 @@ function App() {
   const login = (login, password) =>
     run(async () => {
       await api("login", { login, password });
-      go(0);
-      await refresh();
+      const data = await refresh();
+      go(
+        status?.prep_home && data.user.role !== "admin"
+          ? menus[data.user.role].length - 1
+          : 0,
+      );
     });
   const logout = () =>
     run(async () => {
@@ -236,11 +301,23 @@ function App() {
     t = find(h?.tasks, taskId) || h?.tasks?.[0],
     g = find(h?.groups, t?.group_id),
     course = find(h?.courses, g?.course);
+  const focusPrep = !!status?.prep_home && role !== "admin";
+  const goPrep = (jump = "home") => go(items.length - 1, { jump });
+  const links = items.map(([text, I, screen], n) => (
+    <button
+      key={text}
+      className={page === n ? "current" : ""}
+      onClick={() => (screen === Prep ? goPrep() : go(n))}
+    >
+      <I />
+      {text}
+    </button>
+  ));
   return (
     <>
       {!logged ? (
         status ? (
-          <Login demo={status.demo} login={login} />
+          <Login prep={status.prep_home} demo={status.demo} login={login} />
         ) : (
           <Empty>正在连接教学服务…</Empty>
         )
@@ -258,6 +335,8 @@ function App() {
             run,
             msg,
             choose,
+            focusPrep,
+            goPrep,
           }}
         >
           <div className={"shell " + (menu ? "opened" : "")}>
@@ -266,16 +345,55 @@ function App() {
               <Brand />
               <div className="roleTitle">{labels[role]}端</div>
               <nav>
-                {items.map(([text, I], n) => (
-                  <button
-                    key={text}
-                    className={page === n ? "current" : ""}
-                    onClick={() => go(n)}
-                  >
-                    <I />
-                    {text}
-                  </button>
-                ))}
+                {focusPrep ? (
+                  <>
+                    {links.at(-1)}
+                    {role === "student" ? (
+                      <>
+                        <button onClick={() => goPrep("new")}>
+                          <Library />
+                          新建练习
+                        </button>
+                        <button onClick={() => goPrep("tasks")}>
+                          <ClipboardCheck />
+                          任务列表
+                        </button>
+                        <button onClick={() => goPrep("history")}>
+                          <BookOpen />
+                          练习记录
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button onClick={() => goPrep("publish")}>
+                          <NotebookPen />
+                          新建预答辩
+                        </button>
+                        {links[2]}
+                        {links[5]}
+                      </>
+                    )}
+                    {(role === "teacher" || h.tasks.length > 0) && (
+                      <details
+                        className="legacyPages"
+                        open={
+                          Page !== Prep &&
+                          Page !== Manage &&
+                          Page !== CalculatorPage
+                        }
+                      >
+                        <summary>其他课程工具</summary>
+                        {links
+                          .slice(0, -1)
+                          .filter(
+                            (_, n) => role !== "teacher" || ![2, 5].includes(n),
+                          )}
+                      </details>
+                    )}
+                  </>
+                ) : (
+                  links
+                )}
               </nav>
               <div className="sideEnd">
                 <div className="profile">
@@ -283,6 +401,7 @@ function App() {
                   <div>
                     {h.user.name}
                     <small>{h.user.login}</small>
+                    {h.user.expires_at && <Expiry h={h} refresh={refresh} />}
                   </div>
                 </div>
                 <button onClick={() => show(true)}>
@@ -305,37 +424,54 @@ function App() {
                   <Menu />
                 </Btn>
                 <span className="crumb">
-                  {course?.name || "网络问辩"}
+                  {Page === Prep ? "网络问辩" : course?.name || "网络问辩"}
                   <ChevronRight />
                   {entry[0]}
                 </span>
                 <div className="row">
                   {h.demo && <Pill tone="amber">演示环境</Pill>}
-                  {t && (
-                    <label className="switch">
-                      <School />
-                      <select
-                        aria-label="切换班级任务"
-                        value={t.id}
-                        onChange={(e) => {
-                          choose(e.target.value);
-                          go(0);
-                        }}
-                      >
-                        {h.tasks.map((x) => (
-                          <option key={x.id} value={x.id}>
-                            {find(h.groups, x.group_id)?.name} / {x.name}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronsUpDown />
-                    </label>
+                  {Page === Prep && (
+                    <span className="row">
+                      <UserRound size={18} />
+                      {h.user.name}
+                    </span>
                   )}
+                  {Page !== Prep &&
+                    !(
+                      focusPrep &&
+                      (Page === Manage || Page === CalculatorPage)
+                    ) &&
+                    t && (
+                      <label className="switch">
+                        <School />
+                        <select
+                          aria-label="切换班级任务"
+                          value={t.id}
+                          onChange={(e) => {
+                            choose(e.target.value);
+                            go(0);
+                          }}
+                        >
+                          {h.tasks.map((x) => (
+                            <option key={x.id} value={x.id}>
+                              {find(h.groups, x.group_id)?.name} / {x.name}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronsUpDown />
+                      </label>
+                    )}
                 </div>
               </header>
               <main className="content">
                 <Suspense fallback={<Empty>加载中…</Empty>}>
-                  <Page key={String(page) + t?.id + JSON.stringify(state)} />
+                  <Page
+                    key={
+                      Page === Prep
+                        ? "prep"
+                        : String(page) + t?.id + JSON.stringify(state)
+                    }
+                  />
                 </Suspense>
               </main>
             </div>

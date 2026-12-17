@@ -3,7 +3,7 @@ import io
 import re
 from typing import Literal
 
-from fastapi import APIRouter, HTTPException, UploadFile
+from fastapi import APIRouter, HTTPException, UploadFile, Form
 from pydantic import Field
 
 from .access import AUTH, DB, Input, brief, course, group, role, task
@@ -19,6 +19,7 @@ from .db import (
     Plan,
     Score,
     Task,
+    Ticket,
     User,
     add,
     audit,
@@ -97,7 +98,7 @@ def home(u=AUTH, s=DB):
     )
     if teacher:
         res["members"] = [
-            brief(st) | dict(group_id=m.group_id)
+            brief(st) | dict(group_id=m.group_id, manageable=st.sponsor == u.id)
             for st, m in s.query(User, Member)
             .join(Member, User.id == Member.student)
             .filter(Member.group_id.in_(gkeys))
@@ -156,7 +157,9 @@ def new_group(i: str, x: Named, u=AUTH, s=DB):
 
 
 @router.post("/groups/{i}/roster")
-def roster(i: str, file: UploadFile, u=AUTH, s=DB):
+def roster(
+    i: str, file: UploadFile, days: int = Form(150, ge=1, le=3650), u=AUTH, s=DB
+):
     group(s, u, i, True)
     raw = file.file.read(2_000_001)
     require(len(raw) <= 2_000_000, "名单限 2 MB")
@@ -179,37 +182,84 @@ def roster(i: str, file: UploadFile, u=AUTH, s=DB):
             rows = list(csv.reader(io.StringIO(raw.decode("utf-8-sig"))))
     except Exception:
         raise HTTPException(422, "请用 UTF-8 CSV 或 XLSX 名单")
+    require(rows and 1 < len(rows) <= 501, "请提供 1–500 名学生。")
+    header = [str(v or "").strip() for v in rows[0]]
+    while header and not header[-1]:
+        header.pop()
     require(
-        rows
-        and list(rows[0][:3]) == ["学号", "姓名", "初始密码"]
-        and 1 < len(rows) <= 501,
-        "首行应为 学号,姓名,初始密码，最多 500 人",
+        header
+        in (
+            ["学号", "姓名", "初始密码"],
+            ["用户名", "姓名", "密码"],
+            ["用户名", "密码"],
+            ["用户名", "姓名", "初始密码"],
+        ),
+        "请使用 用户名、密码 或 学号、姓名、初始密码 作为表头。",
     )
     n = 0
     seen = set()
     for j, row in enumerate(rows[1:], 2):
         if not any(row):
             continue
-        require(len(row) >= 3, f"名单第 {j} 行缺列")
-        account, name, pw = [str(v or "").strip() for v in row[:3]]
+        require(len(row) >= len(header), f"第 {j} 行缺列")
+        fields = [str(v if v is not None else "").strip() for v in row[: len(header)]]
+        account, pw = fields[0], fields[-1]
+        name = fields[1] if len(header) == 3 else account
         require(
-            re.fullmatch(r"[\w.-]{2,60}", account) and account not in seen and name,
-            f"名单第 {j} 行无效或重复",
+            re.fullmatch(r"[\w.-]{2,60}", account)
+            and account not in seen
+            and name
+            and 10 <= len(pw) <= 128,
+            f"第 {j} 行用户名、姓名或密码不合要求，或出现重复。",
         )
         seen.add(account)
         st = s.query(User).filter_by(login=account).first()
         if st:
             require(
-                st.role == "student" and st.name == name, f"名单第 {j} 行与已有用户不符"
+                st.role == "student"
+                and (len(header) == 2 or st.name == name)
+                and st.sponsor == u.id,
+                f"第 {j} 行与已有账号不符或不归本教师管理。",
             )
         else:
-            st = create_user(s, account, name, "student", pw)
+            st = create_user(s, account, name, "student", pw, days=days, sponsor=u.id)
         if not s.query(Member).filter_by(student=st.id, group_id=i).first():
             add(s, Member, student=st.id, group_id=i)
             n += 1
+    require(seen, "请提供学生名单")
     audit(s, u, "导入名单", i)
     s.commit()
-    return {"count": n}
+    return {"count": n, "days": days}
+
+
+class Lifetime(Input):
+    students: list[str] = Field(min_length=1, max_length=500)
+    days: int = Field(ge=0, le=3650)
+
+
+@router.put("/groups/{i}/validity")
+def validity(i: str, x: Lifetime, u=AUTH, s=DB):
+    group(s, u, i, True)
+    rows = (
+        s.query(User)
+        .join(Member, Member.student == User.id)
+        .filter(
+            Member.group_id == i,
+            User.id.in_(x.students),
+            User.role == "student",
+            User.sponsor == u.id,
+        )
+        .all()
+    )
+    check(len(rows) == len(set(x.students)), "只能调整自己班级中由本人管理的学生账号。")
+    end = now() + x.days * 86400
+    for student in rows:
+        if not x.days or not student.expires_at or student.expires_at <= now():
+            s.query(Ticket).filter_by(user=student.id).delete()
+        student.expires_at = end
+    audit(s, u, "调整学生账号有效期", f"{i} / {len(rows)}人 / {x.days}天")
+    s.commit()
+    return dict(count=len(rows), expires_at=end)
 
 
 class Scenario(Input):

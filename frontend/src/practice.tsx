@@ -408,6 +408,7 @@ function App() {
         text: draft.text,
         level: draft.level,
         limit: draft.limit,
+        scope: draft.scope,
         provider: studio.config.provider,
         images: online
           ? draft.pictures.filter((p) => p.selected).map((p) => p.url)
@@ -468,6 +469,7 @@ function App() {
       text: r.text,
       level: r.level,
       limit: r.limit,
+      scope: r.scope || [],
       pictures: r.images.map((url, i) => ({
         url,
         where: "图 " + (i + 1),
@@ -697,7 +699,19 @@ function App() {
                 s={card}
               />
             )}
-            {done && <Report {...{ studio, enlarge }} s={card} />}
+            {done && (
+              <Report
+                studio={{
+                  ...studio,
+                  repeatGaps: (scope: string[]) => {
+                    edit({ ...initial, scope });
+                    go("home");
+                  },
+                }}
+                enlarge={enlarge}
+                s={card}
+              />
+            )}
           </>
         )}
       </main>

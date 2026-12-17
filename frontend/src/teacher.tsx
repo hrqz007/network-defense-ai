@@ -616,10 +616,24 @@ function Pick({ items, value, set }: any) {
   );
 }
 export function Manage() {
-  const { h, course, t, g, run, choose, state, refresh, msg } = useApp();
+  const {
+    h,
+    course,
+    t,
+    g,
+    run,
+    choose,
+    state,
+    refresh,
+    msg,
+    focusPrep,
+    goPrep,
+  } = useApp();
   const owned = h.courses.filter((v) => v.owned),
     groups = h.groups.filter((v) => find(owned, v.course));
   const [action, show] = useState(state.action || ""),
+    [days, setDays] = useState(150),
+    [managed, manage] = useState<any>(),
     [gid, select] = useState(find(groups, g?.id)?.id || groups[0]?.id || ""),
     [cid, setC] = useState(find(owned, course?.id)?.id || owned[0]?.id || ""),
     [name, setN] = useState(""),
@@ -662,7 +676,11 @@ export function Manage() {
       if (action === "roster") {
         const r = await api(
           "groups/" + gid + "/roster",
-          fileForm(files, "file"),
+          (() => {
+            const f = fileForm(files, "file");
+            f.append("days", String(days));
+            return f;
+          })(),
         );
         msg("新增 " + r.count + " 名学生");
         setFiles([]);
@@ -678,18 +696,19 @@ export function Manage() {
     course: "新建课程",
     group: "创建教学班",
     roster: "导入学生",
-    task: "发布任务",
+    task: focusPrep ? "发布原课程任务" : "发布任务",
     policy: "调整开放策略",
   };
   return (
     <>
+      {managed && <Validity group={managed} close={() => manage(null)} />}
       <Heading title="课程与任务" sub="按课程建立教学班，再向班级发布任务">
         {Object.entries(actions)
           .slice(0, 4)
           .map(([k, v]) => (
             <Btn
               key={k}
-              kind={k === "task" ? "primary" : ""}
+              kind={k === "task" && !focusPrep ? "primary" : ""}
               onClick={() => open(k)}
               disabled={
                 k === "group" ? !owned.length : k !== "course" && !groups.length
@@ -698,6 +717,15 @@ export function Manage() {
               {v}
             </Btn>
           ))}
+        {focusPrep && (
+          <Btn
+            kind="primary"
+            onClick={() => goPrep("publish")}
+            disabled={!groups.length}
+          >
+            发布预答辩
+          </Btn>
+        )}
       </Heading>
       {h.courses.map((c) => (
         <section key={c.id} className="panel">
@@ -713,7 +741,12 @@ export function Manage() {
               <div key={group.id}>
                 <h3>
                   {group.name} ·{" "}
-                  {h.members.filter((m) => m.group_id === group.id).length} 人
+                  {h.members.filter((m) => m.group_id === group.id).length} 人{" "}
+                  {c.owned && (
+                    <Btn kind="text" onClick={() => manage(group)}>
+                      管理有效期
+                    </Btn>
+                  )}
                 </h3>
                 {h.tasks
                   .filter((x) => x.group_id === group.id)
@@ -796,9 +829,18 @@ export function Manage() {
           {action === "roster" && (
             <>
               <p>
-                表头依次为 学号、姓名、初始密码。使用 UTF-8 CSV 或
-                XLSX，学号列设为文本，密码至少 10 位。已有学生保留原密码。
+                表头为 用户名、密码 或 学号、姓名、初始密码。使用 UTF-8 CSV 或
+                XLSX，账号列设为文本，密码至少 10
+                位。已有学生沿用原密码和有效期。
               </p>
+              <Field
+                label="新账号有效天数 · 默认 150 天"
+                type="number"
+                min={1}
+                max={3650}
+                value={days}
+                onChange={setDays}
+              />
               <Drop
                 files={files}
                 setFiles={setFiles}
@@ -1025,5 +1067,104 @@ export function CalculatorPage() {
         </section>
       </div>
     </>
+  );
+}
+function Validity({ group, close }: any) {
+  const { h, run, refresh, msg } = useApp();
+  const people = h.members.filter((m) => m.group_id === group.id);
+  const [ids, pick] = useState<string[]>([]),
+    [days, setDays] = useState(150);
+  function change(d) {
+    if (
+      !ids.length ||
+      !confirm(
+        "确认" +
+          (d
+            ? "将所选 " +
+              ids.length +
+              " 位学生的账号有效期从现在起重设为 " +
+              d +
+              " 天？"
+            : "立即停用所选学生的访问权限？"),
+      )
+    )
+      return;
+    run(async () => {
+      await api(
+        "groups/" + group.id + "/validity",
+        { students: ids, days: d },
+        "PUT",
+      );
+      await refresh();
+      pick([]);
+      msg("已调整账号有效期");
+    });
+  }
+  return (
+    <Modal title={group.name + " · 学生账号有效期"} close={close} wide>
+      <p>
+        从本次设置起重新计时。到期后自动禁止访问，保留作业和点评。调整会影响该账号加入的所有班级。
+      </p>
+      <div className="row">
+        <Btn
+          kind="text"
+          onClick={() =>
+            pick(
+              ids.length
+                ? []
+                : people.filter((p) => p.manageable).map((p) => p.id),
+            )
+          }
+        >
+          {ids.length ? "取消选择" : "选择全班"}
+        </Btn>
+        <Field
+          label="有效天数"
+          type="number"
+          value={days}
+          min={1}
+          max={3650}
+          onChange={setDays}
+        />
+        <Btn
+          kind="primary"
+          disabled={!ids.length || days < 1 || days > 3650}
+          onClick={() => change(days)}
+        >
+          重设有效期
+        </Btn>
+        <Btn disabled={!ids.length} onClick={() => change(0)}>
+          立即到期
+        </Btn>
+      </div>
+      {people.map((v) => (
+        <label key={v.id} className="check taskLine">
+          <input
+            type="checkbox"
+            disabled={!v.manageable}
+            checked={ids.includes(v.id)}
+            onChange={() =>
+              pick(
+                ids.includes(v.id)
+                  ? ids.filter((x) => x !== v.id)
+                  : [...ids, v.id],
+              )
+            }
+          />
+          <span>
+            {v.name}　{v.login}
+          </span>
+          <span>
+            {!v.enabled
+              ? "已停用"
+              : v.expires_at <= h.now
+                ? "已到期"
+                : Math.ceil((v.expires_at - h.now) / 86400) + " 天"}
+            　{fmt(v.expires_at)}
+            {!v.manageable && " · 请联系管理员"}
+          </span>
+        </label>
+      ))}
+    </Modal>
   );
 }

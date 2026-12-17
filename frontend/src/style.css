@@ -418,6 +418,20 @@ header,
   color: #a5c1d5;
   margin-top: 2px;
 }
+.legacyPages {
+  margin: 18px 0;
+  border-top: 1px solid #ffffff21;
+}
+.legacyPages summary {
+  padding: 18px 13px;
+  color: #acbed1;
+  cursor: pointer;
+  font-size: 13px;
+}
+#prep-history,
+#prep-tasks {
+  scroll-margin-top: 84px;
+}
 .roleTitle {
   color: #8ca9c4;
   font-size: 12px;

@@ -1,0 +1,340 @@
+.prep {
+  color: #17304a;
+}
+.prep h2,
+.prep h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.prep h2 svg,
+.prep h3 svg {
+  width: 19px;
+  height: 19px;
+}
+.prep .heading {
+  margin: 8px 0 23px;
+}
+.prep .panel {
+  margin-bottom: 18px;
+}
+.prep .taskDesc {
+  margin: 0 0 14px;
+  white-space: pre-wrap;
+}
+.prep .freePrep,
+.prep .actionsPrep,
+.prepForm .actionsPrep,
+.practiceBranch,
+.taskPrep,
+.qlist > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.prep .freePrep {
+  background: #eef9f7;
+  border-color: #cce6df;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.freePrep p,
+.taskPrep small,
+.prepGrid small,
+.prepForm small {
+  color: #526980;
+  display: block;
+  font-size: 13px;
+}
+.taskPrep {
+  display: flex;
+  width: 100%;
+  padding: 17px 4px;
+  border-bottom: 1px solid var(--line);
+  justify-content: space-between;
+}
+.taskPrep > span:first-child {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.taskPrep b {
+  font-size: 16px;
+}
+.taskPrep:hover:not(:disabled) {
+  background: #f3f9f9;
+  color: #00786f;
+}
+.prepForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.prepForm p,
+.proofBlock p,
+.submittedAnswer,
+.reviewPack p {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.practiceBranch {
+  padding: 4px;
+  background: #edf2f7;
+  border-radius: 8px;
+}
+.practiceBranch button {
+  text-align: center;
+  flex: 1;
+  padding: 9px;
+  border-radius: 6px;
+}
+.practiceBranch .on {
+  background: white;
+  color: var(--accent);
+  font-weight: bold;
+  box-shadow: 0 2px 6px #12476812;
+}
+.prepForm .row .field {
+  flex: 1;
+}
+.prepGrid {
+  display: grid;
+  grid-template-columns: minmax(250px, 32fr) minmax(0, 68fr);
+  align-items: stretch;
+  gap: 17px;
+}
+.prepGrid.author {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+}
+.prepGrid .panel {
+  padding: 22px 24px;
+  min-width: 0;
+}
+.qlist > button {
+  width: 100%;
+  align-items: start;
+  margin: 3px 0;
+  padding: 13px 11px;
+  border-left: 4px solid transparent;
+  border-radius: 4px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.qlist > button.selected {
+  background: #e6f7f5;
+  border-left-color: #00887d;
+  color: #0b453f;
+}
+.qlist > button b {
+  color: #007970;
+}
+.qlist > button svg {
+  flex: none;
+  color: var(--accent);
+}
+.qlist details {
+  margin-top: 9px;
+}
+.qlist details summary {
+  color: #006d65;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.qlist .sectionHead {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.qlist .sectionHead span {
+  overflow-wrap: anywhere;
+}
+.prepGrid hr {
+  margin: 22px 0;
+  border: none;
+  border-top: 1px solid var(--line);
+}
+.writing > h2 {
+  font-size: 21px;
+  line-height: 1.55;
+  margin: 6px 0 14px;
+  overflow-wrap: anywhere;
+}
+.writing > h3 {
+  margin: 14px 0;
+  font-size: 17px;
+}
+.writing > .sectionHead {
+  margin-bottom: 4px;
+}
+.writing textarea {
+  min-height: 120px;
+}
+.prep .actionsPrep {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin: 15px 0;
+}
+.prepGrid .mind {
+  margin: 17px 0;
+}
+.prepGrid .mind .chatInput input {
+  min-height: 42px;
+}
+.prepGrid .mind .chatInput button {
+  height: 42px;
+}
+.proofList {
+  overflow: auto;
+  max-height: calc(100dvh - 175px);
+  position: sticky;
+  top: 70px;
+}
+.proofList > a {
+  display: block;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+.proofBlock,
+.qedit {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.proofBlock img {
+  max-width: 100%;
+  margin-top: 8px;
+}
+.qedit select {
+  width: 60%;
+}
+.submittedAnswer {
+  background: #f1f6fa;
+  padding: 14px;
+  border-radius: 7px;
+  margin: 10px 0;
+}
+.teacherComment,
+.reviewPack > summary {
+  font-weight: 600;
+  color: #00766c;
+}
+.prep .webPractice {
+  min-height: 0;
+}
+.prep .webPractice .session {
+  min-height: 650px;
+}
+.prep .webPractice .privacy {
+  margin-bottom: 0;
+}
+.prep .webPractice .modeRow {
+  margin-top: 12px;
+}
+.prepWait {
+  text-align: center;
+  padding: 42px;
+}
+.prepWait p {
+  margin: 18px auto;
+}
+@media (max-width: 1150px) {
+  .prep .webPractice .modeRow button {
+    padding: 14px;
+    gap: 8px;
+  }
+  .prep .webPractice .modeRow button small {
+    font-size: 11px;
+  }
+  .prep .webPractice .modeRow .modeIcon {
+    display: none;
+  }
+  .prep .webPractice .modeRow button b {
+    font-size: 15px;
+  }
+}
+@media (max-width: 900px) {
+  .prepGrid,
+  .prepGrid.author {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proofList {
+    position: static;
+    max-height: 52vh;
+  }
+  .prepGrid .panel {
+    padding: 16px;
+    margin: 0;
+  }
+  .prep .heading {
+    flex-wrap: wrap;
+  }
+  .taskPrep .pill {
+    white-space: normal;
+    flex-shrink: 0;
+    max-width: 38%;
+  }
+  .prep .webPractice .modeRow {
+    gap: 5px;
+  }
+  .prep .webPractice .modeRow button {
+    padding: 10px 5px;
+  }
+  .prep .webPractice .modeRow button b {
+    font-size: 13px;
+  }
+}
+.qlist > button > b {
+  flex: none;
+  min-width: 21px;
+  white-space: nowrap;
+  background: transparent !important;
+}
+.qlist .scopeMini details {
+  margin: 2px 0;
+  padding: 3px;
+  border: none;
+}
+.scopeMini {
+  max-height: 190px;
+  overflow: auto;
+}
+.writing {
+  scroll-margin-top: 76px;
+}
+.prep .webPractice .session {
+  height: calc(100dvh - 300px);
+  min-height: 562px;
+}
+@media (max-width: 900px) {
+  .scopeMini {
+    max-height: 90px;
+  }
+  .qlist hr {
+    margin: 12px 0;
+  }
+  .qlist > button {
+    padding: 9px 6px;
+  }
+  .prep .webPractice .session {
+    height: auto;
+    min-height: 0;
+  }
+  .qlist {
+    max-height: 49dvh;
+    overflow: auto;
+  }
+}
+@media (min-width: 1180px) {
+  .prep .heading h1 {
+    font-size: 28px;
+  }
+  .prepGrid .qlist > button {
+    font-size: 16px;
+  }
+  .prepGrid .qlist h2,
+  .prepGrid .writing h3 {
+    font-size: 18px;
+  }
+  .prepGrid .writing > h2 {
+    font-size: 22px;
+  }
+}

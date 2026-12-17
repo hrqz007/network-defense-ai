@@ -26,7 +26,9 @@ import {
   LoaderCircle,
 } from "lucide-react";
 import { api, Btn, Field, Pill } from "./core";
+import { ScopePicker } from "./courseScope";
 export const initial = {
+  scope: [] as string[],
   mode: "generate",
   topic: "",
   text: "",
@@ -92,6 +94,7 @@ export function Setup({
       mode,
       level: d.level,
       limit: d.limit,
+      scope: d.scope,
     });
     tell("");
   }
@@ -108,7 +111,7 @@ export function Setup({
     locked.current = true;
     loading(true);
     try {
-      const data = await api("material", form);
+      const data = await api((studio.prefix || "") + "material", form);
       if (asPic) {
         const pics = [
           ...(pic ? d.pictures : []),
@@ -125,6 +128,7 @@ export function Setup({
             mode: "image",
             level: d.level,
             limit: d.limit,
+            scope: d.scope,
             pictures: pics,
           });
         } else set({ pictures: pics });
@@ -203,6 +207,12 @@ export function Setup({
               <small>{pic ? "每次最多 3 张" : "单份不超过 25 MB"}</small>
             )}
           </div>
+          {studio.prefix && !gen && (
+            <p className="settingNote">
+              上传或粘贴图片后，课程服务器会先读取文件。请提前遮盖敏感信息。开始
+              AI 练习后才向服务商发送选定内容。
+            </p>
+          )}
           {gen ? (
             <>
               <p>可以让 AI 自由出题，也可以写一个自己的题目或场景。</p>
@@ -289,7 +299,9 @@ export function Setup({
                   {waiting ? (
                     <>
                       <LoaderCircle className="spin" />
-                      正在本机读取…
+                      {studio.prefix
+                        ? "正在由课程服务器读取…"
+                        : "正在本机读取…"}
                     </>
                   ) : (
                     <>
@@ -450,12 +462,19 @@ export function Setup({
               ? "逐题反馈，可随时看提示，适合边学边练。"
               : "像课堂一样连续回答，结束后集中看反馈。"}
           </p>
-          <h3>提问轮数</h3>
+          <ScopePicker
+            curriculum={studio.curriculum}
+            scope={d.scope}
+            locked={!!studio.locked}
+            set={(scope) => set({ scope })}
+          />
+          <h3>提问轮数{studio.locked ? " · 教师指定" : ""}</h3>
           <div className="roundChoices">
             {[3, 5, 8, 10].map((n) => (
               <button
                 key={n}
                 className={n === d.limit ? "on" : ""}
+                disabled={!!studio.locked}
                 onClick={() => set({ limit: n })}
               >
                 {n} 轮
@@ -497,7 +516,7 @@ export function Setup({
                 : "配置 API Key 开始答辩"}{" "}
               <ArrowRight />
             </Btn>
-            {!pic && (
+            {!pic && (!studio.locked || studio.demo) && (
               <Btn
                 kind="text"
                 disabled={busy || waiting || !(gen || d.text.trim())}
@@ -514,7 +533,9 @@ export function Setup({
       </div>
       <div className="privacy line">
         <ShieldCheck />{" "}
-        个人练习仅保存在本机，不计入课程成绩。正式答辩在教室进行。
+        {studio.prefix
+          ? "练习保存在个人账户。只有主动提交教师任务时，任课教师才能看到所交内容。"
+          : "个人练习仅保存在本机，不计入课程成绩。正式答辩在教室进行。"}
       </div>
     </>
   );

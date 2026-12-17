@@ -1,0 +1,35 @@
+{
+  "单位": "只统计对话上下文的紧凑 JSON 字符数，不含提示词、原题、当前消息或图片。不是 token、费用或模型效果。",
+  "方法": "合成 60 轮学生问答和逐轮摘要。直接运行实际记忆代码，不请求模型。第 26 轮埋入旧参数，第 61 轮更正。",
+  "samples": [
+    {
+      "rounds": 10,
+      "full_history_chars": 4697,
+      "bounded_context_chars": 1572,
+      "notes": 10,
+      "recent": 3
+    },
+    {
+      "rounds": 30,
+      "full_history_chars": 14142,
+      "bounded_context_chars": 1629,
+      "notes": 30,
+      "recent": 3
+    },
+    {
+      "rounds": 60,
+      "full_history_chars": 28302,
+      "bounded_context_chars": 1629,
+      "notes": 48,
+      "recent": 3
+    }
+  ],
+  "question": "档案室打印机归属哪个 VLAN？",
+  "target": "VLAN 217",
+  "recent_only_hit": false,
+  "summary_only_hit": false,
+  "recalled_rounds": [
+    26
+  ],
+  "correction": "旧参数已移除，保留 VLAN 318"
+}
