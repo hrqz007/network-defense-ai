@@ -1,0 +1,125 @@
+annotated-doc==0.0.7
+    # via
+    #   -c requirements.txt
+    #   fastapi
+annotated-types==0.8.0
+    # via
+    #   -c requirements.txt
+    #   pydantic
+anyio==4.16.0
+    # via
+    #   -c requirements.txt
+    #   fastapi
+    #   httpx
+    #   starlette
+certifi==2026.11.20
+    # via
+    #   -c requirements.txt
+    #   httpcore
+    #   httpx
+click==8.5.1
+    # via
+    #   -c requirements.txt
+    #   uvicorn
+defusedxml==0.7.1
+    # via
+    #   -c requirements.txt
+    #   -r requirements-student.in
+et-xmlfile==2.0.0
+    # via
+    #   -c requirements.txt
+    #   openpyxl
+fastapi==0.168.1
+    # via
+    #   -c requirements.txt
+    #   -r requirements-student.in
+h11==0.16.0
+    # via
+    #   -c requirements.txt
+    #   httpcore
+    #   uvicorn
+httpcore==1.0.9
+    # via
+    #   -c requirements.txt
+    #   httpx
+httpx==0.28.1
+    # via
+    #   -c requirements.txt
+    #   -r requirements-student.in
+idna==3.22
+    # via
+    #   -c requirements.txt
+    #   anyio
+    #   httpx
+lxml==6.2.1
+    # via
+    #   -c requirements.txt
+    #   python-docx
+    #   python-pptx
+openpyxl==3.1.5
+    # via
+    #   -c requirements.txt
+    #   -r requirements-student.in
+opentelemetry-api==1.46.1
+    # via
+    #   -c requirements.txt
+    #   fastapi
+pillow==13.0.0
+    # via
+    #   -c requirements.txt
+    #   -r requirements-student.in
+    #   python-pptx
+pydantic==2.14.4
+    # via
+    #   -c requirements.txt
+    #   -r requirements-student.in
+    #   fastapi
+pydantic-core==2.50.5
+    # via
+    #   -c requirements.txt
+    #   pydantic
+pypdfium2==5.15.2
+    # via
+    #   -c requirements.txt
+    #   -r requirements-student.in
+python-docx==1.2.0
+    # via
+    #   -c requirements.txt
+    #   -r requirements-student.in
+python-multipart==0.0.34
+    # via
+    #   -c requirements.txt
+    #   -r requirements-student.in
+python-pptx==1.0.2
+    # via
+    #   -c requirements.txt
+    #   -r requirements-student.in
+starlette==1.10.0
+    # via
+    #   -c requirements.txt
+    #   fastapi
+typing-extensions==4.16.0
+    # via
+    #   -c requirements.txt
+    #   anyio
+    #   fastapi
+    #   opentelemetry-api
+    #   pydantic
+    #   pydantic-core
+    #   python-docx
+    #   python-pptx
+    #   starlette
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via
+    #   -c requirements.txt
+    #   fastapi
+    #   pydantic
+uvicorn==0.58.0
+    # via
+    #   -c requirements.txt
+    #   -r requirements-student.in
+xlsxwriter==3.3.6
+    # via
+    #   -c requirements.txt
+    #   python-pptx

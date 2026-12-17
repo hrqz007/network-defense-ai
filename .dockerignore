@@ -1,0 +1,17 @@
+**
+!app/
+!app/*.py
+!alembic.ini
+!migrations/
+!migrations/env.py
+!migrations/versions/
+!migrations/versions/*.py
+!requirements.txt
+!frontend/
+!frontend/index.html
+!frontend/package*.json
+!frontend/vite.config.ts
+!frontend/tsconfig.json
+!frontend/src/
+!frontend/src/*.tsx
+!frontend/src/*.css

@@ -1,0 +1,37 @@
+name: network-defense-ai
+services:
+  db:
+    image: postgres:15-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nda
+      POSTGRES_DB: network_defense
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?configure database password}
+    volumes:
+      - database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U nda -d network_defense"]
+      interval: 5s
+      retries: 20
+      timeout: 4s
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8765:8000"
+    environment:
+      NDA_MODE: live
+      NDA_DATABASE_URL: postgresql+psycopg://nda:${POSTGRES_PASSWORD}@db:5432/network_defense
+      NDA_ADMIN_PASSWORD: ${NDA_ADMIN_PASSWORD:?configure initial admin}
+      NDA_MASTER_KEY: ${NDA_MASTER_KEY:?configure encryption key}
+      NDA_ALLOWED_HOSTS: ${NDA_ALLOWED_HOSTS:-api.deepseek.com,dashscope.aliyuncs.com,api.moonshot.cn,api.openai.com}
+      NDA_HTTPS: "1"
+      NDA_PARALLEL: ${NDA_PARALLEL:-6}
+    volumes:
+      - uploads:/srv/storage
+volumes:
+  database:
+  uploads:

@@ -1,0 +1,1 @@
+开发版调试使用两个终端，先在根目录执行 python -m uvicorn app.main:app --port 8765，再到 frontend 执行 npm ci 与 npm run dev。正式构建执行 npm run build。

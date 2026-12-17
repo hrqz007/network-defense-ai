@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pydantic
+httpx
+python-multipart
+python-docx
+python-pptx
+pypdfium2>=5.15.2,<6
+openpyxl
+Pillow
+defusedxml

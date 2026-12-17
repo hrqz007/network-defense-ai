@@ -1,0 +1,1347 @@
+body {
+  background: #f4f7fa;
+}
+.studentApp {
+  --ink: #102b48;
+  --line: #dce5ef;
+  --soft: #ebf7f4;
+  --navy: #102b48;
+  min-height: 100dvh;
+}
+.studentApp .spread,
+.line,
+.pnav,
+.navin,
+.pbrand,
+.ptabs,
+.ptabs button,
+.apiGear,
+.pbrand span,
+.modeRow button,
+.modeIcon,
+.keyentry,
+.record,
+.record > button,
+.navlist button,
+.mentor,
+.ok,
+.thumb .previewPic span {
+  display: flex;
+  align-items: center;
+}
+.studentApp .spread,
+.keyentry,
+.record > button {
+  justify-content: space-between;
+  gap: 12px;
+}
+.line {
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.studentApp button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #27b7ac;
+  outline-offset: 2px;
+}
+.studentApp .btn {
+  min-height: 38px;
+}
+.studentApp .btn.text {
+  min-height: 30px;
+  padding: 4px;
+}
+.studentApp .btn.primary {
+  background: #007e75;
+  color: #fff;
+  min-height: 42px;
+  padding: 9px 18px;
+}
+.studentApp .btn.primary:not(:disabled):hover {
+  background: #006b65;
+}
+.studentApp .btn:disabled {
+  opacity: 0.55;
+}
+.studentApp .notice {
+  margin-bottom: 14px;
+}
+.notice.line .btn {
+  margin-left: auto;
+}
+.studentApp .spread h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pnav {
+  background: #102b48;
+  color: #fff;
+  height: 74px;
+}
+.navin,
+.practiceMain {
+  width: min(1140px, 92%);
+  margin: 0 auto;
+}
+.navin {
+  height: 100%;
+  gap: 65px;
+}
+.pbrand {
+  font-size: 21px;
+  font-weight: 700;
+  gap: 11px;
+  color: white;
+  white-space: nowrap;
+  letter-spacing: 1px;
+}
+.pbrand span,
+.modeIcon,
+.mentor {
+  justify-content: center;
+  flex-shrink: 0;
+}
+.pbrand span {
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
+  background: #009b90;
+}
+.studentApp .pbrand svg {
+  width: 25px;
+  height: 25px;
+}
+.ptabs {
+  height: 100%;
+  gap: 32px;
+}
+.ptabs button {
+  height: 100%;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 15px;
+  color: #cad8e8;
+  border-bottom: 3px solid transparent;
+  padding: 3px 3px 0;
+  white-space: nowrap;
+}
+.ptabs button.current,
+.ptabs button:hover {
+  color: white;
+  border-color: #44d5bd;
+}
+.apiGear {
+  border: 1px solid #486077;
+  background: #1d3b59;
+  border-radius: 8px;
+  padding: 9px 13px;
+  gap: 8px;
+  font-size: 13px;
+  margin-left: auto;
+  color: #f6faff;
+  white-space: nowrap;
+}
+.apiGear span {
+  width: 1px;
+  height: 15px;
+  background: #5a7186;
+  margin: 0 5px;
+}
+.apiGear:hover {
+  background: #28506d;
+}
+.apiGear i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffc46c;
+}
+.apiGear .green {
+  background: #4ee8bd;
+}
+.practiceMain {
+  padding: 34px 0 38px;
+}
+.ptitle {
+  margin: 0 0 25px;
+}
+.ptitle h1 {
+  font-size: 28px;
+}
+.ptitle p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.modeRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+  margin-bottom: 22px;
+}
+.modeRow button,
+.paper {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 13px;
+  min-width: 0;
+  box-shadow: 0 3px 8px #102b4803;
+}
+.modeRow button {
+  gap: 15px;
+  padding: 21px;
+  position: relative;
+}
+.modeRow button.on {
+  background: #f0faf8;
+  border-color: #00897d;
+  box-shadow: inset 0 0 0 0.5px #00897d;
+}
+.modeRow b {
+  font-size: 17px;
+  display: block;
+}
+.modeRow button small {
+  font-size: 13px;
+  display: block;
+  margin-top: 2px;
+}
+.modeRow button:hover {
+  border-color: #6cb9b2;
+}
+.modeIcon {
+  width: 47px;
+  height: 47px;
+  background: #ebf1fc;
+  border-radius: 12px;
+  color: #3265af;
+}
+.modeRow button:nth-child(3) .modeIcon {
+  color: #665aa8;
+  background: #f1effa;
+}
+.modeRow button:first-child .modeIcon {
+  color: #007f75;
+  background: #ddf3ef;
+}
+.modeRow button.on b {
+  color: #006d64;
+}
+.studentApp .modeIcon svg {
+  width: 25px;
+  height: 25px;
+}
+.modeRow .chosen,
+.modeRow button > i {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.modeRow button > i {
+  border: 1px solid #c9d7e4;
+  border-radius: 100%;
+  width: 17px;
+  height: 17px;
+}
+.studentApp .modeRow .chosen {
+  fill: #008678;
+  color: white;
+  width: 22px;
+  height: 22px;
+}
+.pgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 20px;
+}
+.pgrid > * {
+  min-width: 0;
+}
+.paper {
+  padding: 26px 28px;
+}
+.pedit h2,
+.options h2 {
+  font-size: 18px;
+}
+.pedit > p {
+  margin: 6px 0 14px;
+  color: #61778b;
+}
+.studentApp textarea {
+  font-size: 15px;
+  padding: 14px;
+  line-height: 1.75;
+}
+.topicBox {
+  min-height: 120px;
+}
+.tagTitle {
+  display: block;
+  margin: 20px 0 10px;
+  font-weight: 600;
+}
+.tagTitle textarea {
+  margin-top: 10px;
+}
+.tagRow {
+  gap: 9px;
+}
+.tagRow button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 7px;
+  background: #f5f8fb;
+  border: 1px solid #e3eaf1;
+  padding: 7px 13px;
+  color: #395570;
+  font-size: 13px;
+}
+.tagRow button:hover,
+.tagRow button.selected,
+.navlist button.selected,
+.roundChoices button.on {
+  color: #00786e;
+  background: #e9f8f4;
+  border-color: #7bc4b7;
+}
+.method,
+.seq,
+.citation {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.method {
+  background: #f4f8fc;
+  padding: 16px;
+  border-radius: 9px;
+  margin-top: 23px;
+}
+.method svg {
+  color: #3476ab;
+  margin-top: 3px;
+}
+.method p {
+  font-size: 13px;
+  line-height: 1.78;
+  margin: 4px 0 0;
+}
+.options {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+.options h2 svg {
+  color: var(--accent);
+}
+.options h3 {
+  font-size: 14px;
+  margin: 18px 0 8px;
+}
+.seg,
+.roundChoices {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.seg {
+  border-radius: 8px;
+  padding: 4px;
+  background: #eef3f8;
+}
+.seg button,
+.roundChoices button {
+  flex: 1;
+  text-align: center;
+  color: #4a627a;
+  border-radius: 6px;
+  padding: 7px 3px;
+}
+.seg button.on {
+  box-shadow: 0 1px 4px #14345520;
+  color: #007e75;
+  background: white;
+  font-weight: 600;
+}
+.roundChoices button {
+  border: 1px solid var(--line);
+}
+.settingNote {
+  font-size: 12px;
+  margin: 7px 0 0;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.keyentry {
+  border-top: 1px solid var(--line);
+  margin: 21px 0 0;
+  padding: 16px 0 8px;
+  width: 100%;
+  color: var(--accent);
+}
+.keyentry span:nth-child(2) {
+  text-align: right;
+  font-size: 13px;
+}
+.actionArea {
+  margin-top: auto;
+  display: grid;
+  gap: 5px;
+}
+.actionArea small {
+  line-height: 1.7;
+  margin-bottom: 7px;
+}
+.studentApp .actionArea .primary {
+  min-height: 46px;
+  font-size: 15px;
+}
+.studentApp .actionArea .text {
+  font-size: 13px;
+}
+.privacy {
+  justify-content: center;
+  margin-top: 21px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.dropPractice {
+  border: 1.5px dashed #96b8cc;
+  background: #f6fafd;
+  color: var(--muted);
+  margin-top: 17px;
+  width: 100%;
+  height: 147px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 11px;
+}
+.dropPractice:hover,
+.dropPractice.over {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+.studentApp .dropPractice svg,
+.studentApp .nothing > svg {
+  color: var(--accent);
+  width: 32px;
+  height: 32px;
+}
+.dropPractice.short {
+  height: 68px;
+  gap: 2px;
+  font-size: 13px;
+}
+.dropPractice.short svg {
+  display: none;
+}
+.filebar {
+  border-radius: 8px;
+  background: var(--soft);
+  padding: 8px 13px;
+  overflow-wrap: anywhere;
+  margin-top: 18px;
+}
+.thumbnails {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+  gap: 12px;
+}
+.thumb {
+  min-width: 0;
+  background: #f5f8fa;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  padding: 5px 9px 2px;
+}
+.thumb.checked {
+  border-color: #60b4a9;
+  background: #f0faf7;
+}
+.thumb .check {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.thumb .btn {
+  min-height: 23px;
+}
+.previewPic,
+.imageList button {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.previewPic img,
+.imageList img {
+  display: block;
+  width: 100%;
+  max-height: 145px;
+  object-fit: contain;
+  background: #fff;
+}
+.topology img,
+.imageList img {
+  max-height: 270px;
+}
+.previewPic svg,
+.imageList button > span {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  background: #173554dd;
+  border-radius: 6px;
+  padding: 4px;
+  color: white;
+}
+.studentApp .previewPic svg {
+  width: 26px;
+  height: 26px;
+}
+.imgLayer {
+  position: fixed;
+  inset: 0;
+  padding: 68px 15px 32px;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: auto;
+  background: #071e32e8;
+}
+.imgLayer img {
+  width: max(100%, 1100px);
+  max-width: none;
+  background: white;
+  margin: auto;
+}
+.imgLayer button {
+  position: fixed;
+  top: 12px;
+  right: 20px;
+  color: #fff;
+  background: #1b476c;
+  padding: 9px 15px;
+  border-radius: 6px;
+}
+.keybox > p {
+  margin-top: 0;
+}
+.keybox small {
+  display: block;
+  line-height: 1.8;
+}
+.keybox details,
+.keybox .pass {
+  margin: 8px 0 14px;
+}
+.keybox .preset {
+  border-radius: 8px;
+  background: #f1f7fa;
+  color: #4e667b;
+  padding: 10px 13px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.preset svg {
+  color: #008376;
+}
+.keybox .spread:last-child {
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.keybox .pass {
+  position: relative;
+}
+.keybox .pass input {
+  padding-right: 44px;
+}
+.keybox .pass button {
+  position: absolute;
+  right: 6px;
+  top: 2px;
+}
+.keybox .notice,
+.keybox .ok {
+  margin-top: 14px;
+}
+.studentApp .ok {
+  background: var(--soft);
+  padding: 10px 14px;
+  color: #00776b;
+  gap: 10px;
+  border-radius: 9px;
+  margin-bottom: 15px;
+}
+.ok button {
+  margin-left: auto;
+}
+.guideGrid {
+  grid-template-columns: 300px minmax(0, 1fr);
+  align-items: start;
+}
+.navlist {
+  padding: 10px;
+}
+.navlist button {
+  gap: 13px;
+  border-radius: 7px;
+  padding: 11px 14px;
+  width: 100%;
+}
+.navlist button span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.navlist button:hover,
+.record:hover {
+  background: #f6f9fb;
+}
+.navlist button svg {
+  margin-left: auto;
+}
+.guide h2 {
+  font-size: 22px;
+}
+.seq {
+  align-items: baseline;
+  line-height: 1.8;
+  margin-top: 13px;
+}
+.seq strong {
+  background: #e7f5f3;
+  color: #00796d;
+  text-align: center;
+  flex: 0 0 25px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 25px;
+}
+.try,
+.opinion {
+  background: #fff7e9;
+  color: #77521d;
+  border-radius: 9px;
+  padding: 14px 16px;
+  line-height: 1.8;
+  margin: 20px 0;
+}
+.opinion {
+  background: var(--soft);
+  color: var(--accent);
+  margin: 14px 0;
+}
+.opinion p {
+  margin: 5px 0 0;
+  font-size: 14px;
+}
+.nothing,
+.preparation {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 9px;
+  padding: 58px 16px;
+}
+.nothing h2 {
+  justify-content: center;
+}
+.record button:first-child {
+  flex: 1;
+  padding: 17px 0;
+  min-width: 0;
+}
+.record button:first-child span:nth-child(1) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.record button:first-child > span:nth-child(2),
+.crit button {
+  color: var(--accent);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.record small,
+.toolFact small {
+  display: block;
+  margin-top: 5px;
+}
+.record b {
+  margin-right: 6px;
+}
+.record {
+  padding: 0 10px;
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+.record:last-child {
+  border-bottom: 0;
+}
+.previous {
+  padding: 5px 15px;
+}
+.practiceMain.inRun {
+  width: min(1320px, 95%);
+  padding-top: 21px;
+}
+.runHead {
+  margin: 0 0 15px;
+}
+.runHead small {
+  white-space: nowrap;
+}
+.runHead h2 {
+  font-size: 19px;
+}
+.preparation > svg {
+  width: 32px !important;
+  height: 32px !important;
+  color: var(--accent);
+}
+.milestones {
+  justify-content: center;
+  color: var(--accent);
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+.session {
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  height: calc(100dvh - 192px);
+  min-height: 530px;
+}
+.convo,
+.evidence {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.subtabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+  padding: 0 20px;
+  gap: 22px;
+}
+.subtabs button {
+  padding: 16px 0 13px;
+  border-bottom: 3px solid transparent;
+  font-size: 14px;
+  color: var(--muted);
+}
+.subtabs .active {
+  color: var(--accent);
+  font-weight: 650;
+  border-color: currentColor;
+}
+.matBody,
+.thread {
+  overflow-y: auto;
+  padding: 20px 23px;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+.matBody details,
+.trace,
+.miniTools details {
+  border-top: 1px solid var(--line);
+  padding: 13px 0;
+}
+.studentApp summary {
+  font-weight: 600;
+  color: var(--navy);
+}
+.studentApp ul {
+  padding-left: 19px;
+  line-height: 1.75;
+  margin: 10px 0 0;
+}
+.studentApp li {
+  margin-bottom: 7px;
+}
+.pFact {
+  padding: 10px 13px;
+  background: #f5f8fb;
+  margin: 9px 0;
+  border-radius: 8px;
+}
+.pFact b {
+  font-size: 12px;
+  color: #567592;
+}
+.pFact.hit {
+  background: var(--soft);
+}
+.pFact.hit b {
+  color: var(--accent);
+}
+.imageList button {
+  border: 1px solid var(--line);
+  margin-bottom: 10px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.imageList button span {
+  font-size: 12px;
+  padding: 4px 8px;
+}
+.toolFact {
+  font-size: 13px;
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 8px;
+  margin: 10px 0;
+}
+.toolFact > div {
+  display: flex;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.roundTitle {
+  padding: 17px 23px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.roundTitle .spread > b {
+  white-space: nowrap;
+  color: var(--accent);
+}
+.roundTitle small {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 400px;
+}
+.segProgress {
+  display: flex;
+  gap: 5px;
+  margin-top: 10px;
+}
+.segProgress span {
+  height: 4px;
+  background: #e7eff4;
+  flex: 1;
+  border-radius: 6px;
+}
+.segProgress .active {
+  background: #0b9b8b;
+}
+.thread {
+  flex: 1;
+}
+.mentor {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #163b60;
+  color: white;
+}
+.oneQA:not(:first-child) {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 22px;
+}
+.citation {
+  padding: 10px 14px;
+  color: #426487;
+  background: #f1f6fc;
+  font-size: 13px;
+  line-height: 1.75;
+  border-radius: 8px;
+  margin: 15px 0 0;
+}
+.citation svg {
+  margin-top: 3px;
+}
+.question {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--navy);
+  line-height: 1.8;
+}
+.myAnswer {
+  padding: 13px 16px;
+  background: var(--soft);
+  color: #184a4a;
+  border-radius: 10px 0 10px 10px;
+  margin-left: 10%;
+}
+.oneQA .notice {
+  margin-top: 12px;
+}
+.feedbackRow,
+.feedbackRow p {
+  font-size: 13px;
+  color: #506a7f;
+  margin: 6px 0 0;
+}
+.compose {
+  padding: 15px 21px;
+  border-top: 1px solid var(--line);
+}
+.compose .method {
+  margin: 0 0 10px;
+  padding: 9px 12px;
+}
+.compose .spread {
+  margin-top: 9px;
+  flex-wrap: wrap;
+}
+.compose small {
+  display: block;
+}
+.studentApp .compose textarea {
+  min-height: 75px;
+  max-height: 215px;
+  font-size: 14px;
+  padding: 10px;
+}
+.trace {
+  font-size: 13px;
+  color: var(--muted);
+  border: 0;
+}
+.trace summary {
+  font-weight: 400;
+  color: var(--muted);
+}
+.mobileSwitch {
+  display: none;
+}
+.reviewGrid,
+.reviewBottom {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+}
+.reviewLead h1 {
+  font-size: 24px;
+  margin-top: 9px;
+}
+.crit {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.crit .spread {
+  margin-bottom: 6px;
+}
+.reviewBottom {
+  margin-top: 20px;
+  align-items: start;
+}
+.recapList > h2 {
+  margin-bottom: 20px;
+}
+.miniTools {
+  padding: 9px 22px;
+  margin-top: 14px;
+}
+@media (max-width: 1030px) {
+  .modeRow button {
+    padding: 15px 13px;
+    gap: 9px;
+  }
+  .modeRow button > i,
+  .studentApp .modeRow .chosen {
+    display: none;
+  }
+  .modeRow button small {
+    font-size: 12px;
+  }
+  .navin {
+    gap: 30px;
+  }
+  .ptabs {
+    gap: 18px;
+  }
+  .pgrid.builder {
+    grid-template-columns: minmax(0, 1fr) 310px;
+  }
+  .paper:not(.convo, .evidence, .navlist) {
+    padding: 19px;
+  }
+  .subtabs {
+    gap: 15px;
+  }
+  .studentApp .compose .spread {
+    gap: 4px;
+  }
+  .compose .line {
+    gap: 3px;
+  }
+  .compose .btn.text {
+    font-size: 13px;
+  }
+}
+@media (max-width: 790px) {
+  .pnav {
+    height: 110px;
+  }
+  .navin {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+    width: 92%;
+    align-self: end;
+  }
+  .ptabs {
+    grid-column: 1/-1;
+    grid-row: 2;
+    height: 48px;
+    justify-content: space-between;
+    padding: 0 6px;
+    gap: 9px;
+  }
+  .pbrand {
+    font-size: 18px;
+    gap: 7px;
+  }
+  .pbrand span {
+    height: 32px;
+    width: 32px;
+  }
+  .apiGear {
+    font-size: 12px;
+    padding: 8px;
+    gap: 5px;
+  }
+  .apiGear span {
+    margin: 0 3px;
+  }
+  .ptabs button {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .practiceMain {
+    padding: 22px 0;
+  }
+  .ptitle h1 {
+    font-size: 23px;
+  }
+  .ptitle p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .ptitle {
+    margin-bottom: 16px;
+  }
+  .modeRow {
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .modeRow button {
+    padding: 12px 3px;
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+  }
+  .modeRow button small {
+    display: none;
+  }
+  .modeRow b {
+    font-size: 14px;
+  }
+  .modeIcon {
+    height: 31px;
+    width: 34px;
+    border-radius: 8px;
+  }
+  .studentApp .modeIcon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .pgrid,
+  .pgrid.builder {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .studentApp .paper:not(.evidence, .convo, .navlist) {
+    padding: 16px;
+  }
+  .options h3 {
+    margin-top: 14px;
+  }
+  .pedit h2,
+  .options h2 {
+    font-size: 16px;
+  }
+  .studentApp .btn.text {
+    font-size: 13px;
+  }
+  .studentApp .tagRow {
+    gap: 7px;
+  }
+  .tagRow button {
+    font-size: 12px;
+    padding: 6px 8px;
+  }
+  .method {
+    margin-top: 15px;
+    font-size: 13px;
+    padding: 12px;
+  }
+  .navlist {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .navlist button {
+    width: auto;
+    flex-shrink: 0;
+    padding: 8px 12px;
+  }
+  .navlist span,
+  .navlist svg {
+    display: none;
+  }
+  .record {
+    padding: 0;
+    gap: 2px;
+  }
+  .record button:first-child > span:nth-child(2) {
+    display: none;
+  }
+  .studentApp .runHead {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .runHead h2 {
+    font-size: 16px;
+  }
+  .runHead small {
+    font-size: 12px;
+  }
+  .session.mat .convo,
+  .session.chat .evidence {
+    display: none;
+  }
+  .mobileSwitch {
+    display: flex;
+    margin-bottom: 10px;
+  }
+  .session {
+    height: auto;
+    min-height: 0;
+  }
+  .session .convo {
+    height: max(570px, calc(100dvh - 272px));
+  }
+  .roundTitle,
+  .matBody,
+  .thread,
+  .compose {
+    padding: 12px 14px;
+  }
+  .who {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .question {
+    font-size: 16px;
+  }
+  .compose .btn.primary {
+    min-height: 36px;
+    padding: 7px 10px;
+  }
+  .compose .btn.text {
+    font-size: 12px;
+  }
+  .compose small {
+    font-size: 11px;
+  }
+  .privacy {
+    font-size: 12px;
+    text-align: center;
+  }
+  .compose .line {
+    flex-wrap: wrap;
+  }
+  .subtabs {
+    justify-content: space-between;
+  }
+  .studentApp .btn.primary {
+    padding: 9px 12px;
+  }
+  .reviewBottom,
+  .reviewGrid {
+    grid-template-columns: 1fr;
+  }
+  .studentApp .spread.ptitle {
+    flex-wrap: wrap;
+  }
+  .studentApp .keybox .spread:last-child {
+    gap: 4px;
+  }
+  .keybox .btn {
+    font-size: 13px;
+  }
+}
+@media print {
+  .pnav,
+  .runHead button,
+  .trace,
+  .miniTools,
+  .subtabs,
+  .mobileSwitch,
+  .imgLayer {
+    display: none !important;
+  }
+  .studentApp .practiceMain,
+  .studentApp .pgrid {
+    display: block;
+    width: 100%;
+    padding: 0;
+  }
+  .paper {
+    padding: 8px !important;
+    border: 0;
+    box-shadow: none;
+    margin-bottom: 15px;
+    display: block;
+  }
+  .matBody,
+  .thread,
+  .oneQA {
+    overflow: visible;
+  }
+  .oneQA,
+  .crit,
+  .pFact,
+  .imageList,
+  .seq {
+    break-inside: avoid;
+  }
+  .reviewBottom {
+    break-before: page;
+  }
+  .studentApp {
+    background: white;
+  }
+}
+.thinking {
+  color: var(--accent);
+  padding: 18px 24px;
+  background: #f5fafb;
+  border-radius: 0 0 12px 12px;
+}
+.studentApp .compose {
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 12px 12px;
+  margin: 0;
+}
+.studentApp .compose textarea {
+  border: 1px solid #cfdde8 !important;
+  padding: 11px !important;
+}
+.studentApp .compose textarea:focus {
+  border-color: var(--accent) !important;
+}
+.studentApp .preset .line {
+  gap: 8px;
+}
+@media (min-width: 791px) and (max-height: 815px) {
+  .practiceMain {
+    padding-top: 20px;
+  }
+  .pnav {
+    height: 62px;
+  }
+  .ptitle {
+    margin-bottom: 16px;
+  }
+  .ptitle h1 {
+    font-size: 24px;
+  }
+  .modeRow button {
+    padding: 14px 18px;
+  }
+  .modeRow {
+    margin-bottom: 14px;
+  }
+  .pedit,
+  .options {
+    padding: 18px 22px;
+  }
+  .topicBox {
+    min-height: 87px;
+  }
+  .options h3 {
+    margin: 12px 0 6px;
+  }
+  .keyentry {
+    margin-top: 13px;
+    padding-top: 12px;
+  }
+  .method {
+    margin-top: 16px;
+    padding: 11px 14px;
+  }
+  .privacy {
+    margin-top: 12px;
+  }
+  .tagTitle {
+    margin: 12px 0 8px;
+  }
+  .tagRow button {
+    padding: 6px 10px;
+  }
+  .studentApp .compose textarea {
+    min-height: 63px;
+  }
+}
+.imgLayer .zoomBar {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  position: fixed;
+  top: 12px;
+  left: 18px;
+  background: #1b476c;
+  color: white;
+  border-radius: 7px;
+}
+.imgLayer .zoomBar button {
+  position: static;
+  font-weight: 700;
+}
+.studentApp button.citation {
+  width: 100%;
+  text-align: left;
+}
+button.citation:hover {
+  background: #e6f3fc;
+}
+.pFact:focus-within {
+  box-shadow: 0 0 0 2px #27b7ac;
+  background: #edf9f6;
+}
+.pFact b:focus {
+  outline: none;
+}
+@media (max-width: 790px) {
+  .studentApp .apiGear {
+    max-width: 54vw;
+    white-space: normal;
+    line-height: 1.4;
+  }
+}
+.oneQA .outlineNote {
+  margin: 0.55rem 0;
+  color: #43617a;
+  font-size: 0.83rem;
+  line-height: 1.7;
+}
+.oneQA .outlineNote summary {
+  cursor: pointer;
+  color: #176e68;
+}
+.oneQA .outlineNote span {
+  display: block;
+  margin: 0.25rem 0;
+}

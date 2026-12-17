@@ -1,0 +1,41 @@
+{
+  "rubric": [
+    {
+      "name": "文档内容",
+      "max": 30,
+      "criteria": "需求和目标明确（8），拓扑、地址与设备表一致（10），选型与约束有依据（6），图表、版本和证据可追溯（6）。"
+    },
+    {
+      "name": "完成情况",
+      "max": 20,
+      "criteria": "核心功能完成度（8），正常与对照测试有实际记录（8），修改和复测可复现（4）。计划不能当成实测。"
+    },
+    {
+      "name": "技术含量",
+      "max": 20,
+      "criteria": "网络原理和参数正确（8），设计难点与技术取舍（6），容量、扩展或可靠性分析（6）。"
+    },
+    {
+      "name": "团队合作",
+      "max": 5,
+      "criteria": "本人贡献及分工记录（2），交接与同伴复核（2），反馈处理记录（1）。个人项目可提供与同伴或教师的交接、复核依据。"
+    },
+    {
+      "name": "答辩表现",
+      "max": 25,
+      "criteria": "准确解释本人方案（8），以原理与证据回应追问（7），分析单项需求变化及验证（7），反思改进（3）。"
+    }
+  ],
+  "lab": {
+    "子网划分": "network/ipv4/division",
+    "MAC 学习与帧转发": "datalink/switching/learning",
+    "VLAN 隔离与 Trunk 传输": "datalink/vlan/isolation",
+    "跨 VLAN 通信与三层交换": "network/intervlan/svi",
+    "DHCP 中继": "application/dhcp/relay",
+    "手机接入 Wi-Fi": "datalink/wifi/connect",
+    "DNS 域名解析": "application/dns/resolve",
+    "HTTP 网页访问": "application/http/page",
+    "HSRP 默认网关冗余": "network/hsrp/failover",
+    "静态路由与往返路径": "network/routing/static"
+  }
+}
