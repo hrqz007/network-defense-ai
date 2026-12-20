@@ -13,7 +13,8 @@ export function AppFrame({ children }: { children: React.ReactNode }) {
     <>
       <div id="appViewport">{children}</div>
       <footer className="projectCredit" aria-label="版权声明">
-        Copyright (c) 2026 包头师范学院-人工智能科研虚拟教研室、计算机网络课程教学团队
+        Copyright (c) 2026
+        包头师范学院-人工智能科研虚拟教研室、计算机网络课程教学团队
       </footer>
     </>
   );
@@ -136,11 +137,70 @@ export function Bar({ label, value, total, color }: any) {
     </div>
   );
 }
+export function useDialogFocus<T extends HTMLElement>(
+  close: () => void,
+  active = true,
+) {
+  const box = React.useRef<T>(null);
+  React.useLayoutEffect(() => {
+    if (!active || !box.current) return;
+    const opener = document.activeElement;
+    const el = box.current;
+    if (!el.contains(opener)) el.focus({ preventScroll: true });
+    return () => {
+      if (opener instanceof HTMLElement && opener.isConnected)
+        opener.focus({ preventScroll: true });
+    };
+  }, [active]);
+  function handleKey(e: React.KeyboardEvent) {
+    if (
+      e.defaultPrevented ||
+      e.nativeEvent.isComposing ||
+      e.keyCode === 229 ||
+      (e.target as Element).closest('[role="dialog"],dialog') !== box.current
+    )
+      return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      e.stopPropagation();
+      close();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const tabs = Array.from(
+      box.current!.querySelectorAll<HTMLElement>(
+        'button, a[href], input, textarea, select, summary, [tabindex], [contenteditable="true"]',
+      ),
+    ).filter(
+      (el) =>
+        el.tabIndex >= 0 &&
+        !el.matches(":disabled") &&
+        el.getClientRects().length &&
+        getComputedStyle(el).visibility === "visible",
+    );
+    const current = tabs.indexOf(document.activeElement as HTMLElement);
+    if (
+      current < 0 ||
+      (e.shiftKey ? current === 0 : current === tabs.length - 1)
+    ) {
+      e.preventDefault();
+      (e.shiftKey ? tabs.at(-1) : tabs[0])?.focus();
+    }
+  }
+  return {
+    ref: box,
+    onKeyDown: handleKey,
+    tabIndex: -1,
+    role: "dialog",
+    "aria-modal": true,
+  };
+}
 export function Modal({ title, children, close, wide = false }: any) {
+  const focus = useDialogFocus<HTMLElement>(close);
   return (
-    <div className="shade" onKeyDown={(e) => e.key === "Escape" && close()}>
+    <div className="shade">
       <section
-        role="dialog"
+        {...focus}
         aria-label={title}
         className={"dialog " + (wide ? "wide" : "")}
       >
@@ -241,7 +301,7 @@ export function Drop({
         <small>{accept.replaceAll(",", " · ")}</small>
         <input
           type="file"
-          hidden
+          aria-label={single ? "选择文件" : "选择一个或多个文件"}
           multiple={!single}
           accept={accept}
           onChange={(e) => {
@@ -257,7 +317,7 @@ export function Drop({
           <small>{(f.size / 1024).toFixed(0)} KB</small>
           <Btn
             kind="icon"
-            aria-label="移除"
+            aria-label={"移除 " + f.name}
             onClick={() => setFiles(files.filter((_, k) => k !== i))}
           >
             <X />

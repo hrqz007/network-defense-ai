@@ -1,0 +1,190 @@
+.netLesson {
+  padding: 14px 17px 18px;
+  font-size: 14px;
+  color: #28465f;
+  line-height: 1.65;
+}
+.netLesson h3,
+.netLesson h4 {
+  color: var(--tw-blue);
+  line-height: 1.45;
+  margin: 11px 0 5px;
+  letter-spacing: 0;
+}
+.netLesson h3 {
+  font-size: 19px;
+}
+.netLesson h4 {
+  font-size: 14px;
+}
+.netLesson p {
+  margin: 0;
+}
+.netLesson ul {
+  padding-left: 17px;
+  margin: 3px 0;
+}
+.netLesson li + li {
+  margin-top: 4px;
+}
+.netLesson li::marker {
+  color: var(--tw-teal);
+}
+.netLesson svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.netLesson button,
+.netLesson summary {
+  font-size: 13px;
+  color: #006961;
+  font-weight: 600;
+  line-height: 1.55;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.netLesson button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  text-align: left;
+}
+.netLesson button:hover,
+.netLesson summary:hover {
+  text-decoration: underline;
+}
+.netLesson details {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+.netLesson details.nlEvidence {
+  border-top: 1px solid var(--tw-line);
+  margin-top: 8px;
+}
+.netLesson .nlEvidence summary {
+  padding: 10px 0 3px;
+}
+.nlNav,
+.nlActions,
+.nlSteps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.netLesson h3:focus {
+  outline: none;
+}
+.nlNav {
+  justify-content: space-between;
+}
+.nlNav > :first-child {
+  flex: none;
+}
+.netLesson .nlNav select {
+  font-size: 13px;
+  width: 58%;
+  min-width: 0;
+  padding: 6px;
+  border-radius: 7px;
+  min-height: 34px;
+  background: #fff;
+  color: #163956;
+  border: 1px solid #b7cbd9;
+}
+.netLesson .nlRole {
+  color: #09594f;
+  font-size: 15px;
+  font-weight: 500;
+}
+.nlSteps {
+  flex-wrap: wrap;
+  margin: 10px 0 12px;
+  gap: 5px;
+}
+.nlSteps button {
+  background: #eaf6f4;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+.nlSteps svg {
+  width: 13px;
+  height: 13px;
+}
+.nlCheck {
+  margin-top: 14px;
+  font-size: 13px;
+  border-left: 3px solid #cd8c2c;
+  padding: 8px 11px;
+  background: #fff8ec;
+  color: #70410e;
+}
+.nlCheck p {
+  margin: 3px 0;
+}
+.nlActions {
+  margin: 12px 0 4px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.nlActions button.nlVerify {
+  background: #ebf7f4;
+  padding: 8px 10px;
+  border-radius: 7px;
+}
+.nlActions button.nlAsk {
+  background: var(--tw-teal);
+  padding: 8px 13px;
+  color: white;
+  border-radius: 7px;
+}
+.nlPort {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 8px;
+  font-size: 13px;
+  border-bottom: 1px solid #e5edf4;
+  padding: 5px 0;
+}
+.nlPort small {
+  flex-basis: 100%;
+}
+.netLesson pre {
+  margin: 7px 0;
+  padding: 10px;
+  border-radius: 8px;
+  color: #1b405a;
+  background: #f1f6fb;
+  font:
+    13px/1.6 Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 500px) {
+  .netLesson {
+    padding: 12px;
+  }
+  .netLesson .nlNav select {
+    font-size: 16px;
+  }
+  .netLesson button,
+  .netLesson summary {
+    min-height: 36px;
+  }
+}
+
+.nlStart {
+  border-left: 3px solid #087969;
+  background: #eff9f6;
+  padding: 10px 12px;
+  margin: 12px 0;
+}
+.nlStart p {
+  margin: 4px 0;
+}

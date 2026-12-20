@@ -206,9 +206,16 @@ export function Submit() {
           <p className="notice">
             上传前移除姓名、学号、真实网络地址和账号信息。只使用教学参数，截图请检查边角与窗口标题。
           </p>
-          <Next disabled={!files.length} onClick={() => run(upload)}>
-            上传并解析
-          </Next>
+          <div className="courseActions">
+            <small role="status">
+              {files.length
+                ? "已选 " + files.length + " 份文件"
+                : "请先选择文件"}
+            </small>
+            <Next disabled={!files.length} onClick={() => run(upload)}>
+              上传并解析
+            </Next>
+          </div>
         </section>
         <section className="panel">
           <h2>场景说明</h2>
@@ -656,20 +663,30 @@ function Conversation({ id, pid }) {
                 value={text}
                 disabled={sending}
                 onChange={(e) => write(e.target.value)}
+                aria-label="答辩回答"
                 placeholder="输入你的回答，说明设计依据或验证过程…"
                 maxLength={4000}
                 onKeyDown={(e) => {
-                  if (e.ctrlKey && e.key === "Enter" && text.trim() && !sending)
+                  if (
+                    e.key !== "Enter" ||
+                    e.shiftKey ||
+                    e.nativeEvent.isComposing ||
+                    e.keyCode === 229
+                  )
+                    return;
+                  e.preventDefault();
+                  if (!e.repeat && text.trim() && !sending)
                     run(send, "", false);
                 }}
               />
+              <small>Enter 提交 · Shift + Enter 换行</small>
               <div className="row">
-                <label className="attach">
+                <label className="attach courseAttach">
                   <Paperclip />
                   验证附件
                   <input
                     type="file"
-                    hidden
+                    aria-label="验证附件"
                     disabled={sending}
                     accept=".png,.jpg,.jpeg,.pkt,.pkz"
                     onChange={(e) => {
@@ -768,6 +785,7 @@ export function History() {
           <h2>方案与答辩记录</h2>
           <input
             value={key}
+            aria-label="按编号或场景筛选"
             placeholder="按编号或场景筛选"
             onChange={(e) => set(e.target.value)}
           />
@@ -1241,19 +1259,25 @@ function Rating({ kind, after, path }: any) {
             onChange={(e) =>
               write(reasons.map((a, k) => (k === i ? e.target.value : a)))
             }
+            aria-label={r.name + " · 给分依据"}
             placeholder="给分依据、材料位置或待核原因"
           />
         </div>
       ))}
       <Field multi label="综合意见" value={note} onChange={memo} />
-      <Btn kind="primary" onClick={submit}>
-        <ShieldCheck />
-        {blind
-          ? "提交并锁定独立评分"
-          : mode === "final"
-            ? "确认最终成绩"
-            : "保存复核记录"}
-      </Btn>
+      <div className="courseActions">
+        <small role="status">
+          已填 {points.filter((v) => v !== "").length} / {rub.length} 项
+        </small>
+        <Btn kind="primary" onClick={submit}>
+          <ShieldCheck />
+          {blind
+            ? "提交并锁定独立评分"
+            : mode === "final"
+              ? "确认最终成绩"
+              : "保存复核记录"}
+        </Btn>
+      </div>
     </section>
   );
 }

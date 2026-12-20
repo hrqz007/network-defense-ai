@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "网络问辩 · Network Defense AI",
-    "version": "2.2.2",
+    "version": "7.0.0",
     "description": "使用同源会话 Cookie，写请求携带 X-NDA 值 1。演示与正式环境严格分库。"
   },
   "paths": {
@@ -2643,6 +2643,375 @@
         }
       }
     },
+    "/api/prep/lesson-checks": {
+      "get": {
+        "summary": "Lesson Checks",
+        "operationId": "lesson_checks_api_prep_lesson_checks_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/prep/projects": {
+      "get": {
+        "summary": "Projects",
+        "operationId": "projects_api_prep_projects_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Project Update",
+        "operationId": "project_update_api_prep_projects_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Change"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-NDA",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "const": "1"
+            }
+          }
+        ]
+      }
+    },
+    "/api/prep/guide": {
+      "post": {
+        "summary": "Guide",
+        "operationId": "guide_api_prep_guide_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PersonalGuide"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-NDA",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "const": "1"
+            }
+          }
+        ]
+      }
+    },
+    "/api/prep/audits": {
+      "get": {
+        "summary": "List Audits",
+        "operationId": "list_audits_api_prep_audits_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create Audit",
+        "operationId": "create_audit_api_prep_audits_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Submission"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-NDA",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "const": "1"
+            }
+          }
+        ]
+      }
+    },
+    "/api/prep/audits/plan": {
+      "post": {
+        "summary": "Design Jobs",
+        "operationId": "design_jobs_api_prep_audits_plan_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-NDA",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "const": "1"
+            }
+          }
+        ]
+      }
+    },
+    "/api/prep/audits/{i}": {
+      "get": {
+        "summary": "Get Audit",
+        "operationId": "get_audit_api_prep_audits__i__get",
+        "parameters": [
+          {
+            "name": "i",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "I"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Audit",
+        "operationId": "delete_audit_api_prep_audits__i__delete",
+        "parameters": [
+          {
+            "name": "i",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "I"
+            }
+          },
+          {
+            "name": "X-NDA",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "const": "1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/prep/audits/{i}/ai": {
+      "post": {
+        "summary": "Audit Coach",
+        "operationId": "audit_coach_api_prep_audits__i__ai_post",
+        "parameters": [
+          {
+            "name": "i",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "I"
+            }
+          },
+          {
+            "name": "X-NDA",
+            "required": true,
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "const": "1"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AIReview"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/prep/material": {
       "post": {
         "summary": "Material",
@@ -3136,6 +3505,69 @@
   },
   "components": {
     "schemas": {
+      "AIReview": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "default": "deepseek"
+          },
+          "key": {
+            "type": "string",
+            "format": "password",
+            "title": "Key",
+            "default": "",
+            "writeOnly": true
+          },
+          "workspace": {
+            "type": "string",
+            "maxLength": 62,
+            "title": "Workspace",
+            "default": ""
+          },
+          "request": {
+            "$ref": "#/components/schemas/RequestAI"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request"
+        ],
+        "title": "AIReview"
+      },
+      "AccessEvidence": {
+        "properties": {
+          "limited": {
+            "type": "boolean",
+            "title": "Limited"
+          },
+          "radius": {
+            "items": {
+              "$ref": "#/components/schemas/RadiusTrial"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "Radius"
+          },
+          "vpn": {
+            "items": {
+              "$ref": "#/components/schemas/VpnTrial"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "Vpn"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "limited",
+          "radius",
+          "vpn"
+        ],
+        "title": "AccessEvidence"
+      },
       "Account": {
         "properties": {
           "login": {
@@ -3188,9 +3620,30 @@
               "finish",
               "skip",
               "draft",
-              "correct"
+              "correct",
+              "simplify",
+              "reveal",
+              "retry_question",
+              "upgrade",
+              "difficulty"
             ],
             "title": "Kind"
+          },
+          "difficulty": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "入门",
+                  "基础应用",
+                  "提高"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Difficulty"
           },
           "text": {
             "type": "string",
@@ -3205,10 +3658,22 @@
           },
           "ref": {
             "type": "integer",
-            "maximum": 20.0,
+            "maximum": 36.0,
             "minimum": 0.0,
             "title": "Ref",
             "default": 0
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
           }
         },
         "additionalProperties": false,
@@ -3358,6 +3823,28 @@
       },
       "Begin": {
         "properties": {
+          "project_id": {
+            "type": "string",
+            "pattern": "^(?:[0-9a-f]{32})?$",
+            "title": "Project Id",
+            "default": ""
+          },
+          "audit_id": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{32})?$",
+            "title": "Audit Id",
+            "default": ""
+          },
+          "packet": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Network"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "scope": {
             "items": {
               "type": "string"
@@ -3383,7 +3870,7 @@
           },
           "text": {
             "type": "string",
-            "maxLength": 32000,
+            "maxLength": 220000,
             "title": "Text",
             "default": ""
           },
@@ -3395,6 +3882,14 @@
             "maxItems": 3,
             "title": "Images"
           },
+          "figure_locations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Figure Locations"
+          },
           "level": {
             "type": "string",
             "enum": [
@@ -3403,6 +3898,51 @@
             ],
             "title": "Level",
             "default": "引导练习"
+          },
+          "difficulty": {
+            "type": "string",
+            "enum": [
+              "入门",
+              "基础应用",
+              "提高"
+            ],
+            "title": "Difficulty",
+            "default": "入门"
+          },
+          "need_topics": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "IP 地址",
+                "子网掩码",
+                "默认网关",
+                "VLAN",
+                "Trunk",
+                "DHCP",
+                "DNS",
+                "静态路由",
+                "默认路由",
+                "OSPF",
+                "RIP",
+                "NAT",
+                "ACL",
+                "HSRP",
+                "链路聚合",
+                "生成树",
+                "无线网络",
+                "交换机",
+                "路由器",
+                "网络分层",
+                "备用线路",
+                "网站访问",
+                "连通性测试",
+                "服务器",
+                "VPN"
+              ]
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "Need Topics"
           },
           "limit": {
             "type": "integer",
@@ -3493,6 +4033,11 @@
           "mode": {
             "type": "string",
             "title": "Mode"
+          },
+          "design": {
+            "type": "boolean",
+            "title": "Design",
+            "default": false
           }
         },
         "type": "object",
@@ -3571,6 +4116,63 @@
         ],
         "title": "Body_upload_api_tasks__i__plans_post"
       },
+      "Cable": {
+        "properties": {
+          "a": {
+            "type": "string",
+            "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$",
+            "title": "A"
+          },
+          "b": {
+            "type": "string",
+            "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$",
+            "title": "B"
+          },
+          "pa": {
+            "type": "string",
+            "maxLength": 42,
+            "pattern": "(?i)^(?:(?:FastEthernet|GigabitEthernet|TenGigabitEthernet|Serial|Ethernet|Port|Switch|USB|Coaxial|Modem|Fiber) ?[0-9]{1,4}(?:/[0-9]{1,4}){0,3}|Backbone|Internet|Switch|PC|FastEthernet|Ethernet|GigabitEthernet|Serial)?$",
+            "title": "Pa"
+          },
+          "pb": {
+            "type": "string",
+            "maxLength": 42,
+            "pattern": "(?i)^(?:(?:FastEthernet|GigabitEthernet|TenGigabitEthernet|Serial|Ethernet|Port|Switch|USB|Coaxial|Modem|Fiber) ?[0-9]{1,4}(?:/[0-9]{1,4}){0,3}|Backbone|Internet|Switch|PC|FastEthernet|Ethernet|GigabitEthernet|Serial)?$",
+            "title": "Pb"
+          },
+          "ma": {
+            "type": "string",
+            "pattern": "^(?:Trunk|Access|VLAN [1-9][0-9]{0,3})?$",
+            "title": "Ma"
+          },
+          "mb": {
+            "type": "string",
+            "pattern": "^(?:Trunk|Access|VLAN [1-9][0-9]{0,3})?$",
+            "title": "Mb"
+          },
+          "media": {
+            "type": "string",
+            "enum": [
+              "铜缆",
+              "光纤",
+              "串口"
+            ],
+            "title": "Media"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "pa",
+          "pb",
+          "ma",
+          "mb",
+          "media"
+        ],
+        "title": "Cable"
+      },
       "Calculation": {
         "properties": {
           "tool": {
@@ -3645,6 +4247,557 @@
           "tool"
         ],
         "title": "Calculation"
+      },
+      "Change": {
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "create",
+              "edit",
+              "select",
+              "note",
+              "remove",
+              "forget",
+              "reset",
+              "learn"
+            ],
+            "title": "Op"
+          },
+          "learning": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LessonChange"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^(?:[0-9a-f]{32})?$",
+            "title": "Id",
+            "default": ""
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Title",
+            "default": ""
+          },
+          "goal": {
+            "type": "string",
+            "maxLength": 380,
+            "title": "Goal",
+            "default": ""
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Text",
+            "default": ""
+          },
+          "event": {
+            "type": "string",
+            "maxLength": 36,
+            "title": "Event",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "op",
+          "revision"
+        ],
+        "title": "Change"
+      },
+      "Channel": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Device"
+          },
+          "group": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 0.0,
+            "title": "Group"
+          },
+          "up": {
+            "type": "boolean",
+            "title": "Up"
+          },
+          "protocol": {
+            "type": "string",
+            "enum": [
+              "-",
+              "LACP",
+              "PAgP",
+              "mixed",
+              "unknown"
+            ],
+            "title": "Protocol"
+          },
+          "members": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Members"
+          },
+          "joined": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Joined"
+          },
+          "reserve": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Reserve"
+          },
+          "peer": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peer"
+          },
+          "issues": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "trunk-allowed-mismatch",
+                "native-vlan-mismatch",
+                "access-vlan-mismatch",
+                "mode-mismatch",
+                "single-member",
+                "logical-shutdown",
+                "no-members",
+                "no-active-members",
+                "degraded",
+                "protocol-mismatch",
+                "trunk-mismatch",
+                "speed-mismatch",
+                "duplex-mismatch",
+                "layer-mismatch",
+                "no-partner",
+                "link-down",
+                "other"
+              ]
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Issues"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "group",
+          "up",
+          "protocol",
+          "members",
+          "joined",
+          "reserve",
+          "issues"
+        ],
+        "title": "Channel"
+      },
+      "Check": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Device"
+          },
+          "nat": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "static",
+                "dynamic",
+                "pat"
+              ]
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Nat"
+          },
+          "inside": {
+            "items": {
+              "type": "string",
+              "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Inside"
+          },
+          "outside": {
+            "items": {
+              "type": "string",
+              "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Outside"
+          },
+          "missingACL": {
+            "type": "boolean",
+            "title": "Missingacl"
+          },
+          "complete": {
+            "type": "boolean",
+            "title": "Complete"
+          },
+          "other": {
+            "type": "boolean",
+            "title": "Other"
+          },
+          "standby": {
+            "items": {
+              "$ref": "#/components/schemas/Group"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Standby"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "nat",
+          "inside",
+          "outside",
+          "missingACL",
+          "complete",
+          "other",
+          "standby"
+        ],
+        "title": "Check"
+      },
+      "Claim": {
+        "properties": {
+          "publication": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ServicePublication"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 72,
+            "pattern": "^(?:表 *[0-9]{1,4} *· *第 *[0-9]{1,5} *行|第 *[0-9]{1,6} *[段页行]|幻灯片 *[0-9]{1,4} *· *对象 *[0-9]{1,4}(?: *· *表行 *[0-9]{1,4})?)$",
+            "title": "Source"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "subnet",
+              "host",
+              "interface",
+              "route",
+              "service",
+              "test",
+              "structure"
+            ],
+            "title": "Kind"
+          },
+          "device": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Device"
+          },
+          "record": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^D[1-9][0-9]{0,4}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Record"
+          },
+          "port": {
+            "type": "string",
+            "pattern": "(?i)^(?:(?:TenGigabitEthernet|GigabitEthernet|FastEthernet|Ethernet|Serial|Port-channel|Vlan)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?)?$",
+            "title": "Port",
+            "default": ""
+          },
+          "vlan": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 4094.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vlan"
+          },
+          "net": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:N|DN)[1-9][0-9]{0,4}/(?:[1-9]|[12][0-9]|3[0-2])$"
+              },
+              {
+                "type": "string",
+                "const": "default"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Net"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:IP|DI)[1-9][0-9]{0,4}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Address"
+          },
+          "gateway": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:IP|DI)[1-9][0-9]{0,4}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gateway"
+          },
+          "hop": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:IP|DI)[1-9][0-9]{0,4}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hop"
+          },
+          "count": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 999999.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Count"
+          },
+          "virtual": {
+            "type": "boolean",
+            "title": "Virtual",
+            "default": false
+          },
+          "edge": {
+            "type": "boolean",
+            "title": "Edge",
+            "default": false
+          },
+          "token": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "OSPF",
+                  "RIP",
+                  "EIGRP",
+                  "BGP",
+                  "动态路由",
+                  "静态路由",
+                  "HSRP",
+                  "NAT",
+                  "DHCP",
+                  "中继",
+                  "DNS",
+                  "LACP",
+                  "PAgP",
+                  "链路聚合",
+                  "Trunk",
+                  "ACL",
+                  "冗余",
+                  "三层架构",
+                  "两层架构",
+                  "测试计划",
+                  "测试记录"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Token"
+          },
+          "assertion": {
+            "type": "string",
+            "enum": [
+              "提及",
+              "设计",
+              "声称成功",
+              "验证计划",
+              "测试记录"
+            ],
+            "title": "Assertion",
+            "default": "提及"
+          },
+          "issue": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "mask",
+                  "address",
+                  "mismatch",
+                  "gateway",
+                  "reserved",
+                  "vlan",
+                  "range"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue"
+          },
+          "overlap": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:N|DN)[1-9][0-9]{0,4}/(?:[1-9]|[12][0-9]|3[0-2])$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overlap"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "kind"
+        ],
+        "title": "Claim"
+      },
+      "CommandCoverage": {
+        "properties": {
+          "cefOff": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Cefoff"
+          },
+          "pvstIdle": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Pvstidle"
+          },
+          "identity": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Identity"
+          },
+          "vpn": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Vpn"
+          },
+          "telephony": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Telephony"
+          },
+          "platform": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Platform"
+          },
+          "ospfv3": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Ospfv3"
+          },
+          "qos": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Qos"
+          },
+          "other": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Other"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "cefOff",
+          "pvstIdle",
+          "identity",
+          "vpn",
+          "telephony",
+          "platform",
+          "ospfv3",
+          "qos",
+          "other"
+        ],
+        "title": "CommandCoverage"
       },
       "Config": {
         "properties": {
@@ -3739,6 +4892,106 @@
         ],
         "title": "Confirmation"
       },
+      "CourseChecks": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$",
+            "title": "Device"
+          },
+          "fallback": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Fallback"
+          },
+          "radius": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Radius"
+          },
+          "local": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Local"
+          },
+          "checked": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Checked"
+          },
+          "lists": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Lists"
+          },
+          "pools": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Pools"
+          },
+          "transforms": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Transforms"
+          },
+          "dynamic": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Dynamic"
+          },
+          "filters": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Filters"
+          },
+          "policies": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Policies"
+          },
+          "undefinedMaps": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Undefinedmaps"
+          },
+          "unapplied": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 0.0,
+            "title": "Unapplied"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "fallback",
+          "radius",
+          "local",
+          "checked",
+          "lists",
+          "pools",
+          "transforms",
+          "dynamic",
+          "filters",
+          "policies",
+          "undefinedMaps",
+          "unapplied"
+        ],
+        "title": "CourseChecks",
+        "description": "Only device-local counts. No authentication or policy names."
+      },
       "CourseIn": {
         "properties": {
           "name": {
@@ -3797,6 +5050,513 @@
         ],
         "title": "Criterion"
       },
+      "Design": {
+        "properties": {
+          "goals": {
+            "items": {
+              "$ref": "#/components/schemas/Goal"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Goals"
+          },
+          "figures": {
+            "items": {
+              "$ref": "#/components/schemas/Figure"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "Figures"
+          },
+          "trials": {
+            "items": {
+              "$ref": "#/components/schemas/Trial"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "Trials"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Design"
+      },
+      "Device": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$",
+            "title": "Id"
+          },
+          "kind": {
+            "type": "string",
+            "maxLength": 10,
+            "title": "Kind"
+          },
+          "features": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "三层转发",
+                "静态路由",
+                "DHCP地址池",
+                "RIP",
+                "OSPF",
+                "EIGRP",
+                "BGP",
+                "ACL",
+                "链路聚合",
+                "Trunk"
+              ]
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Features"
+          },
+          "vlans": {
+            "items": {
+              "type": "integer",
+              "maximum": 4094.0,
+              "minimum": 1.0
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Vlans"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "features",
+          "vlans"
+        ],
+        "title": "Device"
+      },
+      "Dhcp": {
+        "properties": {
+          "clients": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Clients"
+          },
+          "ambiguous": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Ambiguous"
+          },
+          "possible": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Possible"
+          },
+          "bound": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Bound"
+          },
+          "unbound": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Unbound"
+          },
+          "incomplete": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Incomplete"
+          },
+          "boundaryLimited": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Boundarylimited"
+          },
+          "verified": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Verified"
+          },
+          "restore": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Restore"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sample": {
+            "items": {
+              "$ref": "#/components/schemas/Lease"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Sample"
+          },
+          "wireless": {
+            "items": {
+              "$ref": "#/components/schemas/Wireless"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Wireless"
+          },
+          "firewalls": {
+            "items": {
+              "$ref": "#/components/schemas/RelayFirewall"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Firewalls"
+          },
+          "checkpoints": {
+            "items": {
+              "type": "integer",
+              "maximum": 512.0,
+              "minimum": 0.0
+            },
+            "type": "array",
+            "maxItems": 4,
+            "title": "Checkpoints"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "clients",
+          "ambiguous",
+          "possible",
+          "bound",
+          "unbound",
+          "incomplete",
+          "boundaryLimited",
+          "verified",
+          "sample"
+        ],
+        "title": "Dhcp"
+      },
+      "Diagnostic": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Device"
+          },
+          "port": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "title": "Port"
+          },
+          "group": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 0.0,
+            "title": "Group"
+          },
+          "issue": {
+            "type": "string",
+            "enum": [
+              "vip-equals-local",
+              "version-mismatch",
+              "vip-mismatch",
+              "group-mismatch",
+              "timer-mismatch",
+              "duplicate-interface-address",
+              "no-interface-address",
+              "invalid-vip-subnet",
+              "version-group",
+              "interface-down",
+              "unresolved-track",
+              "no-live-peer",
+              "missing-vip",
+              "unsupported-option",
+              "other"
+            ],
+            "title": "Issue"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "port",
+          "group",
+          "issue"
+        ],
+        "title": "Diagnostic"
+      },
+      "Egress": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$",
+            "title": "Device"
+          },
+          "linkIssue": {
+            "type": "string",
+            "enum": [
+              "",
+              "shutdown",
+              "address"
+            ],
+            "title": "Linkissue",
+            "default": ""
+          },
+          "translated": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "title": "Translated",
+            "default": ""
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "wan",
+              "serial",
+              "public",
+              "nat",
+              "default",
+              "edge"
+            ],
+            "title": "Reason"
+          },
+          "outside": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "title": "Outside",
+            "default": ""
+          },
+          "inside": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "title": "Inside",
+            "default": ""
+          },
+          "peer": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "title": "Peer",
+            "default": ""
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "match",
+              "reversed",
+              "unknown"
+            ],
+            "title": "Direction",
+            "default": "unknown"
+          },
+          "acl": {
+            "type": "string",
+            "pattern": "^[0-9]{0,5}$",
+            "title": "Acl",
+            "default": ""
+          },
+          "wide": {
+            "type": "boolean",
+            "title": "Wide",
+            "default": false
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/EgressSource"
+            },
+            "type": "array",
+            "maxItems": 64,
+            "title": "Sources"
+          },
+          "omitted": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 0.0,
+            "title": "Omitted",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "reason"
+        ],
+        "title": "Egress"
+      },
+      "EgressSource": {
+        "properties": {
+          "net": {
+            "type": "string",
+            "pattern": "^(?:N[1-9][0-9]{0,4}/(?:[1-9]|[12][0-9]|3[0-2]))?$",
+            "title": "Net"
+          },
+          "vlan": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 4094.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vlan"
+          },
+          "sample": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "title": "Sample",
+            "default": ""
+          },
+          "missed": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "title": "Missed",
+            "default": ""
+          },
+          "gateway": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "title": "Gateway",
+            "default": ""
+          },
+          "path": {
+            "items": {
+              "type": "string",
+              "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Path"
+          },
+          "coverage": {
+            "type": "string",
+            "enum": [
+              "all",
+              "some",
+              "none",
+              "unknown"
+            ],
+            "title": "Coverage"
+          },
+          "total": {
+            "type": "integer",
+            "maximum": 1024.0,
+            "minimum": 0.0,
+            "title": "Total",
+            "default": 0
+          },
+          "matched": {
+            "type": "integer",
+            "maximum": 1024.0,
+            "minimum": 0.0,
+            "title": "Matched",
+            "default": 0
+          },
+          "route": {
+            "type": "string",
+            "enum": [
+              "candidate",
+              "bypass",
+              "unknown"
+            ],
+            "title": "Route",
+            "default": "unknown"
+          },
+          "back": {
+            "type": "string",
+            "enum": [
+              "candidate",
+              "bypass",
+              "unknown"
+            ],
+            "title": "Back",
+            "default": "unknown"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "net",
+          "coverage"
+        ],
+        "title": "EgressSource",
+        "description": "Only stable aliases and aggregate match counts may cross the browser boundary."
+      },
       "Endpoint": {
         "properties": {
           "provider": {
@@ -3828,6 +5588,375 @@
         "additionalProperties": false,
         "type": "object",
         "title": "Endpoint"
+      },
+      "Fault": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "uplink",
+              "channel",
+              "hsrp"
+            ],
+            "title": "Kind"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "link",
+              "power"
+            ],
+            "title": "Action",
+            "default": "link"
+          },
+          "device": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Device"
+          },
+          "port": {
+            "type": "string",
+            "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$",
+            "title": "Port"
+          },
+          "peer": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Peer"
+          },
+          "remote": {
+            "type": "string",
+            "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$",
+            "title": "Remote"
+          },
+          "alternate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Alternate"
+          },
+          "altPort": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Altport"
+          },
+          "altRemote": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Altremote"
+          },
+          "sources": {
+            "items": {
+              "type": "string",
+              "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "minItems": 1,
+            "title": "Sources"
+          },
+          "gateway": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Gateway"
+          },
+          "vlan": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 4094.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vlan"
+          },
+          "replies": {
+            "items": {
+              "type": "integer",
+              "maximum": 20.0,
+              "minimum": 0.0
+            },
+            "type": "array",
+            "maxItems": 3,
+            "minItems": 3,
+            "title": "Replies"
+          },
+          "control": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer",
+                  "maximum": 20.0,
+                  "minimum": 0.0
+                },
+                "type": "array",
+                "maxItems": 3,
+                "minItems": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Control"
+          },
+          "group": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 65535.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Group"
+          },
+          "joined": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer",
+                  "maximum": 512.0,
+                  "minimum": 0.0
+                },
+                "type": "array",
+                "maxItems": 3,
+                "minItems": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Joined"
+          },
+          "active": {
+            "anyOf": [
+              {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$"
+                    },
+                    {
+                      "type": "string",
+                      "const": ""
+                    }
+                  ]
+                },
+                "type": "array",
+                "maxItems": 3,
+                "minItems": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Active"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "device",
+          "port",
+          "peer",
+          "remote",
+          "sources",
+          "gateway",
+          "replies"
+        ],
+        "title": "Fault",
+        "description": "Only aggregate measurements from an isolated copy. No device commands."
+      },
+      "Figure": {
+        "properties": {
+          "ref": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^(?:[1-9]\\d{0,2}(?:\\.[0-9]{1,3}){0,2}|(?:段落|第)\\s*[0-9]{1,6}\\s*[段页行节]?|(?:图|表)\\s*[0-9]{1,3}(?:\\s*[-－.．–—]\\s*[0-9]{1,3}){0,2})$",
+            "title": "Ref"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "direct",
+              "core",
+              "layout"
+            ],
+            "title": "Kind"
+          },
+          "devices": {
+            "items": {
+              "type": "string",
+              "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$"
+            },
+            "type": "array",
+            "maxItems": 64,
+            "title": "Devices"
+          },
+          "edges": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$"
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Edges"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ref",
+          "kind"
+        ],
+        "title": "Figure"
+      },
+      "Filter": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$",
+            "title": "Device"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "extended",
+              "unknown"
+            ],
+            "title": "Kind"
+          },
+          "number": {
+            "type": "string",
+            "pattern": "^(?:[1-9]\\d?|1\\d\\d|1[3-9]\\d\\d|2[0-6]\\d\\d)?$",
+            "title": "Number"
+          },
+          "defined": {
+            "type": "boolean",
+            "title": "Defined"
+          },
+          "permit": {
+            "type": "integer",
+            "maximum": 4096.0,
+            "minimum": 0.0,
+            "title": "Permit"
+          },
+          "deny": {
+            "type": "integer",
+            "maximum": 4096.0,
+            "minimum": 0.0,
+            "title": "Deny"
+          },
+          "nat": {
+            "type": "boolean",
+            "title": "Nat"
+          },
+          "other": {
+            "type": "boolean",
+            "title": "Other"
+          },
+          "shadow": {
+            "type": "boolean",
+            "title": "Shadow"
+          },
+          "icmpOnly": {
+            "type": "boolean",
+            "title": "Icmponly"
+          },
+          "partial": {
+            "type": "boolean",
+            "title": "Partial"
+          },
+          "bindings": {
+            "items": {
+              "$ref": "#/components/schemas/FilterBinding"
+            },
+            "type": "array",
+            "maxItems": 32,
+            "title": "Bindings"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "kind",
+          "number",
+          "defined",
+          "permit",
+          "deny",
+          "nat",
+          "other",
+          "shadow",
+          "icmpOnly",
+          "partial",
+          "bindings"
+        ],
+        "title": "Filter",
+        "description": "Saved IOS IPv4 list facts only. Named list identifiers stay local."
+      },
+      "FilterBinding": {
+        "properties": {
+          "port": {
+            "type": "string",
+            "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$",
+            "title": "Port"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "in",
+              "out"
+            ],
+            "title": "Direction"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "port",
+          "direction"
+        ],
+        "title": "FilterBinding"
       },
       "Finding": {
         "properties": {
@@ -3869,6 +5998,120 @@
         ],
         "title": "Finding"
       },
+      "Goal": {
+        "properties": {
+          "ref": {
+            "type": "string",
+            "maxLength": 36,
+            "pattern": "^(?:[1-9]\\d{0,2}(?:\\.[0-9]{1,3}){0,2}|(?:段落|第)\\s*[0-9]{1,6}\\s*[段页行节]?|(?:图|表)\\s*[0-9]{1,3}(?:\\s*[-－.．–—]\\s*[0-9]{1,3}){0,2})$",
+            "title": "Ref"
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "core",
+              "link",
+              "aggregation",
+              "access",
+              "service",
+              "layering"
+            ],
+            "title": "Scope"
+          },
+          "timing": {
+            "type": "string",
+            "enum": [
+              "ms",
+              "seconds",
+              "unspecified"
+            ],
+            "title": "Timing",
+            "default": "unspecified"
+          },
+          "service": {
+            "type": "string",
+            "enum": [
+              "all",
+              "external",
+              "internal"
+            ],
+            "title": "Service",
+            "default": "all"
+          },
+          "limitMs": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 86400000.0,
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Limitms"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ref",
+          "scope"
+        ],
+        "title": "Goal"
+      },
+      "Group": {
+        "properties": {
+          "port": {
+            "type": "string",
+            "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$",
+            "title": "Port"
+          },
+          "group": {
+            "type": "integer",
+            "maximum": 4095.0,
+            "minimum": 0.0,
+            "title": "Group"
+          },
+          "version": {
+            "type": "integer",
+            "maximum": 2.0,
+            "minimum": 1.0,
+            "title": "Version"
+          },
+          "vip": {
+            "type": "string",
+            "pattern": "^(?:IP[1-9][0-9]{0,4})?$",
+            "title": "Vip"
+          },
+          "priority": {
+            "type": "integer",
+            "maximum": 255.0,
+            "minimum": 0.0,
+            "title": "Priority"
+          },
+          "preempt": {
+            "type": "boolean",
+            "title": "Preempt"
+          },
+          "track": {
+            "type": "boolean",
+            "title": "Track"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "port",
+          "group",
+          "version",
+          "vip",
+          "priority",
+          "preempt",
+          "track"
+        ],
+        "title": "Group"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -3881,6 +6124,88 @@
         },
         "type": "object",
         "title": "HTTPValidationError"
+      },
+      "Host": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$",
+            "title": "Device"
+          },
+          "address": {
+            "type": "string",
+            "pattern": "^(?:IP[1-9][0-9]{0,4})?$",
+            "title": "Address"
+          },
+          "net": {
+            "type": "string",
+            "pattern": "^(?:N[1-9][0-9]{0,4}/(?:[1-9]|[12][0-9]|3[0-2]))?$",
+            "title": "Net"
+          },
+          "gateway": {
+            "type": "string",
+            "pattern": "^(?:IP[1-9][0-9]{0,4})?$",
+            "title": "Gateway"
+          },
+          "gatewayOK": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gatewayok"
+          },
+          "gatewayNet": {
+            "type": "string",
+            "pattern": "^(?:N[1-9][0-9]{0,4}/(?:[1-9]|[12][0-9]|3[0-2]))?$",
+            "title": "Gatewaynet",
+            "default": ""
+          },
+          "excludedBy": {
+            "items": {
+              "type": "string",
+              "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Excludedby"
+          },
+          "dhcp": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dhcp"
+          },
+          "boundary": {
+            "type": "boolean",
+            "title": "Boundary",
+            "default": false
+          },
+          "badMask": {
+            "type": "boolean",
+            "title": "Badmask",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "address",
+          "net",
+          "gateway",
+          "gatewayOK",
+          "dhcp"
+        ],
+        "title": "Host"
       },
       "Human": {
         "properties": {
@@ -3930,6 +6255,267 @@
         ],
         "title": "Human"
       },
+      "InsidePath": {
+        "properties": {
+          "capacity": {
+            "type": "integer",
+            "maximum": 65536.0,
+            "minimum": 1.0,
+            "title": "Capacity"
+          },
+          "slot": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 0.0,
+            "title": "Slot"
+          },
+          "prefix": {
+            "type": "integer",
+            "maximum": 32.0,
+            "minimum": 0.0,
+            "title": "Prefix"
+          },
+          "probes": {
+            "items": {
+              "$ref": "#/components/schemas/InsideProbe"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Probes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "capacity",
+          "slot",
+          "prefix",
+          "probes"
+        ],
+        "title": "InsidePath"
+      },
+      "InsideProbe": {
+        "properties": {
+          "missingFilter": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MissingFilter"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "patControl": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PatControl"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Target"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "server",
+              "host"
+            ],
+            "title": "Kind"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "reply",
+              "no-route",
+              "via-wan",
+              "blocked",
+              "return",
+              "timeout",
+              "translated",
+              "limited"
+            ],
+            "title": "State"
+          },
+          "sent": {
+            "type": "integer",
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Sent"
+          },
+          "arrived": {
+            "type": "integer",
+            "maximum": 2.0,
+            "minimum": 0.0,
+            "title": "Arrived"
+          },
+          "replies": {
+            "type": "integer",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Replies"
+          },
+          "replySeq": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Replyseq"
+          },
+          "nonce": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Nonce"
+          },
+          "echo": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Echo"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "target",
+          "kind",
+          "state",
+          "sent",
+          "arrived",
+          "replies",
+          "nonce"
+        ],
+        "title": "InsideProbe"
+      },
+      "Interface": {
+        "properties": {
+          "vlan": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 4094.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vlan"
+          },
+          "virtual": {
+            "items": {
+              "type": "string",
+              "pattern": "^(?:IP[1-9][0-9]{0,4})?$"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Virtual"
+          },
+          "badMask": {
+            "type": "boolean",
+            "title": "Badmask",
+            "default": false
+          },
+          "boundary": {
+            "type": "boolean",
+            "title": "Boundary",
+            "default": false
+          },
+          "isolated": {
+            "type": "boolean",
+            "title": "Isolated",
+            "default": false
+          },
+          "device": {
+            "type": "string",
+            "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$",
+            "title": "Device"
+          },
+          "port": {
+            "type": "string",
+            "pattern": "(?i)^(?:Server|(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?)$",
+            "title": "Port"
+          },
+          "address": {
+            "type": "string",
+            "pattern": "^(?:IP[1-9][0-9]{0,4})?$",
+            "title": "Address"
+          },
+          "net": {
+            "type": "string",
+            "pattern": "^(?:N[1-9][0-9]{0,4}/(?:[1-9]|[12][0-9]|3[0-2]))?$",
+            "title": "Net"
+          },
+          "helpers": {
+            "items": {
+              "type": "string",
+              "pattern": "^(?:IP[1-9][0-9]{0,4})?$"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Helpers"
+          },
+          "shutdown": {
+            "type": "boolean",
+            "title": "Shutdown"
+          },
+          "setting": {
+            "type": "string",
+            "pattern": "^(?:Trunk|Access|VLAN [1-9][0-9]{0,3}|三层口)?$",
+            "title": "Setting"
+          },
+          "group": {
+            "type": "integer",
+            "maximum": 9999.0,
+            "minimum": 0.0,
+            "title": "Group"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "",
+              "on",
+              "active",
+              "passive",
+              "desirable",
+              "auto"
+            ],
+            "title": "Mode"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "port",
+          "address",
+          "net",
+          "helpers",
+          "shutdown",
+          "setting",
+          "group",
+          "mode"
+        ],
+        "title": "Interface"
+      },
       "Item": {
         "properties": {
           "count": {
@@ -3951,6 +6537,237 @@
           "count"
         ],
         "title": "Item"
+      },
+      "Learned": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "C",
+              "L",
+              "S",
+              "R",
+              "O",
+              "D",
+              "B",
+              "I"
+            ],
+            "title": "Code"
+          },
+          "net": {
+            "type": "string",
+            "pattern": "^(?:default|N[1-9][0-9]{0,4}/(?:[1-9]|[12][0-9]|3[0-2]))?$",
+            "title": "Net"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "net"
+        ],
+        "title": "Learned"
+      },
+      "Lease": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Device"
+          },
+          "server": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Server"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "bound",
+              "incomplete",
+              "unbound"
+            ],
+            "title": "Status"
+          },
+          "conflict": {
+            "type": "boolean",
+            "title": "Conflict"
+          },
+          "gateway": {
+            "type": "string",
+            "pattern": "^(?:IP[1-9][0-9]{0,4})?$",
+            "title": "Gateway"
+          },
+          "relay": {
+            "type": "boolean",
+            "title": "Relay",
+            "default": false
+          },
+          "dora": {
+            "type": "boolean",
+            "title": "Dora",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "status",
+          "conflict",
+          "gateway"
+        ],
+        "title": "Lease"
+      },
+      "Lesson": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$",
+            "title": "Device"
+          },
+          "terms": {
+            "items": {
+              "type": "string",
+              "maxLength": 24
+            },
+            "type": "array",
+            "maxItems": 81,
+            "minItems": 1,
+            "title": "Terms"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "terms"
+        ],
+        "title": "Lesson"
+      },
+      "LessonChange": {
+        "properties": {
+          "topic": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "IP 地址",
+                  "子网掩码",
+                  "默认网关",
+                  "VLAN",
+                  "Trunk",
+                  "DHCP",
+                  "DNS",
+                  "静态路由",
+                  "默认路由",
+                  "OSPF",
+                  "RIP",
+                  "NAT",
+                  "ACL",
+                  "HSRP",
+                  "链路聚合",
+                  "生成树",
+                  "无线网络",
+                  "交换机",
+                  "路由器",
+                  "网络分层",
+                  "备用线路",
+                  "网站访问",
+                  "连通性测试",
+                  "服务器",
+                  "VPN"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Topic"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "help",
+              "new",
+              "guided",
+              "independent",
+              "seen",
+              "clear",
+              "level",
+              "reset",
+              "understand",
+              "practice"
+            ],
+            "title": "Result"
+          },
+          "level": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "入门",
+                  "基础应用",
+                  "提高"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Level"
+          },
+          "token": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{0,16}$",
+            "title": "Token",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "result"
+        ],
+        "title": "LessonChange"
+      },
+      "LessonSignal": {
+        "properties": {
+          "lesson": {
+            "type": "string",
+            "maxLength": 3,
+            "minLength": 2,
+            "title": "Lesson"
+          },
+          "term": {
+            "type": "string",
+            "maxLength": 24,
+            "minLength": 1,
+            "title": "Term"
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 72,
+            "pattern": "^(?:表 ?[1-9][0-9]{0,3} ?· ?第 ?[1-9][0-9]{0,4} ?行|第 ?[1-9][0-9]{0,5} ?[段页行]|幻灯片 ?[1-9][0-9]{0,3} ?· ?对象 ?[1-9][0-9]{0,3}(?: ?· ?表行 ?[1-9][0-9]{0,3})?)$",
+            "title": "Source"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "lesson",
+          "term",
+          "source"
+        ],
+        "title": "LessonSignal"
       },
       "Lifetime": {
         "properties": {
@@ -4040,6 +6857,128 @@
         ],
         "title": "Message"
       },
+      "Metric": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "gateway",
+              "internal",
+              "external",
+              "http",
+              "pat"
+            ],
+            "title": "Kind"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target"
+          },
+          "total": {
+            "type": "integer",
+            "maximum": 4096.0,
+            "minimum": 0.0,
+            "title": "Total"
+          },
+          "down": {
+            "type": "integer",
+            "maximum": 4096.0,
+            "minimum": 0.0,
+            "title": "Down"
+          },
+          "restored": {
+            "type": "integer",
+            "maximum": 4096.0,
+            "minimum": 0.0,
+            "title": "Restored"
+          },
+          "excluded": {
+            "type": "integer",
+            "maximum": 4096.0,
+            "minimum": 0.0,
+            "title": "Excluded",
+            "default": 0
+          },
+          "lost": {
+            "items": {
+              "type": "string",
+              "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Lost"
+          },
+          "path": {
+            "items": {
+              "type": "string",
+              "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Path"
+          },
+          "extra": {
+            "items": {
+              "type": "string",
+              "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Extra"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "kind",
+          "total",
+          "down",
+          "restored"
+        ],
+        "title": "Metric"
+      },
+      "MissingFilter": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Device"
+          },
+          "port": {
+            "type": "string",
+            "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$",
+            "title": "Port"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "in",
+              "out"
+            ],
+            "title": "Direction"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "port",
+          "direction"
+        ],
+        "title": "MissingFilter"
+      },
       "Named": {
         "properties": {
           "name": {
@@ -4055,6 +6994,193 @@
           "name"
         ],
         "title": "Named"
+      },
+      "Network": {
+        "properties": {
+          "simulation": {
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/Simulation"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Unavailable"
+                  }
+                ],
+                "discriminator": {
+                  "propertyName": "state",
+                  "mapping": {
+                    "completed": "#/components/schemas/Simulation",
+                    "timeout": "#/components/schemas/Unavailable",
+                    "unsupported": "#/components/schemas/Unavailable"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Simulation"
+          },
+          "signals": {
+            "$ref": "#/components/schemas/Signals"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^(?:[0-9]{1,4}(?:\\.[0-9]{1,5}){1,4})?$",
+            "title": "Version"
+          },
+          "devices": {
+            "items": {
+              "$ref": "#/components/schemas/Device"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "minItems": 1,
+            "title": "Devices"
+          },
+          "cables": {
+            "items": {
+              "$ref": "#/components/schemas/Cable"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "minItems": 1,
+            "title": "Cables"
+          },
+          "skipped": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Skipped"
+          },
+          "other": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Other"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "version",
+          "devices",
+          "cables",
+          "skipped",
+          "other"
+        ],
+        "title": "Network"
+      },
+      "Ospf": {
+        "properties": {
+          "full": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Full"
+          },
+          "distinct": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Distinct"
+          },
+          "peers": {
+            "items": {
+              "$ref": "#/components/schemas/Peer"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Peers"
+          },
+          "limit": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Limit"
+          },
+          "explicit": {
+            "type": "boolean",
+            "title": "Explicit"
+          },
+          "area": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Area"
+          },
+          "mask": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Mask"
+          },
+          "subnet": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Subnet"
+          },
+          "timers": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Timers"
+          },
+          "duplicateRouterId": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Duplicaterouterid"
+          },
+          "paths": {
+            "items": {
+              "$ref": "#/components/schemas/Path"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Paths"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "full",
+          "distinct",
+          "peers",
+          "limit",
+          "explicit",
+          "area",
+          "mask",
+          "subnet",
+          "timers",
+          "duplicateRouterId",
+          "paths"
+        ],
+        "title": "Ospf"
+      },
+      "Overlap": {
+        "properties": {
+          "a": {
+            "type": "string",
+            "pattern": "^(?:N[1-9][0-9]{0,4}/(?:[1-9]|[12][0-9]|3[0-2]))?$",
+            "title": "A"
+          },
+          "b": {
+            "type": "string",
+            "pattern": "^(?:N[1-9][0-9]{0,4}/(?:[1-9]|[12][0-9]|3[0-2]))?$",
+            "title": "B"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "a",
+          "b"
+        ],
+        "title": "Overlap"
       },
       "Password": {
         "properties": {
@@ -4076,6 +7202,348 @@
           "new"
         ],
         "title": "Password"
+      },
+      "PatControl": {
+        "properties": {
+          "exempt": {
+            "type": "string",
+            "enum": [
+              "reply",
+              "limited",
+              "other"
+            ],
+            "title": "Exempt"
+          },
+          "restored": {
+            "type": "string",
+            "enum": [
+              "translated",
+              "other"
+            ],
+            "title": "Restored"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "exempt",
+          "restored"
+        ],
+        "title": "PatControl"
+      },
+      "PatFlow": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Source"
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Target"
+          },
+          "protocol": {
+            "type": "string",
+            "enum": [
+              "icmp",
+              "http"
+            ],
+            "title": "Protocol"
+          },
+          "reply": {
+            "type": "boolean",
+            "title": "Reply"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source",
+          "target",
+          "protocol",
+          "reply"
+        ],
+        "title": "PatFlow"
+      },
+      "PatStudy": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Device"
+          },
+          "samples": {
+            "items": {
+              "$ref": "#/components/schemas/PatFlow"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "minItems": 1,
+            "title": "Samples"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "samples"
+        ],
+        "title": "PatStudy"
+      },
+      "Path": {
+        "properties": {
+          "net": {
+            "type": "string",
+            "pattern": "^(?:default|N[1-9][0-9]{0,4}/(?:[1-9]|[12][0-9]|3[0-2]))?$",
+            "title": "Net"
+          },
+          "candidates": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Candidates"
+          },
+          "selected": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Selected"
+          },
+          "installed": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Installed"
+          },
+          "metric": {
+            "type": "integer",
+            "maximum": 4294967295.0,
+            "minimum": 0.0,
+            "title": "Metric"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "net",
+          "candidates",
+          "selected",
+          "installed",
+          "metric"
+        ],
+        "title": "Path"
+      },
+      "Peer": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Device"
+          },
+          "local": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "title": "Local"
+          },
+          "remote": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "title": "Remote"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "local",
+          "remote"
+        ],
+        "title": "Peer"
+      },
+      "PersonalGuide": {
+        "properties": {
+          "audit_id": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{32})?$",
+            "title": "Audit Id",
+            "default": ""
+          },
+          "project_id": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{32})?$",
+            "title": "Project Id",
+            "default": ""
+          },
+          "student_level": {
+            "type": "string",
+            "enum": [
+              "入门",
+              "基础应用",
+              "提高"
+            ],
+            "title": "Student Level",
+            "default": "入门"
+          },
+          "need_topics": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 6,
+            "title": "Need Topics"
+          },
+          "help_action": {
+            "type": "string",
+            "enum": [
+              "",
+              "simple",
+              "example",
+              "walk",
+              "start",
+              "fix",
+              "next",
+              "stuck"
+            ],
+            "title": "Help Action",
+            "default": ""
+          },
+          "design_ref": {
+            "type": "string",
+            "pattern": "^(?:E[1-9]\\d{0,5})?$",
+            "title": "Design Ref",
+            "default": ""
+          },
+          "guidance_mode": {
+            "type": "string",
+            "enum": [
+              "直接指导",
+              "分步教学",
+              "原理讲解"
+            ],
+            "title": "Guidance Mode",
+            "default": "直接指导"
+          },
+          "question": {
+            "type": "string",
+            "maxLength": 3000,
+            "title": "Question",
+            "default": ""
+          },
+          "context": {
+            "type": "string",
+            "maxLength": 6000,
+            "title": "Context",
+            "default": ""
+          },
+          "lesson": {
+            "type": "string",
+            "maxLength": 2400,
+            "title": "Lesson",
+            "default": ""
+          },
+          "memory": {
+            "type": "string",
+            "maxLength": 2400,
+            "title": "Memory",
+            "default": ""
+          },
+          "image": {
+            "type": "string",
+            "maxLength": 7000000,
+            "title": "Image",
+            "default": ""
+          },
+          "consent": {
+            "type": "boolean",
+            "title": "Consent",
+            "default": false
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider",
+            "default": "deepseek"
+          },
+          "key": {
+            "type": "string",
+            "format": "password",
+            "title": "Key",
+            "default": "",
+            "writeOnly": true
+          },
+          "workspace": {
+            "type": "string",
+            "maxLength": 62,
+            "title": "Workspace",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PersonalGuide"
+      },
+      "PlanRequest": {
+        "properties": {
+          "packet": {
+            "$ref": "#/components/schemas/Network"
+          },
+          "core": {
+            "type": "boolean",
+            "title": "Core",
+            "default": false
+          },
+          "aggregation": {
+            "type": "boolean",
+            "title": "Aggregation",
+            "default": false
+          },
+          "access": {
+            "type": "boolean",
+            "title": "Access",
+            "default": false
+          },
+          "service": {
+            "type": "boolean",
+            "title": "Service",
+            "default": false
+          },
+          "link": {
+            "type": "boolean",
+            "title": "Link",
+            "default": false
+          },
+          "focus": {
+            "items": {
+              "type": "string",
+              "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$"
+            },
+            "type": "array",
+            "maxItems": 40,
+            "title": "Focus"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "packet"
+        ],
+        "title": "PlanRequest"
       },
       "Policy": {
         "properties": {
@@ -4106,6 +7574,186 @@
         ],
         "title": "Policy"
       },
+      "Pool": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$",
+            "title": "Device"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "IOS",
+              "Server"
+            ],
+            "title": "Type"
+          },
+          "enabled": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Enabled"
+          },
+          "net": {
+            "type": "string",
+            "pattern": "^(?:N[1-9][0-9]{0,4}/(?:[1-9]|[12][0-9]|3[0-2]))?$",
+            "title": "Net"
+          },
+          "gateway": {
+            "type": "string",
+            "pattern": "^(?:IP[1-9][0-9]{0,4})?$",
+            "title": "Gateway"
+          },
+          "dns": {
+            "type": "string",
+            "pattern": "^(?:IP[1-9][0-9]{0,4})?$",
+            "title": "Dns"
+          },
+          "start": {
+            "type": "string",
+            "pattern": "^(?:IP[1-9][0-9]{0,4})?$",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "pattern": "^(?:IP[1-9][0-9]{0,4})?$",
+            "title": "End"
+          },
+          "excluded": {
+            "type": "integer",
+            "maximum": 100000.0,
+            "minimum": 0.0,
+            "title": "Excluded"
+          },
+          "gatewayExcluded": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gatewayexcluded"
+          },
+          "capacity": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 99999999.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capacity"
+          },
+          "rangeOK": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rangeok"
+          },
+          "gatewayOK": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gatewayok"
+          },
+          "collision": {
+            "type": "boolean",
+            "title": "Collision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "type",
+          "enabled",
+          "net",
+          "gateway",
+          "dns",
+          "start",
+          "end",
+          "excluded",
+          "gatewayExcluded",
+          "capacity",
+          "rangeOK",
+          "gatewayOK",
+          "collision"
+        ],
+        "title": "Pool"
+      },
+      "PortChannel": {
+        "properties": {
+          "group": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 1.0,
+            "title": "Group"
+          },
+          "protocol": {
+            "type": "string",
+            "enum": [
+              "LACP",
+              "PAgP",
+              "-"
+            ],
+            "title": "Protocol"
+          },
+          "up": {
+            "type": "boolean",
+            "title": "Up"
+          },
+          "joined": {
+            "type": "integer",
+            "maximum": 256.0,
+            "minimum": 0.0,
+            "title": "Joined"
+          },
+          "members": {
+            "type": "integer",
+            "maximum": 256.0,
+            "minimum": 0.0,
+            "title": "Members"
+          },
+          "suspended": {
+            "type": "integer",
+            "maximum": 256.0,
+            "minimum": 0.0,
+            "title": "Suspended"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "group",
+          "protocol",
+          "up",
+          "joined",
+          "members",
+          "suspended"
+        ],
+        "title": "PortChannel"
+      },
       "Provider": {
         "properties": {
           "provider": {
@@ -4130,6 +7778,72 @@
         "additionalProperties": false,
         "type": "object",
         "title": "Provider"
+      },
+      "Publication": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$",
+            "title": "Device"
+          },
+          "protocol": {
+            "type": "string",
+            "enum": [
+              "tcp",
+              "udp",
+              "ip"
+            ],
+            "title": "Protocol"
+          },
+          "inside": {
+            "type": "string",
+            "pattern": "^(?:IP[1-9][0-9]{0,4})?$",
+            "title": "Inside"
+          },
+          "outside": {
+            "type": "string",
+            "pattern": "^(?:IP[1-9][0-9]{0,4})?$",
+            "title": "Outside"
+          },
+          "iface": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "title": "Iface",
+            "default": ""
+          },
+          "insidePort": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 0.0,
+            "title": "Insideport"
+          },
+          "outsidePort": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 0.0,
+            "title": "Outsideport"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "protocol",
+          "inside",
+          "outside",
+          "insidePort",
+          "outsidePort"
+        ],
+        "title": "Publication",
+        "description": "One saved IOS inside-source rule. No numeric IP, CLI or hostname."
       },
       "Question": {
         "properties": {
@@ -4182,6 +7896,165 @@
         ],
         "title": "Questions"
       },
+      "RadiusTrial": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Device"
+          },
+          "list": {
+            "type": "integer",
+            "maximum": 2048.0,
+            "minimum": 1.0,
+            "title": "List"
+          },
+          "server": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Server"
+          },
+          "boundary": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Boundary"
+          },
+          "entry": {
+            "type": "string",
+            "enum": [
+              "unused",
+              "line",
+              "vpn",
+              "both"
+            ],
+            "title": "Entry"
+          },
+          "path": {
+            "type": "string",
+            "enum": [
+              "roundtrip",
+              "oneway",
+              "unreached",
+              "unknown",
+              "limited"
+            ],
+            "title": "Path"
+          },
+          "service": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "off",
+              "port",
+              "client",
+              "unknown"
+            ],
+            "title": "Service"
+          },
+          "users": {
+            "type": "boolean",
+            "title": "Users"
+          },
+          "local": {
+            "type": "boolean",
+            "title": "Local"
+          },
+          "fallback": {
+            "type": "boolean",
+            "title": "Fallback"
+          },
+          "accept": {
+            "type": "string",
+            "enum": [
+              "permit",
+              "untested"
+            ],
+            "title": "Accept"
+          },
+          "reject": {
+            "type": "string",
+            "enum": [
+              "deny",
+              "untested"
+            ],
+            "title": "Reject"
+          },
+          "timeout": {
+            "type": "string",
+            "enum": [
+              "local",
+              "empty",
+              "deny",
+              "untested"
+            ],
+            "title": "Timeout"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "list",
+          "entry",
+          "path",
+          "service",
+          "users",
+          "local",
+          "fallback",
+          "accept",
+          "reject",
+          "timeout"
+        ],
+        "title": "RadiusTrial"
+      },
+      "RelayFirewall": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Device"
+          },
+          "modeled": {
+            "type": "boolean",
+            "title": "Modeled"
+          },
+          "forwarded": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Forwarded"
+          },
+          "denied": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Denied"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "modeled",
+          "forwarded",
+          "denied"
+        ],
+        "title": "RelayFirewall"
+      },
       "Reply": {
         "properties": {
           "n": {
@@ -4203,6 +8076,70 @@
           "text"
         ],
         "title": "Reply"
+      },
+      "RequestAI": {
+        "properties": {
+          "consent": {
+            "type": "boolean",
+            "title": "Consent",
+            "default": false
+          },
+          "ref": {
+            "type": "string",
+            "pattern": "^(?:E[0-9]{1,5})?$",
+            "title": "Ref",
+            "default": ""
+          },
+          "message": {
+            "type": "string",
+            "maxLength": 700,
+            "title": "Message",
+            "default": ""
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "review",
+              "ask",
+              "answer"
+            ],
+            "title": "Mode",
+            "default": "review"
+          },
+          "count": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Count",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "RequestAI"
+      },
+      "Restore": {
+        "properties": {
+          "tried": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Tried"
+          },
+          "verified": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Verified"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "tried",
+          "verified"
+        ],
+        "title": "Restore"
       },
       "Review": {
         "properties": {
@@ -4239,6 +8176,45 @@
           "summary"
         ],
         "title": "Review"
+      },
+      "RouteGoal": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$",
+            "title": "Device"
+          },
+          "token": {
+            "type": "string",
+            "enum": [
+              "OSPF",
+              "RIP",
+              "EIGRP"
+            ],
+            "title": "Token"
+          },
+          "net": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:N[1-9][0-9]{0,4}/(?:[1-9]|[12][0-9]|3[0-2]))?$"
+              },
+              {
+                "type": "string",
+                "const": "default"
+              }
+            ],
+            "title": "Net"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "token",
+          "net"
+        ],
+        "title": "RouteGoal"
       },
       "Scenario": {
         "properties": {
@@ -4311,6 +8287,66 @@
         ],
         "title": "Scenario"
       },
+      "ServicePublication": {
+        "properties": {
+          "protocol": {
+            "type": "string",
+            "enum": [
+              "tcp",
+              "udp"
+            ],
+            "title": "Protocol"
+          },
+          "insidePort": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 1.0,
+            "title": "Insideport"
+          },
+          "outsidePort": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 1.0,
+            "title": "Outsideport"
+          },
+          "inside": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:IP|DI)[1-9][0-9]{0,4}$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "title": "Inside",
+            "default": ""
+          },
+          "outside": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:IP|DI)[1-9][0-9]{0,4}$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "title": "Outside",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "protocol",
+          "insidePort",
+          "outsidePort"
+        ],
+        "title": "ServicePublication"
+      },
       "Settings": {
         "properties": {
           "text": {
@@ -4362,6 +8398,579 @@
         "type": "object",
         "title": "Settings"
       },
+      "Signals": {
+        "properties": {
+          "courseChecks": {
+            "items": {
+              "$ref": "#/components/schemas/CourseChecks"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Coursechecks"
+          },
+          "snooping": {
+            "items": {
+              "$ref": "#/components/schemas/Snooping"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Snooping"
+          },
+          "publications": {
+            "items": {
+              "$ref": "#/components/schemas/Publication"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Publications"
+          },
+          "filters": {
+            "items": {
+              "$ref": "#/components/schemas/Filter"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Filters"
+          },
+          "egress": {
+            "items": {
+              "$ref": "#/components/schemas/Egress"
+            },
+            "type": "array",
+            "maxItems": 24,
+            "title": "Egress"
+          },
+          "lessons": {
+            "items": {
+              "$ref": "#/components/schemas/Lesson"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Lessons"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/Check"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Checks"
+          },
+          "hosts": {
+            "items": {
+              "$ref": "#/components/schemas/Host"
+            },
+            "type": "array",
+            "maxItems": 1024,
+            "title": "Hosts"
+          },
+          "routes": {
+            "items": {
+              "$ref": "#/components/schemas/app__packet__Route"
+            },
+            "type": "array",
+            "maxItems": 1024,
+            "title": "Routes"
+          },
+          "speakers": {
+            "items": {
+              "$ref": "#/components/schemas/Speaker"
+            },
+            "type": "array",
+            "maxItems": 1024,
+            "title": "Speakers"
+          },
+          "switchports": {
+            "items": {
+              "$ref": "#/components/schemas/SwitchPort"
+            },
+            "type": "array",
+            "maxItems": 4096,
+            "title": "Switchports"
+          },
+          "overlaps": {
+            "items": {
+              "$ref": "#/components/schemas/Overlap"
+            },
+            "type": "array",
+            "maxItems": 1024,
+            "title": "Overlaps"
+          },
+          "omitted": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Omitted",
+            "default": 0
+          },
+          "ports": {
+            "items": {
+              "$ref": "#/components/schemas/Interface"
+            },
+            "type": "array",
+            "maxItems": 1024,
+            "title": "Ports"
+          },
+          "pools": {
+            "items": {
+              "$ref": "#/components/schemas/Pool"
+            },
+            "type": "array",
+            "maxItems": 256,
+            "title": "Pools"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Signals"
+      },
+      "Simulation": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "const": "completed",
+            "title": "State"
+          },
+          "engine": {
+            "type": "string",
+            "enum": [
+              "opl/0.3",
+              "opl/0.4",
+              "opl/0.5",
+              "opl/0.6"
+            ],
+            "title": "Engine"
+          },
+          "devices": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Devices"
+          },
+          "links": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Links"
+          },
+          "boundary": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Boundary"
+          },
+          "unsupported": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Unsupported"
+          },
+          "coverage": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CommandCoverage"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "access": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AccessEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "stable": {
+            "type": "boolean",
+            "title": "Stable"
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated"
+          },
+          "limited": {
+            "type": "boolean",
+            "title": "Limited"
+          },
+          "clipped": {
+            "type": "boolean",
+            "title": "Clipped"
+          },
+          "seconds": {
+            "type": "integer",
+            "maximum": 240.0,
+            "minimum": 0.0,
+            "title": "Seconds"
+          },
+          "routes": {
+            "items": {
+              "$ref": "#/components/schemas/Table"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Routes"
+          },
+          "dhcp": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Dhcp"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "nat": {
+            "items": {
+              "$ref": "#/components/schemas/Translation"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "Nat"
+          },
+          "natSkipped": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Natskipped"
+          },
+          "pat": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PatStudy"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "standby": {
+            "items": {
+              "$ref": "#/components/schemas/Standby"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Standby"
+          },
+          "diagnostics": {
+            "items": {
+              "$ref": "#/components/schemas/Diagnostic"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Diagnostics"
+          },
+          "channels": {
+            "items": {
+              "$ref": "#/components/schemas/Channel"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Channels"
+          },
+          "faults": {
+            "items": {
+              "$ref": "#/components/schemas/Fault"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Faults"
+          },
+          "faultScope": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "none",
+                  "sampled",
+                  "limited",
+                  "baseline",
+                  "unsupported"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Faultscope"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "state",
+          "engine",
+          "devices",
+          "links",
+          "boundary",
+          "unsupported",
+          "stable",
+          "truncated",
+          "limited",
+          "clipped",
+          "seconds",
+          "routes",
+          "nat",
+          "natSkipped",
+          "standby",
+          "diagnostics",
+          "channels"
+        ],
+        "title": "Simulation"
+      },
+      "Snapshot": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Device"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "before",
+              "after"
+            ],
+            "title": "Phase",
+            "default": "before"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "route",
+              "nat",
+              "hsrp",
+              "channel",
+              "vpn"
+            ],
+            "title": "Kind"
+          },
+          "tunnel": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Tunnel"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "channels": {
+            "items": {
+              "$ref": "#/components/schemas/PortChannel"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Channels"
+          },
+          "routes": {
+            "items": {
+              "$ref": "#/components/schemas/Learned"
+            },
+            "type": "array",
+            "maxItems": 512,
+            "title": "Routes"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/State"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Groups"
+          },
+          "partial": {
+            "type": "boolean",
+            "title": "Partial",
+            "default": false
+          },
+          "translations": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Translations",
+            "default": 0
+          },
+          "staticCount": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Staticcount",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "kind"
+        ],
+        "title": "Snapshot"
+      },
+      "Snooping": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$",
+            "title": "Device"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "vlanCount": {
+            "type": "integer",
+            "maximum": 4094.0,
+            "minimum": 0.0,
+            "title": "Vlancount"
+          },
+          "trusted": {
+            "items": {
+              "type": "string",
+              "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$"
+            },
+            "type": "array",
+            "maxItems": 64,
+            "title": "Trusted"
+          },
+          "partial": {
+            "type": "boolean",
+            "title": "Partial"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "enabled",
+          "vlanCount",
+          "trusted",
+          "partial"
+        ],
+        "title": "Snooping",
+        "description": "Saved layer-2 DHCP inspection policy, never the client's DHCP lease."
+      },
+      "Speaker": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$",
+            "title": "Device"
+          },
+          "protocol": {
+            "type": "string",
+            "enum": [
+              "RIP",
+              "OSPF",
+              "EIGRP"
+            ],
+            "title": "Protocol"
+          },
+          "area": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 4294967295.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Area"
+          },
+          "ports": {
+            "items": {
+              "type": "string",
+              "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Ports"
+          },
+          "nets": {
+            "items": {
+              "type": "string",
+              "pattern": "^(?:N[1-9][0-9]{0,4}/(?:[1-9]|[12][0-9]|3[0-2]))?$"
+            },
+            "type": "array",
+            "maxItems": 128,
+            "title": "Nets"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "protocol"
+        ],
+        "title": "Speaker"
+      },
+      "Standby": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Device"
+          },
+          "port": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "title": "Port"
+          },
+          "group": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 0.0,
+            "title": "Group"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "Active",
+              "Standby",
+              "Init",
+              "Listen"
+            ],
+            "title": "Role"
+          },
+          "peers": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Peers"
+          },
+          "vip": {
+            "type": "string",
+            "pattern": "^(?:IP[1-9][0-9]{0,4})?$",
+            "title": "Vip"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "port",
+          "group",
+          "role",
+          "peers",
+          "vip"
+        ],
+        "title": "Standby"
+      },
       "Start": {
         "properties": {
           "approved": {
@@ -4375,6 +8984,339 @@
           "approved"
         ],
         "title": "Start"
+      },
+      "State": {
+        "properties": {
+          "group": {
+            "type": "integer",
+            "maximum": 4095.0,
+            "minimum": 0.0,
+            "title": "Group"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "active",
+              "standby",
+              "init",
+              "learn",
+              "listen",
+              "speak"
+            ],
+            "title": "State"
+          },
+          "vip": {
+            "type": "string",
+            "pattern": "^(?:IP[1-9][0-9]{0,4})?$",
+            "title": "Vip"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "group",
+          "state",
+          "vip"
+        ],
+        "title": "State"
+      },
+      "Submission": {
+        "properties": {
+          "design": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Design"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "routeGoal": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RouteGoal"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "targets": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "VLAN",
+                "Trunk",
+                "DHCP",
+                "中继",
+                "DNS",
+                "Web",
+                "无线接入",
+                "链路聚合",
+                "LACP",
+                "PAgP",
+                "HSRP",
+                "静态路由",
+                "RIP",
+                "OSPF",
+                "EIGRP",
+                "NAT",
+                "ACL",
+                "STP",
+                "IPv6",
+                "VPN",
+                "AAA",
+                "RADIUS",
+                "IPSec"
+              ]
+            },
+            "type": "array",
+            "maxItems": 23,
+            "title": "Targets"
+          },
+          "exitPolicy": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "local",
+              "upstream",
+              "routed"
+            ],
+            "title": "Exitpolicy",
+            "default": "auto"
+          },
+          "project_id": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{32})?$",
+            "title": "Project Id",
+            "default": ""
+          },
+          "focus": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 256,
+            "title": "Focus"
+          },
+          "lessonSignals": {
+            "items": {
+              "$ref": "#/components/schemas/LessonSignal"
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Lessonsignals"
+          },
+          "lessonVersion": {
+            "type": "string",
+            "maxLength": 24,
+            "title": "Lessonversion",
+            "default": ""
+          },
+          "packet": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Network"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "claims": {
+            "items": {
+              "$ref": "#/components/schemas/Claim"
+            },
+            "type": "array",
+            "maxItems": 256,
+            "title": "Claims"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 60,
+            "title": "Title",
+            "default": ""
+          },
+          "previous": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{32})?$",
+            "title": "Previous",
+            "default": ""
+          },
+          "goals": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "动态路由",
+                "NAT",
+                "HSRP"
+              ]
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Goals"
+          },
+          "snapshots": {
+            "items": {
+              "$ref": "#/components/schemas/Snapshot"
+            },
+            "type": "array",
+            "maxItems": 36,
+            "title": "Snapshots"
+          },
+          "truncated": {
+            "type": "boolean",
+            "title": "Truncated",
+            "default": false
+          },
+          "scene": {
+            "type": "string",
+            "enum": [
+              "通用",
+              "医院",
+              "学校",
+              "企业",
+              "酒店",
+              "政务"
+            ],
+            "title": "Scene",
+            "default": "通用"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "Submission"
+      },
+      "SwitchPort": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$",
+            "title": "Device"
+          },
+          "port": {
+            "type": "string",
+            "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$",
+            "title": "Port"
+          },
+          "allowed": {
+            "type": "string",
+            "maxLength": 512,
+            "pattern": "^(?:all|none|\\d{1,4}(?:-\\d{1,4})?(?:,\\d{1,4}(?:-\\d{1,4})?)*)?$",
+            "title": "Allowed",
+            "default": ""
+          },
+          "native": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 4094.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Native"
+          },
+          "shutdown": {
+            "type": "boolean",
+            "title": "Shutdown",
+            "default": false
+          },
+          "trunk": {
+            "type": "boolean",
+            "title": "Trunk",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "port"
+        ],
+        "title": "SwitchPort"
+      },
+      "Table": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Device"
+          },
+          "powered": {
+            "type": "boolean",
+            "title": "Powered"
+          },
+          "forwarding": {
+            "type": "boolean",
+            "title": "Forwarding"
+          },
+          "connected": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Connected"
+          },
+          "staticCount": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Staticcount"
+          },
+          "rip": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Rip"
+          },
+          "ospf": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Ospf"
+          },
+          "eigrp": {
+            "type": "integer",
+            "maximum": 1800000.0,
+            "minimum": 0.0,
+            "title": "Eigrp"
+          },
+          "sample": {
+            "items": {
+              "$ref": "#/components/schemas/app__simulation__Route"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "Sample"
+          },
+          "adj": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Ospf"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "powered",
+          "forwarding",
+          "connected",
+          "staticCount",
+          "rip",
+          "ospf",
+          "eigrp",
+          "sample"
+        ],
+        "title": "Table"
       },
       "Talk": {
         "properties": {
@@ -4420,6 +9362,254 @@
           "value"
         ],
         "title": "Toggle"
+      },
+      "Translation": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Device"
+          },
+          "source": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Source"
+          },
+          "target": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Target"
+          },
+          "protocol": {
+            "type": "string",
+            "enum": [
+              "icmp",
+              "http"
+            ],
+            "title": "Protocol"
+          },
+          "via": {
+            "type": "boolean",
+            "title": "Via"
+          },
+          "attempts": {
+            "type": "integer",
+            "maximum": 5.0,
+            "minimum": 0.0,
+            "title": "Attempts"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "translated_reply",
+              "translated_only",
+              "reply_only",
+              "unverified",
+              "incomplete"
+            ],
+            "title": "Status"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "source",
+          "target",
+          "protocol",
+          "via",
+          "attempts",
+          "status"
+        ],
+        "title": "Translation"
+      },
+      "Trial": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$",
+            "title": "Device"
+          },
+          "peer": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peer"
+          },
+          "port": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 42,
+                "pattern": "(?i)^(?:(?:Fa(?:stEthernet)?|Gi(?:gabitEthernet)?|Te(?:nGigabitEthernet)?|Eth(?:ernet)?|Se(?:rial)?|Port|Switch|Fiber) ?\\d{1,4}(?:/\\d{1,4}){0,3})?$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Port"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "tested",
+              "partial",
+              "unsupported"
+            ],
+            "title": "State"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 200,
+            "title": "Reason",
+            "default": ""
+          },
+          "removed": {
+            "type": "integer",
+            "maximum": 512.0,
+            "minimum": 0.0,
+            "title": "Removed"
+          },
+          "wait": {
+            "type": "number",
+            "maximum": 86400.0,
+            "minimum": 0.0,
+            "title": "Wait"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/Metric"
+            },
+            "type": "array",
+            "maxItems": 12,
+            "title": "Metrics"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "state",
+          "removed",
+          "wait"
+        ],
+        "title": "Trial"
+      },
+      "Tunnel": {
+        "properties": {
+          "port": {
+            "type": "string",
+            "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$",
+            "title": "Port"
+          },
+          "local": {
+            "type": "string",
+            "pattern": "^(?:IP[1-9][0-9]{0,4})?$",
+            "title": "Local"
+          },
+          "remote": {
+            "type": "string",
+            "pattern": "^(?:IP[1-9][0-9]{0,4})?$",
+            "title": "Remote"
+          },
+          "session": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{32}$",
+            "title": "Session"
+          },
+          "esp": {
+            "type": "string",
+            "enum": [
+              "aes128",
+              "aes192",
+              "aes256",
+              "3des",
+              "des",
+              "unknown"
+            ],
+            "title": "Esp",
+            "default": "unknown"
+          },
+          "integrity": {
+            "type": "string",
+            "enum": [
+              "sha1",
+              "sha256",
+              "sha384",
+              "sha512",
+              "md5",
+              "unknown"
+            ],
+            "title": "Integrity",
+            "default": "unknown"
+          },
+          "encaps": {
+            "type": "integer",
+            "maximum": 999999999999999.0,
+            "minimum": 0.0,
+            "title": "Encaps"
+          },
+          "encrypt": {
+            "type": "integer",
+            "maximum": 999999999999999.0,
+            "minimum": 0.0,
+            "title": "Encrypt"
+          },
+          "decaps": {
+            "type": "integer",
+            "maximum": 999999999999999.0,
+            "minimum": 0.0,
+            "title": "Decaps"
+          },
+          "decrypt": {
+            "type": "integer",
+            "maximum": 999999999999999.0,
+            "minimum": 0.0,
+            "title": "Decrypt"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "port",
+          "local",
+          "remote",
+          "session",
+          "encaps",
+          "encrypt",
+          "decaps",
+          "decrypt"
+        ],
+        "title": "Tunnel",
+        "description": "One user-reported IOS IKEv1 / ESP pair. Session is a per-preview label."
+      },
+      "Unavailable": {
+        "properties": {
+          "state": {
+            "type": "string",
+            "enum": [
+              "unsupported",
+              "timeout"
+            ],
+            "title": "State"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "state"
+        ],
+        "title": "Unavailable"
       },
       "Update": {
         "properties": {
@@ -4501,6 +9691,469 @@
           "approved"
         ],
         "title": "Vision"
+      },
+      "VpnProfile": {
+        "properties": {
+          "ike": {
+            "type": "string",
+            "enum": [
+              "v1",
+              "unknown"
+            ],
+            "title": "Ike"
+          },
+          "cipher": {
+            "type": "string",
+            "enum": [
+              "aes128",
+              "aes192",
+              "aes256",
+              "3des",
+              "des",
+              "unknown"
+            ],
+            "title": "Cipher"
+          },
+          "auth": {
+            "type": "string",
+            "enum": [
+              "psk",
+              "rsa",
+              "unknown"
+            ],
+            "title": "Auth"
+          },
+          "group": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 0.0,
+            "title": "Group"
+          },
+          "hash": {
+            "type": "string",
+            "enum": [
+              "sha1",
+              "sha256",
+              "sha384",
+              "sha512",
+              "md5",
+              "unknown"
+            ],
+            "title": "Hash"
+          },
+          "esp": {
+            "type": "string",
+            "enum": [
+              "aes128",
+              "aes192",
+              "aes256",
+              "3des",
+              "des",
+              "unknown"
+            ],
+            "title": "Esp"
+          },
+          "integrity": {
+            "type": "string",
+            "enum": [
+              "sha1",
+              "sha256",
+              "sha384",
+              "sha512",
+              "md5",
+              "unknown"
+            ],
+            "title": "Integrity"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "ike",
+          "cipher",
+          "auth",
+          "group",
+          "hash",
+          "esp",
+          "integrity"
+        ],
+        "title": "VpnProfile"
+      },
+      "VpnTrial": {
+        "properties": {
+          "inside": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/InsidePath"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "profile": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/VpnProfile"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "device": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Device"
+          },
+          "sequence": {
+            "type": "integer",
+            "maximum": 65535.0,
+            "minimum": 1.0,
+            "title": "Sequence"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "remote",
+              "site",
+              "dynamic"
+            ],
+            "title": "Kind"
+          },
+          "applied": {
+            "type": "boolean",
+            "title": "Applied"
+          },
+          "ready": {
+            "type": "boolean",
+            "title": "Ready"
+          },
+          "port": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Port"
+          },
+          "peer": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Peer"
+          },
+          "acl": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "missing",
+              "absent",
+              "unknown"
+            ],
+            "title": "Acl"
+          },
+          "transforms": {
+            "type": "boolean",
+            "title": "Transforms"
+          },
+          "aaa": {
+            "type": "boolean",
+            "title": "Aaa"
+          },
+          "pool": {
+            "type": "boolean",
+            "title": "Pool"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "down",
+              "incomplete",
+              "no-peer",
+              "no-client",
+              "unreachable",
+              "indeterminate",
+              "matched"
+            ],
+            "title": "State"
+          },
+          "path": {
+            "type": "boolean",
+            "title": "Path"
+          },
+          "loginList": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2048.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Loginlist"
+          },
+          "trials": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Trials"
+          },
+          "control": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Control"
+          },
+          "gated": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array",
+                "maxItems": 3,
+                "minItems": 3
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gated"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "sequence",
+          "kind",
+          "applied",
+          "ready",
+          "acl",
+          "transforms",
+          "aaa",
+          "pool",
+          "state",
+          "path",
+          "trials",
+          "control"
+        ],
+        "title": "VpnTrial"
+      },
+      "Wireless": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$",
+            "title": "Device"
+          },
+          "ap": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9]\\d{0,2}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ap"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "bridged",
+              "local",
+              "powered-off",
+              "no-match",
+              "incompatible",
+              "ambiguous",
+              "unsupported"
+            ],
+            "title": "State"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "power",
+                  "radio",
+                  "ssid",
+                  "security",
+                  "policy",
+                  "pool",
+                  "hardware",
+                  "uplink",
+                  "ambiguous"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "savedLease": {
+            "type": "boolean",
+            "title": "Savedlease"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "state",
+          "savedLease"
+        ],
+        "title": "Wireless"
+      },
+      "app__packet__Route": {
+        "properties": {
+          "device": {
+            "type": "string",
+            "pattern": "^(SW|R|FW|AP|PC|SRV|DEV|WAN)[1-9][0-9]{0,2}$",
+            "title": "Device"
+          },
+          "net": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(?:N[1-9][0-9]{0,4}/(?:[1-9]|[12][0-9]|3[0-2]))?$"
+              },
+              {
+                "type": "string",
+                "const": "default"
+              }
+            ],
+            "title": "Net"
+          },
+          "hop": {
+            "type": "string",
+            "pattern": "^(?:IP[1-9][0-9]{0,4})?$",
+            "title": "Hop"
+          },
+          "port": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "",
+                  "Null0",
+                  "null0"
+                ]
+              }
+            ],
+            "title": "Port"
+          },
+          "distance": {
+            "type": "integer",
+            "maximum": 255.0,
+            "minimum": 0.0,
+            "title": "Distance",
+            "default": 1
+          },
+          "direct": {
+            "items": {
+              "type": "string",
+              "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Direct"
+          },
+          "recursive": {
+            "items": {
+              "type": "string",
+              "pattern": "^(?:N[1-9][0-9]{0,4}/(?:[1-9]|[12][0-9]|3[0-2]))?$"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Recursive"
+          },
+          "misaligned": {
+            "type": "boolean",
+            "title": "Misaligned",
+            "default": false
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "device",
+          "net",
+          "hop",
+          "port"
+        ],
+        "title": "Route"
+      },
+      "app__simulation__Route": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "R",
+              "O",
+              "D",
+              "S"
+            ],
+            "title": "Code"
+          },
+          "net": {
+            "type": "string",
+            "pattern": "^(?:default|N[1-9][0-9]{0,4}/(?:[1-9]|[12][0-9]|3[0-2]))?$",
+            "title": "Net"
+          },
+          "hop": {
+            "type": "string",
+            "pattern": "^(?:IP[1-9][0-9]{0,4})?$",
+            "title": "Hop"
+          },
+          "out": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "(?i)^(?:Vlan|Loopback|FastEthernet|GigabitEthernet|TenGigabitEthernet|Ethernet|Serial|Port-channel)\\d{1,4}(?:/\\d{1,4}){0,3}(?:\\.\\d{1,4})?$"
+              },
+              {
+                "type": "string",
+                "const": ""
+              }
+            ],
+            "title": "Out"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "net",
+          "hop",
+          "out"
+        ],
+        "title": "Route"
       }
     }
   }

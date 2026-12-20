@@ -1,0 +1,177 @@
+.desBoard {
+  margin: 1rem 0;
+  border: 1px solid var(--line, #cbdad5);
+  border-radius: 12px;
+  overflow: hidden;
+  line-height: 1.55;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.desTop,
+.desLinks,
+.desProgress {
+  display: flex;
+  gap: 8px 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.desTop {
+  background: #0479660e;
+  padding: 12px 16px;
+}
+.desTop > b,
+.desPrep > b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 16px;
+}
+.desInner,
+.desPrep {
+  padding: 6px 16px 12px;
+}
+.desBoard small,
+.desExplain {
+  display: block;
+  margin: 3px 0;
+  color: var(--muted, #526678);
+  font-size: 13px;
+}
+.desBoard summary {
+  cursor: pointer;
+  padding: 10px 0;
+  line-height: 1.6;
+  font-weight: 600;
+}
+.desBoard summary small {
+  display: inline;
+  margin-left: 6px;
+}
+.desBoard details {
+  margin: 0;
+}
+.desBoard details + details,
+.desFoot {
+  border-top: 1px solid var(--line, #cbdad5);
+}
+.desFoot {
+  padding-top: 9px;
+}
+.desPrep label {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin: 8px 0;
+}
+.desCase,
+.desTest {
+  padding: 0 2px;
+}
+.desAdvice {
+  font-size: 14px;
+  line-height: 1.7;
+  padding: 6px 12px;
+  border-left: 3px solid #168477;
+  background: #13847509;
+  overflow-wrap: anywhere;
+  margin: 4px 0 10px;
+}
+.desAdvice p,
+.desAdvice ol,
+.desTest p {
+  margin: 0.42em 0;
+}
+.desAdvice ol {
+  padding-left: 1.4em;
+}
+.desBad {
+  color: #a04014;
+  font-weight: 700;
+}
+.desKind,
+.desLinks button,
+.desTest button {
+  color: #00685a;
+}
+.desTest table {
+  width: 100%;
+  max-width: 600px;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 8px 0;
+}
+.desTest td,
+.desTest th {
+  text-align: center;
+  border-bottom: 1px solid var(--line, #cbdad5);
+  padding: 4px;
+}
+.desTest :is(td, th):first-child {
+  text-align: left;
+}
+.desTest details {
+  padding-left: 12px;
+  font-size: 13px;
+}
+.desLinks {
+  justify-content: flex-start;
+  margin-bottom: 12px;
+}
+.desLinks button,
+.desTest button,
+.desProgress button {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  border: 1px solid var(--line, #cbdad5);
+  background: transparent;
+  padding: 6px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.desProgress progress {
+  accent-color: #007568;
+  width: min(240px, 45vw);
+}
+.desProgress {
+  justify-content: flex-start;
+}
+@media (max-width: 600px) {
+  .desTop,
+  .desInner,
+  .desPrep {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .desTest td,
+  .desTest th {
+    padding: 3px 1px;
+  }
+  .desAdvice {
+    padding-left: 7px;
+    padding-right: 4px;
+  }
+}
+
+.desCase > summary > span {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #06756610;
+  font-size: 13px;
+}
+.desCase > summary > .desBad {
+  background: #ce650914;
+}
+.desBoard .desTest > summary {
+  padding: 8px 0;
+}
+.desBoard details.desTest details > summary {
+  padding: 5px 0;
+  font-weight: 500;
+}
+.desBoard .desCase[open] {
+  padding-bottom: 6px;
+}

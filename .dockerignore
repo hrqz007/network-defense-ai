@@ -14,5 +14,11 @@
 !frontend/tsconfig.json
 !frontend/src/
 !frontend/src/*.tsx
+!frontend/src/*.ts
+!frontend/src/opl.js
 !frontend/src/*.css
 !app/course_knowledge.json
+!app/starter_questions.json
+!app/engineering_knowledge.json
+!app/lesson_checks.json
+!app/lesson_commands.json

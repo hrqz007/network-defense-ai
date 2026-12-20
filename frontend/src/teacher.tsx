@@ -200,6 +200,7 @@ export function Home() {
                 <input
                   value={filter}
                   onChange={(e) => set(e.target.value)}
+                  aria-label="查找学生姓名或学号"
                   placeholder="姓名或学号"
                 />
               </label>
@@ -375,10 +376,10 @@ function StudentHome({ ps, ds, done, active }) {
               ))}
             </select>
           </div>
-          <Info x={t.scenarios[key]} />
-          <Next onClick={() => go(1, { scenario: key, new: true })}>
+          <Btn onClick={() => go(1, { scenario: key, new: true })}>
             选用此场景
-          </Next>
+          </Btn>
+          <Info x={t.scenarios[key]} />
         </section>
         <div className="stack">
           <section className="panel">
@@ -442,6 +443,7 @@ export function Cases() {
           <label className="search">
             <Search />
             <input
+              aria-label="搜索场景或知识点"
               placeholder="搜索场景或知识点"
               value={filter}
               onChange={(e) => search(e.target.value)}
@@ -554,24 +556,26 @@ export function Cases() {
               update({ ...edit, info: { ...edit.info, reviewed: v } })
             }
           />
-          <Btn
-            kind="primary"
-            onClick={() =>
-              run(async () => {
-                const a = await api(
-                  "cases" + (edit.id ? "/" + edit.id : ""),
-                  edit.info,
-                  edit.id ? "PUT" : "POST",
-                );
-                await refresh();
-                set(a.id);
-                setA(null);
-                update(null);
-              }, "案例已保存")
-            }
-          >
-            保存案例
-          </Btn>
+          <div className="courseActions">
+            <Btn
+              kind="primary"
+              onClick={() =>
+                run(async () => {
+                  const a = await api(
+                    "cases" + (edit.id ? "/" + edit.id : ""),
+                    edit.info,
+                    edit.id ? "PUT" : "POST",
+                  );
+                  await refresh();
+                  set(a.id);
+                  setA(null);
+                  update(null);
+                }, "案例已保存")
+              }
+            >
+              保存案例
+            </Btn>
+          </div>
         </Modal>
       )}
     </>
@@ -913,7 +917,12 @@ export function Manage() {
                   {["name", "max", "criteria"].map((k, j) => (
                     <Field
                       key={k}
-                      aria-label={k}
+                      aria-label={
+                        "第 " +
+                        (i + 1) +
+                        " 项" +
+                        ["评分项目", "分值", "评分依据"][j]
+                      }
                       type={j === 1 ? "number" : "text"}
                       multi={j === 2}
                       rows={2}
@@ -938,12 +947,18 @@ export function Manage() {
               <Checks obj={policies} value={policy} set={setP} />
             </>
           )}
-          <div className="actions">
+          <div className="actions courseActions">
             <Btn onClick={() => show("")}>取消</Btn>
             <Btn
               kind="primary"
               onClick={save}
-              disabled={action === "roster" && !files.length}
+              disabled={
+                action === "roster" &&
+                (!files.length ||
+                  !Number.isInteger(days) ||
+                  days < 1 ||
+                  days > 3650)
+              }
             >
               {actions[action]}
             </Btn>
@@ -967,6 +982,10 @@ export function CalculatorPage() {
       items: [{ count: 2, price: 0 }],
     }),
     [res, result] = useState<any>();
+  function updateItems(items) {
+    set({ ...form, items });
+    result(null);
+  }
   const fields = {
     子网: ["network", "required", "reserved"],
     重叠: ["network", "other"],
@@ -1005,7 +1024,7 @@ export function CalculatorPage() {
           {["设备", "预算"].includes(form.tool) && (
             <>
               {form.items.map((it, i) => (
-                <div className="two" key={i}>
+                <div className="courseCalcRow" key={i}>
                   {["count", "price"].map((k) => (
                     <Field
                       label={k === "count" ? "数量" : "单价（元）"}
@@ -1013,39 +1032,54 @@ export function CalculatorPage() {
                       type="number"
                       value={it[k]}
                       onChange={(v) =>
-                        set({
-                          ...form,
-                          items: form.items.map((o, n) =>
+                        updateItems(
+                          form.items.map((o, n) =>
                             n === i ? { ...o, [k]: v } : o,
                           ),
-                        })
+                        )
                       }
                     />
                   ))}
+                  <Btn
+                    kind="text"
+                    disabled={form.items.length === 1}
+                    aria-label={"删除第 " + (i + 1) + " 行"}
+                    onClick={() =>
+                      updateItems(form.items.filter((_, n) => i !== n))
+                    }
+                  >
+                    删除
+                  </Btn>
                 </div>
               ))}
               <Btn
                 onClick={() =>
-                  set({
-                    ...form,
-                    items: [...form.items, { count: 0, price: 0 }],
-                  })
+                  updateItems([...form.items, { count: 0, price: 0 }])
                 }
               >
                 增加一行
               </Btn>
             </>
           )}
-          <Btn
-            kind="primary"
-            onClick={() =>
-              run(async () => result(await api("calculate", form)))
-            }
-          >
-            计算
-          </Btn>
+          <div className="courseActions">
+            <Btn
+              kind="primary"
+              onClick={() =>
+                run(async () => {
+                  result(await api("calculate", form));
+                  requestAnimationFrame(() =>
+                    document
+                      .getElementById("courseCalculation")
+                      ?.scrollIntoView({ block: "nearest" }),
+                  );
+                })
+              }
+            >
+              计算
+            </Btn>
+          </div>
         </section>
-        <section className="panel">
+        <section className="panel" id="courseCalculation" aria-live="polite">
           <h2>计算结果</h2>
           {res ? (
             <>
@@ -1128,7 +1162,9 @@ function Validity({ group, close }: any) {
         />
         <Btn
           kind="primary"
-          disabled={!ids.length || days < 1 || days > 3650}
+          disabled={
+            !ids.length || !Number.isInteger(days) || days < 1 || days > 3650
+          }
           onClick={() => change(days)}
         >
           重设有效期
@@ -1137,6 +1173,9 @@ function Validity({ group, close }: any) {
           立即到期
         </Btn>
       </div>
+      <small role="status">
+        已选 {ids.length} 人 · 有效期为 1 至 3650 的整数天。
+      </small>
       {people.map((v) => (
         <label key={v.id} className="check taskLine">
           <input

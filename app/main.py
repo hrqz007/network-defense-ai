@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm.exc import StaleDataError
 
-from . import access, admin, defense, exports, parse, teaching, prep
+from . import access, admin, defense, exports, parse, prep, teaching
 from .db import DEMO, ROOT
 from .init import initialize
 
@@ -23,7 +23,7 @@ async def lifespan(app):
 
 app = FastAPI(
     title="网络问辩 · Network Defense AI",
-    version="2.2.2",
+    version="7.0.0",
     lifespan=lifespan,
     docs_url="/api/docs" if DEMO else None,
     redoc_url=None,
@@ -60,7 +60,7 @@ async def protect(req: Request, call_next):
     # Queue large bodies before multipart parsing or JSON decoding, not after.
     large = req.method == "POST" and (
         "multipart/form-data" in req.headers.get("content-type", "").lower()
-        or req.url.path.rstrip("/") == "/api/prep/runs"
+        or req.url.path.rstrip("/") in {"/api/prep/runs", "/api/prep/guide"}
     )
     if large:
         async with app.state.upload_gate:

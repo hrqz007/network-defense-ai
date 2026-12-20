@@ -1,26 +1,36 @@
 """Two independent browsers, no real provider calls, deliberately isolated data."""
 
-import os, sys, time, socket, tempfile, subprocess, json
+import json
+import os
+import socket
+import subprocess
+import sys
+import tempfile
+import time
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 if "--serve" in sys.argv:
     import uvicorn
+    from browser_locator import add_fixture_positions
+    from studio_fixtures import fake, topology
+
     from app import providers
     from app.main import app
-    from studio_fixtures import fake, topology
+
+    add_fixture_positions()
 
     (Path(os.environ["NDA_DATA"]).parent / "topology.png").write_bytes(topology())
 
     async def chat(profile, system, user, images):
         if "课程助教" in system:
             return json.dumps(
-                dict(
-                    reply="先检查广播域边界。你会在哪个接入口验证？",
-                    takeaway="待确认端口归属",
-                    issue="补充 VLAN 表",
-                )
+                {
+                    "reply": "先检查广播域边界。你会在哪个接入口验证？",
+                    "takeaway": "待确认端口归属",
+                    "issue": "补充 VLAN 表",
+                }
             ), {"model": "sample", "tokens": 3}
         return await fake(profile, system, user, images)
 
@@ -37,8 +47,9 @@ if "--serve" in sys.argv:
 
 
 def run():
-    from playwright.sync_api import sync_playwright, expect
     import httpx
+    from browser_locator import check_locator, check_packet
+    from playwright.sync_api import expect, sync_playwright
 
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
@@ -106,8 +117,9 @@ def run():
                 assert p.evaluate("document.documentElement.scrollWidth<=innerWidth"), (
                     name
                 )
-                assert p.locator("footer.projectCredit").inner_text() == (
-                    (root / "LICENSE").read_text(encoding="utf8").splitlines()[2]
+                assert (
+                    p.locator("footer.projectCredit").inner_text()
+                    == ((root / "LICENSE").read_text(encoding="utf8").splitlines()[2])
                 )
                 assert p.locator("#appViewport").evaluate(
                     """el => {
@@ -137,9 +149,18 @@ def run():
             t = page("教师工作台")
             u = page("学生一")
             try:
+                from browser_review import check_review
+
+                check_review(u, qa)
+                see(u, "教师任务")
                 click(t, "班级与账号")
                 click(t, "管理有效期")
                 see(t, "选择全班")
+                click(t, "选择全班")
+                t.get_by_label("有效天数").fill("1.5")
+                expect(t.get_by_text("重设有效期", exact=True)).to_be_disabled()
+                t.get_by_label("有效天数").fill("150")
+                expect(t.get_by_text("重设有效期", exact=True)).to_be_enabled()
                 snap(t, "账号有效期")
                 t.get_by_label("关闭", exact=True).first.click()
                 click(t, "导入学生")
@@ -150,7 +171,18 @@ def run():
                 task(t, title)
                 click(u, "刷新")
                 click(u, title)
-                u.locator("input[type=file]").first.set_input_files(
+                upload = u.locator(".prepForm").get_by_label("选择一个或多个文件")
+                upload.set_input_files(
+                    {
+                        "name": "课堂示例.pkt",
+                        "mimeType": "application/octet-stream",
+                        "buffer": b"stub",
+                    }
+                )
+                expect(u.locator(".prepIssue")).to_contain_text("设计说明")
+                expect(u.get_by_text("提交作品给教师", exact=True)).to_be_disabled()
+                u.get_by_label("移除 课堂示例.pkt", exact=True).click()
+                upload.set_input_files(
                     {
                         "name": "校园网设计.md",
                         "mimeType": "text/markdown",
@@ -160,6 +192,10 @@ def run():
                 click(u, "提交作品给教师")
                 see(u, "等待教师提问")
                 click(t, title)
+                t.get_by_label("筛选提交状态").select_option("waiting")
+                t.get_by_label("查找学生").fill("林一")
+                expect(t.locator(".taskPrep")).to_have_count(1)
+                snap(t, "待提问作品")
                 t.locator(".taskPrep").filter(has_text="林一").click()
                 for i, q in enumerate(
                     [
@@ -174,6 +210,11 @@ def run():
                     t.get_by_label(f"第 {i + 1} 题知识点").select_option(
                         ["5-3", "5-4", "6-1"][i]
                     )
+                second = t.get_by_label("问题 2", exact=True)
+                question = second.input_value()
+                second.fill(t.get_by_label("问题 1", exact=True).input_value())
+                expect(t.get_by_text("下发全部问题", exact=True)).to_be_disabled()
+                second.fill(question)
                 snap(t, "教师提问")
                 click(t, "保存问题草稿")
                 see(t, "已保存")
@@ -191,6 +232,8 @@ def run():
                 click(u, "AI 设置")
                 u.get_by_label("API Key", exact=True).fill("test-fake-personal")
                 click(u, "本页使用")
+                expect(u.get_by_label("向 AI 提问")).to_be_hidden()
+                u.locator(".prepDiscuss > summary").click()
                 u.get_by_label("向 AI 提问").fill("如何在模拟器检验广播域？")
                 u.get_by_label("发送讨论").click()
                 see(u, "先检查广播域边界。你会在哪个接入口验证？")
@@ -201,11 +244,49 @@ def run():
                     u.get_by_label("我的回答", exact=True).fill(
                         "核对端口和服务的记录 " + str(j)
                     )
+                    if j == 0:
+                        click(u, "去答第 2 题")
+                        expect(u.locator(".qlist>button.selected")).to_contain_text(
+                            "跨网段"
+                        )
                 click(u, "保存草稿")
                 see(u, "草稿已保存")
                 click(u, "提交全部回答")
                 u.get_by_text("提交全部回答", exact=True).wait_for(state="hidden")
                 click(t, "刷新")
+                t.get_by_label("第 2 题点评").fill("补充中继目标。")
+                t.get_by_label("总体点评").fill("请补充第 2 题。")
+                click(t, "退回补充")
+                see(t, "问题与回答")
+                click(u, "刷新")
+                feedback = u.locator(".writing .prepFeedback")
+                expect(feedback).to_contain_text("补充中继目标。")
+                for width in (390, 1536):
+                    u.set_viewport_size({"width": width, "height": 1024})
+                    expect(feedback).to_be_visible()
+                    assert feedback.evaluate("""el => {
+                        const area = el.closest('.writing').getBoundingClientRect();
+                        const box = el.getBoundingClientRect();
+                        return box.left >= area.left && box.right <= area.right &&
+                            box.top >= area.top && box.bottom <= area.bottom;
+                    }""")
+                expect(u.locator(".qlist>button.selected")).to_contain_text("跨网段")
+                expect(u.get_by_label("我的回答", exact=True)).to_have_value(
+                    "核对端口和服务的记录 1"
+                )
+                u.get_by_label("我的回答", exact=True).fill(
+                    "核对中继目标和 DHCP 服务器地址。"
+                )
+                if u.locator("button.toast").is_visible():
+                    u.locator("button.toast").click()
+                snap(u, "按点评补充")
+                click(u, "提交全部回答")
+                u.get_by_text("提交全部回答", exact=True).wait_for(state="hidden")
+                click(t, "刷新")
+                expect(t.get_by_label("总体点评")).to_have_value("")
+                expect(t.locator(".submittedAnswer").nth(1)).to_contain_text(
+                    "核对中继目标"
+                )
                 t.get_by_label("第 1 题点评").fill("说明了接口，还可以展示成员表。")
                 t.get_by_label("总体点评").fill("请增加一组实际对照。")
                 snap(t, "教师点评")
@@ -225,11 +306,15 @@ def run():
                 click(u, "确定范围")
                 click(u, "3 轮")
                 click(u, "免密钥体验示例流程")
-                see(u, "1 / 3 轮")
+                see(u, "第 1 / 3 轮")
                 snap(u, "自主练习")
+                click(u, "换个简单问法")
+                see(u, "查看原题")
+                see(u, "第 1 / 3 轮")
                 u.get_by_label("我的回答", exact=True).fill("我先检查VLAN成员。")
                 click(u, "提交回答")
-                see(u, "2 / 3 轮")
+                see(u, "第 2 / 3 轮")
+                u.locator(".lastFeedback summary").first.click()
                 u.locator(".courseRef summary").first.click()
                 u.locator(".courseExample summary").first.click()
                 see(u, "示例中的条件只用于演示答题方法，请换成自己作品的证据。")
@@ -241,9 +326,23 @@ def run():
                 click(u, "刷新")
                 click(u, "指定范围课堂")
                 see(u, "教师指定范围")
+                click(u, "提高")
+                expect(u.locator(".difficultyChoices .on")).to_have_text("提高")
+                see(u, "教师指定 · 3 轮")
+                expect(u.locator(".roundChoices button")).to_have_count(0)
+                snap(u, "指定范围选择难度")
                 click(u, "免密钥体验示例流程")
                 for j in range(3):
-                    see(u, f"{j + 1} / 3 轮")
+                    see(u, f"第 {j + 1} / 3 轮")
+                    expect(u.locator(".compose textarea")).to_have_count(1)
+                    expect(u.locator(".compose textarea")).to_have_value("")
+                    if j == 0:
+                        expect(u.locator(".roundTitle")).to_contain_text("提高")
+                        opt = u.get_by_label("后续难度", exact=True)
+                        opt.select_option("基础应用")
+                        expect(opt).to_have_value("基础应用")
+                    if j == 1:
+                        expect(u.locator(".roundTitle")).to_contain_text("基础应用")
                     u.get_by_label("我的回答", exact=True).fill(
                         "结合接入口核对各业务的状态。"
                     )
@@ -262,20 +361,31 @@ def run():
                 # Online image runs keep the preview behind a student-only URL.
                 click(u, "新建练习")
                 click(u, "拓扑图答辩")
-                u.locator('input[type="file"]').first.set_input_files(
+                u.get_by_label("选择 .pkt 工程或拓扑图").set_input_files(
                     qa / "topology.png"
                 )
                 u.locator(".previewPic").first.wait_for()
                 click(u, "点评拓扑并开始答辩")
-                see(u, "从 PC1 访问 R1 时，SW1 负责什么？")
+                see(u, "SW1 直接连接 PC1 和 PC2，更像哪一层的设备？")
+                check_locator(u)
+                snap(u, "在线拓扑定位")
+                click(u, "查看材料")
+                u.locator(".networkMap summary").click()
+                expect(u.locator(".networkMap")).to_contain_text("PC1 → SW1 → R1")
+                expect(u.locator(".netPair")).to_have_count(3)
                 preview = u.get_by_alt_text("拓扑材料 1")
                 expect(preview).to_have_js_property("naturalWidth", 760)
                 assert preview.get_attribute("src").startswith("/api/prep/runs/")
+                u.get_by_role("button", name="关闭", exact=True).click()
                 with u.expect_response(lambda r: r.url.endswith("/action")) as draft:
                     u.get_by_label("我的回答", exact=True).fill("先核对接入链路")
                 assert draft.value.json() == {"saved": True, "turn": 1}
                 expect(u.locator(".compose small")).to_contain_text("草稿已保存")
                 snap(u, "拓扑草稿")
+                click(u, "新建练习")
+                click(u, "拓扑图答辩")
+                check_packet(u)
+                snap(u, "在线工程答辩")
                 print("navigation OK")
                 print("errors", errors)
                 assert not errors, errors

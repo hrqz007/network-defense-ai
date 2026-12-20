@@ -1,0 +1,458 @@
+.remedyBox.remedyBox {
+  --rm-accent: #00675d;
+  min-width: 0;
+  max-width: 100%;
+  color: #173852;
+  background: #fff;
+  border: 1px solid #b7d9d3;
+  border-radius: 9px;
+  padding: 0;
+  margin: 10px 0 4px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.remedyBox.remedyBox > summary {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  gap: 7px;
+  padding: 8px 11px;
+  width: 100%;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 8px;
+  background: #e8f6f2;
+  color: var(--rm-accent);
+}
+.remedyBox > summary::-webkit-details-marker {
+  display: none;
+}
+.remedyBox > summary strong,
+.remedyBox > summary svg {
+  flex: none;
+}
+.remedyBox > summary span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: #28585b;
+}
+.remedyBox[open] > summary span {
+  white-space: normal;
+}
+.remedyBox > summary svg:last-child {
+  margin-left: auto;
+}
+.remedyBox[open] > summary svg:last-child {
+  transform: rotate(180deg);
+}
+.remedyBox > summary:focus-visible {
+  outline: 3px solid #00847a;
+  outline-offset: 2px;
+}
+.rmContent {
+  padding: 10px 12px;
+}
+.remedyBox.remedyBox .rmContent p {
+  color: inherit;
+  font: inherit;
+  margin: 0;
+}
+.remedyBox.remedyBox p.rmReason {
+  color: #72460c;
+  margin: 0 0 8px;
+}
+.remedyBox .rmField {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 4px;
+  align-items: baseline;
+}
+.remedyBox .rmField + .rmField {
+  margin-top: 7px;
+}
+.remedyBox .rmField b {
+  color: var(--rm-accent);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.remedyBox .rmField svg,
+.rmCommands button svg {
+  width: 15px;
+  height: 15px;
+}
+.remedyBox .rmVerify {
+  border-top: 1px solid #dce9e9;
+  padding-top: 7px;
+}
+.rmVerify b {
+  white-space: nowrap;
+}
+.remedyBox .rmAlias,
+.rmCommands small {
+  display: block;
+  margin-top: 6px;
+  color: #526578;
+  font-size: 12px;
+}
+.rmCommands {
+  margin-top: 6px;
+}
+.remedyBox .rmCommands button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  background: #14374b;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 3px 0;
+  font-size: 13px;
+}
+.rmCommands button code {
+  color: inherit;
+  font-size: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  text-align: left;
+}
+.remedyBox.rmCompact .rmField {
+  display: block;
+}
+.engPriorityItem > .remedyBox {
+  grid-column: 2/-1;
+  grid-row: 3;
+  margin: 4px 0 5px;
+}
+@media (max-width: 750px) {
+  .remedyBox .rmField {
+    display: block;
+  }
+}
+
+.twFinding > .remedyBox {
+  grid-column: 1/-1;
+}
+.pgAddressList {
+  margin: 8px 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.pgAddressList summary {
+  cursor: pointer;
+  color: var(--accent, #00756b);
+}
+.pgAddressList p {
+  margin: 4px 0;
+}
+
+.rmRepair,
+.rmCode,
+.rmFields,
+.rmCheckSet {
+  min-width: 0;
+  max-width: 100%;
+}
+.rmRepair {
+  margin: 10px 0;
+}
+.remedyBox .rmRepair label {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #005e58;
+}
+.rmRepair select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+  border: 1px solid #80b5ac;
+  border-radius: 6px;
+  padding: 6px;
+  background: white;
+  color: #153a53;
+}
+
+.remedyBox .rmCode {
+  background: #102d42;
+  border-radius: 8px;
+  margin: 8px 0;
+  color: #e8f5fa;
+  padding: 10px 12px;
+}
+.rmCodeHead,
+.rmCodeHead strong,
+.remedyBox .rmCopyConfig,
+.remedyBox .rmFields button,
+.rmFields > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rmCodeHead,
+.rmFields > div {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.remedyBox .rmCodeHead strong {
+  color: white;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.rmCodeHead strong svg {
+  flex: none;
+}
+.remedyBox .rmCode small {
+  display: block;
+  color: #bad4e1;
+  margin: 3px 0;
+}
+.remedyBox .rmCopyConfig,
+.remedyBox .rmFields button {
+  border: 1px solid #8ad9cf;
+  background: #ddf9f1;
+  border-radius: 6px;
+  color: #005e55;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 9px;
+  font-size: 13px;
+  line-height: 1.35;
+  min-height: 32px;
+}
+.remedyBox .rmCopyConfig:hover,
+.remedyBox .rmFields button:hover {
+  background: #c6f5e9;
+}
+.remedyBox .rmCode pre,
+.remedyBox .rmCode pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  user-select: text;
+  font:
+    13px/1.7 Consolas,
+    monospace;
+  color: #fff;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  display: block;
+}
+.remedyBox .rmCode pre {
+  border-top: 1px solid #365163;
+  margin-top: 6px;
+  padding-top: 6px;
+}
+.remedyBox .rmVerifyCommands {
+  margin: 9px 0 0;
+}
+.remedyBox .rmCheckSet strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #254860;
+}
+.remedyBox .rmVerifyCommands button {
+  min-height: 33px;
+  padding: 6px 9px;
+  background: #f1f6f8;
+  color: #14374b;
+  border: 1px solid #dae5ea;
+  flex-wrap: wrap;
+}
+.remedyBox .rmVerifyCommands button:hover {
+  background: #e2f0f5;
+}
+.remedyBox .rmVerifyCommands button code {
+  flex: 1;
+}
+.remedyBox .rmMissing {
+  display: block;
+  color: #844b02;
+  margin: 5px 0;
+}
+.remedyBox .rmFields {
+  padding: 8px 10px;
+  margin: 9px 0;
+  border: 1px solid #bcdad5;
+  border-radius: 7px;
+  background: #f4faf9;
+}
+.remedyBox .rmFields small {
+  display: block;
+  line-height: 1.6;
+  color: #38546b;
+  margin: 3px 0;
+}
+.rmFields > div {
+  margin: 6px 0;
+  font-size: 13px;
+}
+.remedyBox .rmFields button {
+  background: white;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.rmFields code {
+  user-select: text;
+}
+.rmCodeHead button:focus-visible,
+.rmVerifyCommands button:focus-visible,
+.rmFields button:focus-visible {
+  outline: 3px solid #00ae93;
+  outline-offset: 1px;
+}
+
+.rvBoard {
+  margin: 14px 0 16px;
+  border: 1px solid #c1d9db;
+  border-radius: 10px;
+  overflow: hidden;
+  background: white;
+  color: #113450;
+  min-width: 0;
+}
+.rvBoard header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px 12px;
+  padding: 11px 15px;
+  background: #eff7f7;
+}
+.rvBoard header strong,
+.rvRow > button > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rvBoard header svg,
+.rvRow > button > svg,
+.rvRow > button > span svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.rvRow {
+  border-top: 1px solid #dfebeb;
+}
+.rvRow > button {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto 18px;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+}
+.rvRow > button:hover,
+.rvRow > button[aria-expanded="true"] {
+  background: #f1f8f9;
+}
+.rvRow > button[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+.rvRow > button:focus-visible {
+  outline: 3px solid #087565;
+  outline-offset: -3px;
+}
+.rvRow > button > b {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.rvRow > button > span {
+  color: #895007;
+  font-size: 13px;
+  font-weight: 600;
+}
+.rvRow[data-state="passed"] > button > span {
+  color: #006c5d;
+}
+.rvRow small,
+.rvBoard header small {
+  font-size: 13px;
+  color: #465e73;
+}
+.rvRow > .remedyBox.remedyBox {
+  margin: 0 10px 12px;
+}
+.rvRow > .remedyBox > summary {
+  display: none;
+}
+.rmTest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  background: #edf4ff;
+  color: #1c537b;
+  margin: 9px 0;
+  padding: 10px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+.rmTest[data-state="passed"] {
+  color: #005b50;
+  background: #e8f7ef;
+}
+.rmTest[data-state="blocked"] {
+  color: #82490b;
+  background: #fff2db;
+}
+.rmTest small {
+  width: 100%;
+  font-size: 12px;
+  color: #465d70;
+}
+.rmMetric {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  width: 100%;
+  justify-content: space-between;
+}
+.rmMetric b {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 720px) {
+  .rvRow > button {
+    grid-template-columns: auto minmax(0, 1fr) 18px;
+    gap: 2px 9px;
+    padding: 10px;
+  }
+  .rvRow > button > small {
+    grid-row: 2;
+    grid-column: 2/-1;
+  }
+  .rvRow > button > svg {
+    grid-row: 1;
+    grid-column: 3;
+  }
+  .rvRow > .remedyBox.remedyBox {
+    margin: 0 5px 8px;
+  }
+}

@@ -5,16 +5,16 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
-from app.syllabus import CARDS, VERSION
+from app.syllabus import CARDS, STARTERS, VERSION
 
 
 def guide():
     lines = [
         "# 计算机网络 · 课程知识点与参考回答",
         "",
-        f"网络问辩 2.2.2　｜　课程索引 {VERSION}　｜　{len(CARDS)} 个知识点",
+        f"网络问辩 7.0.0　｜　课程索引 {VERSION}　｜　{len(CARDS)} 个知识点",
         "",
-        "先遮住示范，试着用自己的项目回答。再逐条核对原理、设计依据和复测办法。示范里的参数属于虚构情境，未经实验的结论要注明待验证。",
+        "此处的示例仅供课后阅读，动态提问不读取示例题干或示范作答。先遮住示范，试着用自己的项目回答。再逐条核对原理、设计依据和复测办法。示范里的参数属于虚构情境，未经实验的结论要注明待验证。",
         "",
         "两版使用同一份索引。自动匹配覆盖常规课程、补充专题、实验和项目答辩。编号以 X 开头的拓展专题需要主动选择。可用知识点编号、名称或关键词搜索。",
         "",
@@ -37,7 +37,19 @@ def guide():
                 "",
                 f"### {key}　{card['name']}",
                 "",
-                "**" + card["question"] + "**",
+                "**入门题**　"
+                + STARTERS[key]["question"]
+                + "　"
+                + STARTERS[key]["answer"],
+                "",
+                "**提示**　" + STARTERS[key]["hint"],
+                "",
+                "**再试一步**　"
+                + STARTERS[key]["choice"]
+                + "　"
+                + STARTERS[key]["choice_answer"],
+                "",
+                "**延伸例题**　" + card["question"],
                 "",
                 "**示范作答**　" + card["worked"],
                 "",

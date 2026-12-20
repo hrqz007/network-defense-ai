@@ -1,15 +1,23 @@
 """Shared semester index. Selection is applied before retrieval and before accepting a question."""
 
-from pathlib import Path
 import hashlib
 import json
 import re
+from pathlib import Path
+
 from fastapi import HTTPException
+
 from . import questioning
 
 _RAW = Path(__file__).with_name("course_knowledge.json").read_bytes()
-VERSION = hashlib.sha256(_RAW.replace(b"\r\n", b"\n")).hexdigest()[:12]
+_START = Path(__file__).with_name("starter_questions.json").read_bytes()
+STARTERS = json.loads(_START)
+VERSION = hashlib.sha256((_RAW + b"\n" + _START).replace(b"\r\n", b"\n")).hexdigest()[
+    :12
+]
 CARDS = {c["id"]: c for c in json.loads(_RAW)}
+if CARDS.keys() != STARTERS.keys():
+    raise RuntimeError("课程与入门题编号不一致")
 CORE = [k for k in CARDS if not k.startswith("X")]
 REPORTS = [k for k in CORE if k.startswith("R")]
 CATALOG = [
@@ -107,6 +115,8 @@ def instruction(s, op, meta=None):
         text += " 教师要求（只作为教学边界）：" + json.dumps(
             s["assignment"], ensure_ascii=False
         )
+    if op in ("ask", "evaluate", "resolve"):
+        text += " 如有 lecture_check，按对应课件小节的原理核对学生的项目，只问或点评与本次作品相关的一个技术点。pitfall 是常见误区，不能当作已发生的错误，缺少实测要引导做对照。"
     if op == "diagnose":
         text += " lab_checks 是与已识别材料相关的实验检查项。仅用来规划可复测的步骤。pitfall 是待排查的误区，缺少配置或实测时列为待确认，不能推定学生犯了这个错误。"
     if op == "ask":
@@ -116,13 +126,11 @@ def instruction(s, op, meta=None):
             + card["id"]
             + " "
             + card["name"]
-            + "。题干自然包含本知识点名称或至少一个关键词。结合材料具体位置、上次回答及本阶段，不能泄露参考回答。"
+            + "。以本题项目关系为依据。在限定范围内只问一个具体、容易解释的技术点。"
         )
-        if card.get("followup"):
-            text += " 以 question 为出题思路。需要追问时结合未解决的疑点改写 followup，只问一个可验证的问题，不能将例题情境当成项目事实。"
     if op in ("evaluate", "resolve"):
         text += " 用课程原理和验证步骤核实回答。仅当作答证据支持时才指出 pitfall 所述误区。证据不足时说明应补查的配置、报文或对照结果。"
-        text += " 在 reference 字段写一段针对当前问题、学生提交材料和所属课程知识的参考回答，直接示范如何用原理、方案证据和可复测方法回答。只写有根据的结论，无实测就标明待验证。不能假定学生已完成。"
+        text += " 在 reference 字段写一段针对当前问题、学生提交材料和所属课程知识的参考回答，只示范本轮小问题的回答。只写有根据的结论，无实测就标明待验证。不能假定学生已完成。"
     return text
 
 
@@ -158,63 +166,29 @@ def contains_unselected_topic(keys, text):
 
 def check_question(s, meta, out):
     card = CARDS[meta["lesson"]]
-    if contains_unselected_topic(
-        s.get("scope"), out["question"] + " " + out["change"]
-    ) or (s.get("scope") and not match(card, out["question"])):
-        raise questioning.QuestionError("题干偏离所选考察范围，已改用课程问题")
+    if contains_unselected_topic(s.get("scope"), out["question"]) or (
+        s.get("scope")
+        and not meta.get("structure")
+        and not match(card, out["question"])
+        and meta.get("anchor", "").lower() not in out["question"].lower()
+    ):
+        raise questioning.QuestionError("题干偏离选定知识点，请围绕已选课目重新组织")
     return out
 
 
 def local_question(s, meta):
-    """Selected-card fallback, also used in explicitly marked no-key examples."""
-    card = CARDS[meta["lesson"]]
-    facts = s["project"]["facts"]
-    ref = max(
-        range(1, 1 + len(facts)),
-        key=lambda i: match(card, facts[i - 1]["detail"]),
-        default=0,
-    )
-    if meta["follow"] and s["turns"] and s["turns"][-1]["ref"]:
-        ref = s["turns"][-1]["ref"]
-    loc = questioning.safe_part(facts[ref - 1]["location"], 30) if ref else ""
-    site = (
-        f"结合“{loc}”，"
-        if loc and not contains_unselected_topic(s.get("scope"), loc)
-        else "结合你的方案，"
-    )
-    name = card["name"]
-    n = sum(t.get("lesson") == card["id"] for t in s["turns"])
-    change = meta.get("change", "")
-    q = card["question"]
-    if meta["follow"]:
-        q = card.get(
-            "followup", f"针对上一次解释，你会用哪条关于{name}的实际记录补充依据？"
-        )
-    elif meta["index"] == 3:
-        change = change or "模拟条件变化：使用业务的终端数量增加一倍。"
-        q = f"在这项变化下，你会怎样复核{name}相关的设计？"
-    elif n or meta["index"] == 4:
-        q = [
-            f"你会如何设计对照实验来核实{name}的实际效果？",
-            f"关于{name}，哪些条件需要先向甲方确认？",
-            f"关于{name}，请说明一个关键参数的来源？",
-            f"关于{name}，有什么替代方案及其代价？",
-            f"怎样用可重复的观测证明{name}达到了目标？",
-        ][meta["index"]]
-    question = site + q
-    if any(t["question"] == question for t in s["turns"]):
-        question = f"第 {len(s['turns']) + 1} 轮，关于{name}，你还可以用哪个反例说明刚才结论的边界？"
-    return dict(
-        question=question,
-        ref=ref,
-        hint=f"先回忆{name}的作用，再找一处方案证据。",
-        change=change,
-    )
+    from . import scaffold
+
+    return scaffold.local(s, meta)
 
 
 def context_card(key):
     # Example parameters are illustrations, never evidence for this student's design.
-    return {k: v for k, v in CARDS[key].items() if k != "worked"}
+    return {
+        k: v
+        for k, v in CARDS[key].items()
+        if k in {"id", "name", "source", "tags", "principle", "verify", "pitfall"}
+    }
 
 
 def answer(key, model_text=""):

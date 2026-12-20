@@ -1,0 +1,69 @@
+.studentApp .oneQA,
+.studentApp .reviewLead,
+.studentApp .citation > span,
+.studentApp .networkReview .nwPaths b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.studentApp .pFact .pktCited {
+  padding: 7px 10px;
+  margin: 6px 0;
+  background: white;
+  border-left: 3px solid var(--accent);
+  scroll-margin-block: 12px;
+}
+.studentApp .pFact .pktCited strong {
+  display: inline-block;
+  margin-right: 6px;
+  color: var(--accent);
+  font-size: 12px;
+}
+.studentApp .pFact .pktCited:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.studentApp .reviewMaterials .backToAnswer {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 6px;
+  margin-inline-start: 4px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.studentApp .oneQA {
+  scroll-margin-top: 12px;
+}
+.studentApp .recapList .oneQA:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 5px;
+}
+@media screen {
+  .studentApp .reviewMaterials .matBody {
+    max-height: clamp(240px, 60dvh, 720px);
+  }
+}
+@media screen and (min-width: 791px) {
+  .studentApp .reviewMaterials {
+    position: sticky;
+    top: 12px;
+  }
+}
+.studentApp .networkReview .nwRole > div {
+  grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+}
+.studentApp .oplSummary .oplLeaseList > li {
+  grid-template-columns: minmax(0, 36%) minmax(0, 1fr) auto;
+}
+@container (min-width: 581px) {
+  .studentApp .oplSummary .oplLeaseList > li {
+    grid-template-columns: minmax(0, 22%) minmax(0, 20%) 6.5em minmax(0, 1fr);
+  }
+}
+@container (max-width: 280px) {
+  .studentApp .oplSummary .oplLeaseList > li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}

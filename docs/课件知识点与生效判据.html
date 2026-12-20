@@ -1,0 +1,824 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>课件知识点与生效判据 · 网络问辩</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#173652;background:#f3f6f7;font:16px/1.65 "Microsoft YaHei","PingFang SC",sans-serif}
+header{background:#112e43;color:white;border-bottom:4px solid #21bb9c}
+.wrap{width:min(1060px,92%);margin:auto}
+header .wrap{padding:25px 0 24px}header small{color:#83e6d4;font-size:15px;font-weight:650;letter-spacing:1px}
+h1{font-size:clamp(23px,3vw,32px);margin:5px 0;letter-spacing:1px}
+header p{color:#dcecf1;margin:0;font-size:15px}
+nav{position:sticky;top:0;background:#f3f6f7;z-index:5;padding:18px 0 10px}
+form{display:grid;grid-template-columns:1fr 1.35fr auto;gap:10px}
+button,select,input{font:inherit;min-width:0;width:100%;border:1px solid #bfcfd6;border-radius:8px;padding:9px 12px;background:white;color:#163247}
+button,summary,select{cursor:pointer}
+button{width:auto;color:#086d60;font-weight:600}
+button:hover{background:#e3f9ee}
+:focus-visible{outline:3px solid #049677;outline-offset:1px}
+.tools{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:4px}
+.tools button{padding:3px 8px;font-size:14px;background:transparent;border:0}
+#status{font-size:14px;color:#405b71}
+details{background:white;border:1px solid #dbe5eb;border-radius:11px;margin-bottom:10px;scroll-margin-top:160px}
+summary{display:flex;align-items:center;justify-content:space-between;gap:13px;padding:14px 20px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";font-size:23px;color:#047662;line-height:1}
+details[open]>summary:after{content:"−"}
+summary:hover{color:#087968}
+details[open]{border-color:#8bc5bc}
+details[open]>summary{border-bottom:1px solid #e8edef}
+b{font-size:18px}
+small{font-size:14px;font-weight:400;color:#486277}
+summary em{color:#047662;font-style:normal;font-weight:bold;font-size:14px;font-variant-numeric:tabular-nums;margin-right:10px}
+summary small{display:block;margin-top:2px}
+section{padding:4px 20px 17px}
+section p{margin:10px 0}
+section strong{display:inline-block;min-width:5.7em;font-size:15px}
+.warn,.pass{border-left:4px solid #d48931;background:#fff6e9;padding:10px 12px}
+.warn strong{color:#8a4c00}
+.pass{border-color:#0d9680;background:#e9f8f3}
+.pass strong{color:#006859}
+.cmd{font-size:14px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+code{background:#eaf0f6;padding:3px 8px;font:14px/1.5 Consolas,monospace;border-radius:5px;overflow-wrap:anywhere}
+aside{margin:12px 0;border-top:1px dashed #d0dce2;padding-top:10px;font-size:14px;color:#52697d}
+details details{margin:12px 0 1px;background:#f7f9fb;border:0;border-radius:6px}
+details details summary{padding:9px 13px;font-size:15px;font-weight:600}
+details details summary:after{font-size:16px}
+details details p{padding:0 13px 11px;font-size:15px}
+footer{padding:20px 0 35px;color:#53697e;font-size:13px}
+#empty{padding:45px 10px;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:680px){header .wrap{padding:18px 0}form{grid-template-columns:minmax(0,1fr) auto;gap:7px}input{grid-row:1;grid-column:1/-1}
+nav{padding:10px 0 6px}select,input,button{padding:7px 8px}.tools button{font-size:13px;padding:6px 4px}
+.tools{margin-top:3px}summary,section{padding-left:13px;padding-right:13px}summary{gap:5px}
+section strong{display:block;font-weight:700}
+body{font-size:15px;overflow-wrap:anywhere}b{font-size:17px}header p{font-size:14px}summary small{font-size:13px}
+}
+@media print{nav,button,details details,summary:after{display:none}details{break-inside:avoid;border:0;border-bottom:1px solid #999}body,header,header p,header small{background:white;color:black}section{font-size:11pt}header .wrap{padding:5px 0}}
+</style></head>
+<body><header><div class="wrap"><small>网络问辩　/　课程核验手册</small>
+<h1>课件知识点与生效判据</h1><p>37 讲 · 100 个考点　从项目里选一条业务，找出这次通信究竟用到了哪项技术。</p>
+</div></header>
+<main class="wrap">
+<nav><form id="filter"><select id="chapter" aria-label="按讲切换"><option value="">全部 37 讲</option><option value="1-1">1-1　概述</option>
+<option value="1-2">1-2　数据通信原理</option>
+<option value="1-3">1-3　网络体系结构</option>
+<option value="1-4">1-4　常用网络设备和传输介质</option>
+<option value="2-1">2-1　以太网</option>
+<option value="2-2">2-2　IP地址</option>
+<option value="2-3">2-3　组建基础局域网</option>
+<option value="2-4">2-4　网络层协议</option>
+<option value="2-5">2-5　传输层协议</option>
+<option value="3-1">3-1　Web服务</option>
+<option value="3-2">3-2　FTP服务</option>
+<option value="3-3">3-3　DNS服务</option>
+<option value="3-4">3-4　DHCP服务</option>
+<option value="3-5">3-5　Email服务</option>
+<option value="4-1">4-1　AccessPoint（无线接入点）</option>
+<option value="4-2">4-2　无线路由器</option>
+<option value="4-3">4-3　其它无线网络</option>
+<option value="5-1">5-1　三层交换基础</option>
+<option value="5-2">5-2　路由口</option>
+<option value="5-3">5-3　VLAN</option>
+<option value="5-4">5-4　子网间服务的配置</option>
+<option value="5-5">5-5　网络冗余和信息保护</option>
+<option value="6-1">6-1　路由基础</option>
+<option value="6-2">6-2　路由聚合</option>
+<option value="6-3">6-3　RIP协议</option>
+<option value="6-4">6-4　广域网基础</option>
+<option value="6-5">6-5　广域网接入技术</option>
+<option value="X1">X1　OSPF协议</option>
+<option value="X2">X2　标准访问控制列表</option>
+<option value="X3">X3　扩展访问控制列表</option>
+<option value="X4">X4　IPv6基础</option>
+<option value="X5">X5　IPv6地址的配置</option>
+<option value="X6">X6　IPv6网络配置实例</option>
+<option value="X7">X7　VPN概述</option>
+<option value="X8">X8　VPN相关技术</option>
+<option value="X9">X9　GRE VPN的配置</option>
+<option value="X10">X10　IPSec VPN的配置</option></select>
+<input id="query" type="search" placeholder="搜索知识点、现象或命令，如 HSRP" aria-label="搜索知识点、现象或命令">
+<button type="reset">重置</button></form>
+<div class="tools"><span id="status" role="status"></span><div><button id="more">展开本页</button><button id="print">打印结果</button></div></div></nav>
+<div id="empty" hidden>没有匹配的考点，请清空关键词或选择其他讲次。</div>
+<article><details data-code="1-1" data-tags="[&#x27;浏览器&#x27;, &#x27;B/S&#x27;, &#x27;C/S&#x27;, &#x27;客户端&#x27;, &#x27;服务器&#x27;]"><summary><div><em>1-1.1</em><b>业务角色</b><small>课件　概述 / 常用网络应用模式</small></div></summary><section>
+  <p><strong>项目目标</strong>识别谁请求、谁提供资源</p>
+  <p class="warn"><strong>常见误判</strong>终端都能 ping 服务器就算业务完成</p>
+  <p class="pass"><strong>生效判据</strong>选一项真实业务，指出客户端发出的请求、服务器返回的内容，并让用户端显示它。</p>
+  <p><strong>操作核验</strong>从一台用户机打开指定资源，在仿真事件中找到请求方和响应方。</p>
+  <details><summary>自测　这里谁在提供服务？</summary><p>浏览器发起请求，保存并返回该资源的主机承担服务端职责。</p></details>
+  </section></details>
+<details data-code="1-1" data-tags="[&#x27;局域网&#x27;, &#x27;园区&#x27;, &#x27;广域网&#x27;, &#x27;异地&#x27;]"><summary><div><em>1-1.2</em><b>业务边界</b><small>课件　概述 / 局域网（LAN）</small></div></summary><section>
+  <p><strong>项目目标</strong>划清本地与远程业务</p>
+  <p class="warn"><strong>常见误判</strong>本地测试通过就代表分支能用</p>
+  <p class="pass"><strong>生效判据</strong>选一条同网段访问和一条跨网段访问，分别标出经过的设备和网关。</p>
+  <p><strong>操作核验</strong>分别标出本地与异地业务的两端，看哪条路径要经过园区出口。</p>
+  <details><summary>自测　访问哪项服务要离开本园区？</summary><p>按服务实际部署位置判断。校内服务可走内网，异地服务还依赖出口和远端回程。</p></details>
+  </section></details>
+<details data-code="1-2" data-tags="[&#x27;分组交换&#x27;, &#x27;存储转发&#x27;, &#x27;报文&#x27;]"><summary><div><em>1-2.1</em><b>分组转发</b><small>课件　数据通信原理 / 分组交换</small></div></summary><section>
+  <p><strong>项目目标</strong>理解分组逐跳转发</p>
+  <p class="warn"><strong>常见误判</strong>终点可达就认为走了指定路径</p>
+  <p class="pass"><strong>生效判据</strong>在事件列表跟踪同一报文，至少核对一个中间节点的入、出接口和下一跳。</p>
+  <p><strong>操作核验</strong>跟踪一次较大资源传输，找出同一会话中的多个报文段及响应。</p>
+  <details><summary>自测　为什么传一个文件会出现许多包？</summary><p>应用数据可分段封装，网络逐包转发，接收端再交给应用。控制消息也占用带宽。</p></details>
+  </section></details>
+<details data-code="1-2" data-tags="[&#x27;带宽&#x27;, &#x27;吞吐量&#x27;, &#x27;传输率&#x27;, &#x27;Mbps&#x27;, &#x27;瓶颈&#x27;]"><summary><div><em>1-2.2</em><b>上联容量</b><small>课件　数据通信原理 / 数据传输率</small></div></summary><section>
+  <p><strong>项目目标</strong>选够用的上联带宽</p>
+  <p class="warn"><strong>常见误判</strong>一次小包往返很快就认为能承载全班</p>
+  <p class="pass"><strong>生效判据</strong>估算高峰同时使用人数与单用户速率，和最窄上联的实际速率比较。要证明性能还需并发测量。</p>
+  <p><strong>操作核验</strong>先把每台终端的 MB/s 乘 8 换成 Mb/s，再把并发需求同共享上联比较。</p>
+  <details><summary>自测　怎样估算这条上联在高峰期够不够用？</summary><p>先把并发用户的业务速率换成相同单位，再合计并预留协议开销。还需核对实际协商速率和高峰测量值。</p></details>
+  </section></details>
+<details data-code="1-2" data-tags="[&#x27;半双工&#x27;, &#x27;全双工&#x27;, &#x27;双工协商&#x27;]"><summary><div><em>1-2.3</em><b>双工协商</b><small>课件　数据通信原理 / 单工通信和双工通信</small></div></summary><section>
+  <p><strong>项目目标</strong>双方按匹配的双工模式工作</p>
+  <p class="warn"><strong>常见误判</strong>端口亮灯就判双工正确</p>
+  <p class="pass"><strong>生效判据</strong>在两端看运行速率及双工状态，传输数据后对照错误计数是否增长。</p>
+  <p><strong>操作核验</strong>在两端查看 show interfaces 的速率、双工和错误计数，核对协商结果。</p>
+  <details><summary>自测　全双工允许两端同时做什么？</summary><p>两端可以同时收发。单向可达不能代替双向并发测试。</p></details>
+  </section></details>
+<details data-code="1-2" data-tags="[&#x27;CRC&#x27;, &#x27;帧校验&#x27;, &#x27;差错控制&#x27;]"><summary><div><em>1-2.4</em><b>检错与恢复</b><small>课件　数据通信原理 / 循环冗余校验码（CRC）</small></div></summary><section>
+  <p><strong>项目目标</strong>区分发现错误和恢复数据</p>
+  <p class="warn"><strong>常见误判</strong>没有丢包就判 CRC 从未发现错误</p>
+  <p class="pass"><strong>生效判据</strong>比较两次收帧错误计数。再找重传或上层恢复记录，分清谁检错、谁恢复。</p>
+  <p><strong>操作核验</strong>在帧详情找校验字段。若设备提供 CRC 计数，比较同一接口前后值。</p>
+  <details><summary>自测　帧校验失败时，设备通常怎么处理这帧？</summary><p>CRC 主要检测传输差错，坏帧通常被丢弃。是否重传取决于相应协议。</p></details>
+  </section></details>
+<details data-code="1-2" data-tags="[&#x27;信道复用&#x27;, &#x27;频分&#x27;, &#x27;时分&#x27;, &#x27;码分&#x27;, &#x27;波分&#x27;]"><summary><div><em>1-2.5</em><b>多用户共享</b><small>课件　数据通信原理 / 信道复用技术</small></div></summary><section>
+  <p><strong>项目目标</strong>解释多个用户怎样共用线路</p>
+  <p class="warn"><strong>常见误判</strong>把每个人的峰值当成可同时保证的速率</p>
+  <p class="pass"><strong>生效判据</strong>画出共享段，指出按时间、频率等方式分配的资源，再说明并发时的约束。</p>
+  <p><strong>操作核验</strong>对照物理介质、复用方式和同时活跃的用户数，说明每个用户能使用的资源。</p>
+  <details><summary>自测　这条信道怎样分给多个用户使用？</summary><p>按方案说明分时、分频、分波长或码分方式，需区分总容量和每个用户得到的份额。</p></details>
+  </section></details>
+<details data-code="1-3" data-tags="[&#x27;封装&#x27;, &#x27;TCP/IP&#x27;, &#x27;协议栈&#x27;, &#x27;OSI&#x27;]"><summary><div><em>1-3.1</em><b>网页封装</b><small>课件　网络体系结构 / 数据的封装过程</small></div></summary><section>
+  <p><strong>项目目标</strong>沿一次请求解释封装</p>
+  <p class="warn"><strong>常见误判</strong>只展示网页，无法说明各层做了什么</p>
+  <p class="pass"><strong>生效判据</strong>在同一请求中找出应用内容、端口、IP 和本跳 MAC 地址，跨路由后再对照链路层地址。</p>
+  <p><strong>操作核验</strong>打开一次 HTTP 仿真事件，逐层找出目的端口、目的 IP 和下一跳 MAC。</p>
+  <details><summary>自测　哪一项标识目标主机上的服务？</summary><p>传输层协议与目的端口帮助主机把数据交给相应应用。IP 用于寻址，MAC 用于本段交付。</p></details>
+  </section></details>
+<details data-code="1-3" data-tags="[&#x27;分层排错&#x27;, &#x27;应用层&#x27;, &#x27;网络层&#x27;, &#x27;链路层&#x27;]"><summary><div><em>1-3.2</em><b>分层排错</b><small>课件　网络体系结构 / 体系结构的意义</small></div></summary><section>
+  <p><strong>项目目标</strong>定位首个没有按预期工作的层次</p>
+  <p class="warn"><strong>常见误判</strong>网页打不开就推断网线坏了</p>
+  <p class="pass"><strong>生效判据</strong>依次查接口、网关、目标地址、名称解析和应用响应，指出最后成功和最先失败的两步。</p>
+  <p><strong>操作核验</strong>依次检查链路、网关、目标 IP 和具体服务，记录首次不符合预期的环节。</p>
+  <details><summary>自测　目标 IP 可达后还要试什么？</summary><p>用实际客户端访问指定服务。可达性探测只覆盖通信路径的一部分。</p></details>
+  </section></details>
+<details data-code="1-4" data-tags="[&#x27;双绞线&#x27;, &#x27;直通线&#x27;, &#x27;交叉线&#x27;, &#x27;RJ-45&#x27;]"><summary><div><em>1-4.1</em><b>接线条件</b><small>课件　常用网络设备和传输介质 / 双绞线跳线类型</small></div></summary><section>
+  <p><strong>项目目标</strong>选对端口与跳线</p>
+  <p class="warn"><strong>常见误判</strong>自动适配后能通，就把任意接法当成标准</p>
+  <p class="pass"><strong>生效判据</strong>对照设备接口、介质、接线规则及自动适配能力，解释两端为什么能建立链路。</p>
+  <p><strong>操作核验</strong>在工程核对两端介质、端口及自动适配能力，再看链路状态。</p>
+  <details><summary>自测　选择跳线前应先看什么？</summary><p>先看两端接口能否兼容。具备自动适配能力时，传统线序经验有例外。</p></details>
+  </section></details>
+<details data-code="1-4" data-tags="[&#x27;光纤&#x27;, &#x27;单模&#x27;, &#x27;多模&#x27;, &#x27;传输距离&#x27;]"><summary><div><em>1-4.2</em><b>楼间传输</b><small>课件　常用网络设备和传输介质 / 光纤的种类</small></div></summary><section>
+  <p><strong>项目目标</strong>确定楼间光链路可用</p>
+  <p class="warn"><strong>常见误判</strong>拓扑画了光纤就判距离足够</p>
+  <p class="pass"><strong>生效判据</strong>对照实际距离、单模或多模、两端模块及速率。仿真图无法证明现场光功率。</p>
+  <p><strong>操作核验</strong>对照楼间距离、模块规格、纤芯类型与速率，仿真未给出的参数列为待核实。</p>
+  <details><summary>自测　楼间链路选光纤时要核对什么？</summary><p>两端模块需要匹配所用光纤，并能在预期距离下支持所需速率。</p></details>
+  </section></details>
+<details data-code="1-4" data-tags="[&#x27;网卡&#x27;, &#x27;NIC&#x27;]"><summary><div><em>1-4.3</em><b>终端接入接口</b><small>课件　常用网络设备和传输介质 / 网卡（NIC）</small></div></summary><section>
+  <p><strong>项目目标</strong>确认终端实际使用的网卡</p>
+  <p class="warn"><strong>常见误判</strong>无线能上网就以为有线接入正确</p>
+  <p class="pass"><strong>生效判据</strong>对照活动网卡的地址、MAC 与接入端口或无线关联记录，确认流量从该接口发出。</p>
+  <p><strong>操作核验</strong>对照终端接口、地址和实际关联或连线，找出业务使用的接口。</p>
+  <details><summary>自测　这台终端通过哪个接口接入网络？</summary><p>按实际链路、地址与接口状态说明有线或无线，不能仅依据终端型号。</p></details>
+  </section></details>
+<details data-code="2-1" data-tags="[&#x27;接入层&#x27;, &#x27;汇聚层&#x27;, &#x27;核心层&#x27;, &#x27;网络结构&#x27;, &#x27;拓扑分层&#x27;]"><summary><div><em>2-1.1</em><b>接入与汇聚</b><small>课件　以太网 / 以太网的基本结构</small></div></summary><section>
+  <p><strong>项目目标</strong>区分接入与汇聚职责</p>
+  <p class="warn"><strong>常见误判</strong>把图中央的交换机叫核心就算分层合理</p>
+  <p class="pass"><strong>生效判据</strong>沿一条业务路径，指出谁直接接终端、谁汇集多台接入交换机。小网可合并职责。</p>
+  <p><strong>操作核验</strong>从一台电脑沿线向上，依次标出接终端、集中接入分支、互连多个区域的设备。</p>
+  <details><summary>自测　哪条连接最能说明它承担接入职责？</summary><p>直接服务终端或 AP 是接入的线索。汇聚集中多个接入分支，核心连接多个汇聚区域。小型网络可以合设。</p></details>
+  </section></details>
+<details data-code="2-1" data-tags="[&#x27;以太网帧&#x27;, &#x27;帧长&#x27;, &#x27;MTU&#x27;, &#x27;封装开销&#x27;]"><summary><div><em>2-1.2</em><b>帧与载荷</b><small>课件　以太网 / 帧长度和MTU值</small></div></summary><section>
+  <p><strong>项目目标</strong>核对帧长、载荷和 MTU</p>
+  <p class="warn"><strong>常见误判</strong>把整帧长度直接当作 IP 包长度</p>
+  <p class="pass"><strong>生效判据</strong>查看同一帧的链路层开销、网络层长度和接口 MTU，解释标记或封装的影响。</p>
+  <p><strong>操作核验</strong>对照同一仿真报文的以太网头、IP 总长度及接口 MTU，确认显示是否包含帧尾。</p>
+  <details><summary>自测　为什么帧可能比里面的 IP 包长？</summary><p>链路层还会添加地址、类型和校验等信息，MTU 限制的是该链路承载的网络层报文大小。</p></details>
+  </section></details>
+<details data-code="2-1" data-tags="[&#x27;CSMA/CD&#x27;, &#x27;冲突域&#x27;, &#x27;集线器&#x27;]"><summary><div><em>2-1.3</em><b>共享介质</b><small>课件　以太网 / 带冲突检测的载波侦听多路访问（CSMA/CD）</small></div></summary><section>
+  <p><strong>项目目标</strong>判断共享段是否存在冲突</p>
+  <p class="warn"><strong>常见误判</strong>把交换机全双工链路的慢速都归因于碰撞</p>
+  <p class="pass"><strong>生效判据</strong>标出集线器或半双工共享段，查链路实际双工状态，再解释冲突检测的适用条件。</p>
+  <p><strong>操作核验</strong>对比集线器共享段和交换机点对点接口的双工状态，标出哪些端点共享介质。</p>
+  <details><summary>自测　全双工交换口为什么不必竞争共享介质？</summary><p>点对点全双工链路可同时收发，不需要用 CSMA/CD 竞争共享介质。</p></details>
+  </section></details>
+<details data-code="2-1" data-tags="[&#x27;以太网标准&#x27;, &#x27;端口速率&#x27;, &#x27;速率协商&#x27;]"><summary><div><em>2-1.4</em><b>两端速率</b><small>课件　以太网 / 常用以太网标准</small></div></summary><section>
+  <p><strong>项目目标</strong>确认实际传输速率</p>
+  <p class="warn"><strong>常见误判</strong>设备型号标千兆就判链路千兆</p>
+  <p class="pass"><strong>生效判据</strong>对读两端已协商速率、接口和介质能力，特别检查接入上联。</p>
+  <p><strong>操作核验</strong>对照两端支持的速率、线缆和协商状态，分别记录额定值与当前值。</p>
+  <details><summary>自测　怎样确认链路实际工作速率？</summary><p>查看连接两端协商后的速率和双工状态，传输吞吐量还会受到协议开销等因素影响。</p></details>
+  </section></details>
+<details data-code="2-2" data-tags="[&#x27;子网掩码&#x27;, &#x27;网络地址&#x27;, &#x27;同网段&#x27;, &#x27;CIDR&#x27;]"><summary><div><em>2-2.1</em><b>同网段判断</b><small>课件　IP地址 / 同一个网络</small></div></summary><section>
+  <p><strong>项目目标</strong>判断两端是否按相同边界寻址</p>
+  <p class="warn"><strong>常见误判</strong>地址前三段一样就当同网段</p>
+  <p class="pass"><strong>生效判据</strong>两端各用自己的掩码计算本机和对方网络号，核对各自会直接交付还是交给网关。</p>
+  <p><strong>操作核验</strong>用双方各自掩码求网络地址，核对双方是否都把对方视为本地。</p><p class="cmd"><small>课件 2-2、3-4 · 电脑</small><code>ipconfig /all</code></p>
+  <details><summary>自测　怎样用掩码判断两个终端是否在同一网段？</summary><p>将地址与掩码按位相与得到网络地址。掩码不同时，要分别按照两端的掩码判断对端是否在本地。</p></details>
+  </section></details>
+<details data-code="2-2" data-tags="[&#x27;主机数&#x27;, &#x27;网段容量&#x27;, &#x27;地址不足&#x27;, &#x27;IP规划&#x27;, &#x27;地址池&#x27;]"><summary><div><em>2-2.2</em><b>地址容量</b><small>课件　IP地址 / 网络规模的计算</small></div></summary><section>
+  <p><strong>项目目标</strong>让地址空间容纳全部设备</p>
+  <p class="warn"><strong>常见误判</strong>在线的几台取得地址就算容量足够</p>
+  <p class="pass"><strong>生效判据</strong>按每个业务网段计算可用主机数，扣除网关、保留地址及固定设备后，比较高峰需求。</p>
+  <p><strong>操作核验</strong>按主机位计算普通子网容量，扣除固定地址和保留量，再与并发终端数比较。</p>
+  <details><summary>自测　怎样核算这个子网分配网关后还能接多少台终端？</summary><p>对常规 IPv4 子网，按主机位数算地址总量，减去网络、广播、网关和其他预留地址，再与终端数量比较。</p></details>
+  </section></details>
+<details data-code="2-2" data-tags="[&#x27;地址冲突&#x27;, &#x27;重复地址&#x27;, &#x27;保留地址&#x27;, &#x27;静态IP&#x27;]"><summary><div><em>2-2.3</em><b>固定地址冲突</b><small>课件　IP地址 / 局域网的IP规划</small></div></summary><section>
+  <p><strong>项目目标</strong>避免静态地址、网关和池冲突</p>
+  <p class="warn"><strong>常见误判</strong>一台关机时通信正常就认为地址唯一</p>
+  <p class="pass"><strong>生效判据</strong>把同一子网内固定地址、虚拟网关和动态范围放在一起找重叠，再查租约或 ARP 变化。</p>
+  <p><strong>操作核验</strong>对照同一网段的固定地址、排除范围和实际租约，寻找重复占用。</p><p class="cmd"><small>课件 2-2、3-4 · 电脑</small><code>ipconfig /all</code></p>
+  <details><summary>自测　为什么要把网关地址从可分配范围留出来？</summary><p>网关要稳定持有该地址。若又租给客户端，同一地址会有两个使用者。</p></details>
+  </section></details>
+<details data-code="2-3" data-tags="[&#x27;MAC地址表&#x27;, &#x27;MAC学习&#x27;, &#x27;泛洪&#x27;, &#x27;交换机组网&#x27;]"><summary><div><em>2-3.1</em><b>交换机自学习</b><small>课件　组建基础局域网 / MAC地址表的构建过程</small></div></summary><section>
+  <p><strong>项目目标</strong>验证交换机学习源地址</p>
+  <p class="warn"><strong>常见误判</strong>帧送到了就当作已知单播转发</p>
+  <p class="pass"><strong>生效判据</strong>让终端先发帧，查 MAC 表的 VLAN、源 MAC 和入端口，再观察返回帧走哪一口。</p>
+  <p><strong>操作核验</strong>两台同 VLAN 主机互访前后查看 show mac address-table，核对源 MAC 所在端口。</p><p class="cmd"><small>课件 2-3 · 交换机</small><code>show mac-address-table</code></p>
+  <details><summary>自测　交换机从收到的帧中学习哪个地址？</summary><p>它把源 MAC 与入端口、VLAN 关联，再按目的 MAC 选择出口。</p></details>
+  </section></details>
+<details data-code="2-3" data-tags="[&#x27;MAC老化&#x27;, &#x27;动态表项&#x27;, &#x27;交换原理&#x27;]"><summary><div><em>2-3.2</em><b>表项老化</b><small>课件　组建基础局域网 / MAC地址表的生存期</small></div></summary><section>
+  <p><strong>项目目标</strong>确认动态表项会老化和重建</p>
+  <p class="warn"><strong>常见误判</strong>表中出现过一次就永久有效</p>
+  <p class="pass"><strong>生效判据</strong>记录动态条目，隔离背景流量并等待老化，重新发帧后核对恢复的端口和 VLAN。</p>
+  <p><strong>操作核验</strong>让该终端主动发帧，再查对应 VLAN 的地址表，确认条目是否重新出现。</p><p class="cmd"><small>课件 2-3 · 交换机</small><code>show mac-address-table</code></p>
+  <details><summary>自测　为什么久未通信的电脑可能从表里消失？</summary><p>动态条目会老化，收到新帧后可以重新学习。静态条目的处理不同。</p></details>
+  </section></details>
+<details data-code="2-4" data-tags="[&#x27;ARP&#x27;, &#x27;默认网关&#x27;, &#x27;下一跳MAC&#x27;, &#x27;地址解析&#x27;]"><summary><div><em>2-4.1</em><b>跨网段第一跳</b><small>课件　网络层协议 / ARP表</small></div></summary><section>
+  <p><strong>项目目标</strong>确认跨网段的第一跳</p>
+  <p class="warn"><strong>常见误判</strong>只测同网段邻机就判网关正确</p>
+  <p class="pass"><strong>生效判据</strong>发起一次跨网段访问，用 arp -a 核对网关的 MAC，并与首帧目的 MAC 比较。</p>
+  <p><strong>操作核验</strong>访问远端服务后在客户端用 arp -a 对照网关地址，检查首帧的目的 MAC。</p><p class="cmd"><small>课件 2-4 · 电脑</small><code>arp -a</code></p>
+  <details><summary>自测　访问别的子网时，第一帧通常发给谁？</summary><p>普通以太网中先交给本地网关，目标 IP 仍是远端主机。缓存有效时不一定出现新的 ARP 请求。</p></details>
+  </section></details>
+<details data-code="2-4" data-tags="[&#x27;ICMP&#x27;, &#x27;ping&#x27;, &#x27;超时&#x27;, &#x27;TTL&#x27;]"><summary><div><em>2-4.2</em><b>连通性证据</b><small>课件　网络层协议 / ICMP协议</small></div></summary><section>
+  <p><strong>项目目标</strong>解释 ICMP 可以证明什么</p>
+  <p class="warn"><strong>常见误判</strong>ping 通就判网站、邮件都能用</p>
+  <p class="pass"><strong>生效判据</strong>保留请求和回应，再从同一终端执行目标应用操作。若禁 ICMP，也应单测允许的业务。</p>
+  <p><strong>操作核验</strong>分别测试网关、目标 IP 和目标应用，在仿真中查看请求与响应停在哪一步。</p>
+  <details><summary>自测　ping 成功能说明什么？</summary><p>说明该时刻探测报文获得了应答。Web、邮件等业务仍需单独访问。</p></details>
+  </section></details>
+<details data-code="2-4" data-tags="[&#x27;路径MTU&#x27;, &#x27;分片&#x27;, &#x27;DF&#x27;, &#x27;重组&#x27;]"><summary><div><em>2-4.3</em><b>路径大小限制</b><small>课件　网络层协议 / 路径MTU</small></div></summary><section>
+  <p><strong>项目目标</strong>验证路径能承载目标大小的包</p>
+  <p class="warn"><strong>常见误判</strong>小包可达就以为大包可达</p>
+  <p class="pass"><strong>生效判据</strong>在支持的环境按大小递增发 IPv4 不分片探测，结合反馈和接口 MTU 排除过滤、超时等原因。</p>
+  <p><strong>操作核验</strong>在支持的仿真环境比较不同长度的 IPv4 报文，查看 DF 位、瓶颈接口 MTU 和返回提示。</p>
+  <details><summary>自测　为什么小包通过了，大包却可能失败？</summary><p>路径中较小的 MTU 会限制报文长度。若禁止分片，过大的数据报可能被丢弃。</p></details>
+  </section></details>
+<details data-code="2-5" data-tags="[&#x27;TCP&#x27;, &#x27;三次握手&#x27;, &#x27;SYN&#x27;, &#x27;ACK&#x27;]"><summary><div><em>2-5.1</em><b>TCP 握手</b><small>课件　传输层协议 / 第一步：建立连接</small></div></summary><section>
+  <p><strong>项目目标</strong>验证目标 TCP 连接建立</p>
+  <p class="warn"><strong>常见误判</strong>有 ICMP 回应就判 TCP 端口开放</p>
+  <p class="pass"><strong>生效判据</strong>按同一地址和端口对找 SYN、SYN-ACK、ACK，再看应用有没有响应。</p>
+  <p><strong>操作核验</strong>观察新建 TCP 连接的 SYN、SYN-ACK、ACK 顺序，再找应用响应。</p>
+  <details><summary>自测　服务器通常怎样回应第一个 SYN？</summary><p>接受连接时通常用 SYN-ACK 确认请求并发起本端同步，客户端随后确认。</p></details>
+  </section></details>
+<details data-code="2-5" data-tags="[&#x27;端口号&#x27;, &#x27;套接字&#x27;, &#x27;源端口&#x27;, &#x27;目的端口&#x27;]"><summary><div><em>2-5.2</em><b>应用端口</b><small>课件　传输层协议 / 端口号和套接字</small></div></summary><section>
+  <p><strong>项目目标</strong>确认连接的是指定服务</p>
+  <p class="warn"><strong>常见误判</strong>同一台服务器能打开网页就判 FTP 也能用</p>
+  <p class="pass"><strong>生效判据</strong>看应用实际使用的协议与目的端口，并对照服务器上对应服务的响应。</p>
+  <p><strong>操作核验</strong>比较两台客户端访问同一服务的首包，核对协议、两端地址和端口。</p>
+  <details><summary>自测　客户端如何指定要访问的服务？</summary><p>目的端口配合传输层协议标识服务。客户端源端口可随连接变化。</p></details>
+  </section></details>
+<details data-code="2-5" data-tags="[&#x27;UDP&#x27;, &#x27;无连接&#x27;, &#x27;DNS查询&#x27;]"><summary><div><em>2-5.3</em><b>UDP 应答</b><small>课件　传输层协议 / UDP协议的工作过程</small></div></summary><section>
+  <p><strong>项目目标</strong>验证需要应答的 UDP 业务</p>
+  <p class="warn"><strong>常见误判</strong>发出 UDP 报文就算查询成功</p>
+  <p class="pass"><strong>生效判据</strong>以 DNS 查询为例，核对查询标识、返回地址、端口和响应内容是否与请求对应。</p>
+  <p><strong>操作核验</strong>观察一次使用 UDP 的 DNS 查询，对照请求与对应回答。</p>
+  <details><summary>自测　没有三次握手，怎样看出这次查询得到回复？</summary><p>找与请求匹配的响应报文。UDP 本身不保证应用请求一定得到回答。</p></details>
+  </section></details>
+<details data-code="3-1" data-tags="[&#x27;URL&#x27;, &#x27;Web&#x27;, &#x27;网站路径&#x27;]"><summary><div><em>3-1.1</em><b>资源定位</b><small>课件　Web服务 / URL</small></div></summary><section>
+  <p><strong>项目目标</strong>访问指定站点和资源</p>
+  <p class="warn"><strong>常见误判</strong>看到默认首页就当项目网站已发布</p>
+  <p class="pass"><strong>生效判据</strong>输入题目要求的 URL，核对域名、资源路径和页面上的项目特征。</p>
+  <p><strong>操作核验</strong>访问同一服务器的首页与指定路径，比较响应状态及内容。</p>
+  <details><summary>自测　访问同一网站的不同页面，通常改哪部分？</summary><p>路径指定所请求的资源。域名相同，路径不同，返回结果也可能不同。</p></details>
+  </section></details>
+<details data-code="3-1" data-tags="[&#x27;HTTP&#x27;, &#x27;Web服务&#x27;, &#x27;网页&#x27;, &#x27;服务器&#x27;]"><summary><div><em>3-1.2</em><b>Web 分段验证</b><small>课件　Web服务 / HTTP的工作过程</small></div></summary><section>
+  <p><strong>项目目标</strong>区分解析、连接与页面交付</p>
+  <p class="warn"><strong>常见误判</strong>能解析域名就算 Web 正常</p>
+  <p class="pass"><strong>生效判据</strong>先看名称解析到哪里，再看 HTTP 请求和正确资源的响应。用 IP 作对照时注意虚拟主机差异。</p>
+  <p><strong>操作核验</strong>先按地址测试课堂网站，再按域名访问同一页面，观察 HTTP 请求和返回内容。</p>
+  <details><summary>自测　怎样确认打开的是指定网站？</summary><p>核对请求的主机、路径和返回页面的特征内容。只收到响应还可能是错误页。</p></details>
+  </section></details>
+<details data-code="3-2" data-tags="[&#x27;FTP&#x27;, &#x27;文件权限&#x27;, &#x27;上传&#x27;, &#x27;下载&#x27;]"><summary><div><em>3-2.1</em><b>FTP 权限</b><small>课件　FTP服务 / 访问权限</small></div></summary><section>
+  <p><strong>项目目标</strong>确认 FTP 权限按角色生效</p>
+  <p class="warn"><strong>常见误判</strong>能登录就判读写权限都对</p>
+  <p class="pass"><strong>生效判据</strong>用获准的测试账号下载指定样例，再验证受限操作按设计被拒绝。</p>
+  <p><strong>操作核验</strong>用实验账号分别列目录、下载和按授权上传测试文件，对照权限表。</p>
+  <details><summary>自测　为什么能下载却不能上传？</summary><p>读取文件和写入文件需要不同权限。先看账号授权和服务器反馈。</p></details>
+  </section></details>
+<details data-code="3-2" data-tags="[&#x27;FTP协议&#x27;, &#x27;数据连接&#x27;, &#x27;控制连接&#x27;]"><summary><div><em>3-2.2</em><b>控制与数据连接</b><small>课件　FTP服务 / FTP协议</small></div></summary><section>
+  <p><strong>项目目标</strong>验证数据连接</p>
+  <p class="warn"><strong>常见误判</strong>看到登录提示就算传输成功</p>
+  <p class="pass"><strong>生效判据</strong>登录后查看目录并下载测试文件，核对内容和完成状态，区分控制连接与数据传输。</p>
+  <p><strong>操作核验</strong>在仿真中对比登录与下载时的连接，再核对接收文件内容。</p>
+  <details><summary>自测　为什么 FTP 能登录，传文件却可能失败？</summary><p>常规 FTP 分控制连接和数据连接。数据端口还与主动或被动模式有关。</p></details>
+  </section></details>
+<details data-code="3-3" data-tags="[&#x27;DNS&#x27;, &#x27;A记录&#x27;, &#x27;域名解析&#x27;]"><summary><div><em>3-3.1</em><b>域名与目标地址</b><small>课件　DNS服务 / 用A记录配置域名库</small></div></summary><section>
+  <p><strong>项目目标</strong>让域名指向项目服务器</p>
+  <p class="warn"><strong>常见误判</strong>用 IP 打开网页就判 DNS 正常</p>
+  <p class="pass"><strong>生效判据</strong>从业务终端向指定解析器查询完整域名，核对返回 A 记录与目标地址，再按域名访问。</p>
+  <p><strong>操作核验</strong>查客户端 DNS 设置与返回的 IPv4 地址，核对目标 Web 主机。</p>
+  <details><summary>自测　网站的 A 记录应该指向谁？</summary><p>指向提供对应网站的 IPv4 地址。DNS 服务器负责回答查询，可能与网站分开部署。</p></details>
+  </section></details>
+<details data-code="3-3" data-tags="[&#x27;CNAME&#x27;, &#x27;DNS别名&#x27;, &#x27;域名缓存&#x27;]"><summary><div><em>3-3.2</em><b>别名链</b><small>课件　DNS服务 / 用CNAME记录配置域名库</small></div></summary><section>
+  <p><strong>项目目标</strong>验证别名链</p>
+  <p class="warn"><strong>常见误判</strong>主域名能用就判所有别名可用</p>
+  <p class="pass"><strong>生效判据</strong>查询实际使用的别名，查看 CNAME 指向和最终地址，确认链条终止于目标主机。</p>
+  <p><strong>操作核验</strong>沿别名找到目标名称和地址记录，比较缓存到期前后的应答。</p>
+  <details><summary>自测　CNAME 后面通常填写什么？</summary><p>填写另一个域名，解析器还要取得该名称对应的地址。</p></details>
+  </section></details>
+<details data-code="3-3" data-tags="[&#x27;DNS转发&#x27;, &#x27;域名转发&#x27;, &#x27;上游DNS&#x27;]"><summary><div><em>3-3.3</em><b>DNS 转发</b><small>课件　DNS服务 / 域名转发的配置</small></div></summary><section>
+  <p><strong>项目目标</strong>核对跨域转发</p>
+  <p class="warn"><strong>常见误判</strong>本地记录或缓存命中就判转发生效</p>
+  <p class="pass"><strong>生效判据</strong>选本地无记录且未缓存的测试名，观察本地服务器向指定上游查询及返回的记录。</p>
+  <p><strong>操作核验</strong>分别查询本地域名和由另一台 DNS 维护的未缓存名称，观察查询去向与应答。</p>
+  <details><summary>自测　哪次查询适合检验转发？</summary><p>选择本机没有权威数据且未缓存的目标，跟踪上游查询是否得到正确应答。</p></details>
+  </section></details>
+<details data-code="3-4" data-tags="[&#x27;DHCP&#x27;, &#x27;地址池&#x27;, &#x27;起始地址&#x27;, &#x27;自动获取&#x27;]"><summary><div><em>3-4.1</em><b>地址池参数</b><small>课件　DHCP服务 / 参数说明</small></div></summary><section>
+  <p><strong>项目目标</strong>取得符合本子网的参数</p>
+  <p class="warn"><strong>常见误判</strong>有一个 IP 就判地址池正确</p>
+  <p class="pass"><strong>生效判据</strong>在电脑执行 ipconfig /all，对照范围、掩码、网关和 DNS，再验证跨网段访问及解析。</p>
+  <p><strong>操作核验</strong>用起始地址加数量减一求末地址，再核对掩码、网关、DNS 和保留段。</p><p class="cmd"><small>课件 2-2、3-4 · 电脑</small><code>ipconfig /all</code></p>
+  <details><summary>自测　怎样根据起始地址和可分配数量确定池的末地址？</summary><p>连续地址范围的末地址是起始地址加数量再减一。还要核对网段边界、保留地址以及是否包含网关。</p></details>
+  </section></details>
+<details data-code="3-4" data-tags="[&#x27;DHCP&#x27;, &#x27;Offer&#x27;, &#x27;ACK&#x27;, &#x27;租约&#x27;, &#x27;取址&#x27;]"><summary><div><em>3-4.2</em><b>租约来源</b><small>课件　DHCP服务 / DHCP原理</small></div></summary><section>
+  <p><strong>项目目标</strong>确认本次租约由指定设备发出</p>
+  <p class="warn"><strong>常见误判</strong>手工地址或旧租约可用就判本机 DHCP 生效</p>
+  <p class="pass"><strong>生效判据</strong>核对新租约的 DHCP ACK 服务器标识、客户标识及分配地址，与服务端租约记录对应。</p>
+  <p><strong>操作核验</strong>从未绑定租约的客户端发起自动取址，观察 Discover、Offer、Request 和 ACK，核对应答者。</p><p class="cmd"><small>课件 2-2、3-4 · 电脑</small><code>ipconfig /all</code></p>
+  <details><summary>自测　哪条消息能帮助确认服务器批准了租约？</summary><p>观察 DHCP ACK 和实际绑定参数。续租时过程可能比首次取址短。</p></details>
+  </section></details>
+<details data-code="3-5" data-tags="[&#x27;SMTP&#x27;, &#x27;POP3&#x27;, &#x27;Email&#x27;, &#x27;邮件&#x27;]"><summary><div><em>3-5.1</em><b>邮件收发</b><small>课件　Email服务 / SMTP协议和POP3协议</small></div></summary><section>
+  <p><strong>项目目标</strong>完成跨账号收发</p>
+  <p class="warn"><strong>常见误判</strong>发件箱显示已发送就算收信正常</p>
+  <p class="pass"><strong>生效判据</strong>从甲给乙发带唯一主题的测试邮件，在乙端实际收取。需要时分开检查 SMTP 提交和 POP3 收取。</p>
+  <p><strong>操作核验</strong>用两个测试邮箱发送带唯一标题的邮件，在接收端取信并核对标题。</p>
+  <details><summary>自测　这套实验中哪个协议负责取信？</summary><p>客户端通过 POP3 取信，SMTP 负责提交或传送邮件。两段都应验证。</p></details>
+  </section></details>
+<details data-code="4-1" data-tags="[&#x27;SSID&#x27;, &#x27;AP&#x27;, &#x27;无线认证&#x27;, &#x27;无线接入点&#x27;]"><summary><div><em>4-1.1</em><b>无线关联</b><small>课件　AccessPoint（无线接入点） / SSID</small></div></summary><section>
+  <p><strong>项目目标</strong>关联到目标 AP</p>
+  <p class="warn"><strong>常见误判</strong>看到同名无线网络就当已接入</p>
+  <p class="pass"><strong>生效判据</strong>核对客户端当前关联的 AP 标识和 AP 上的客户端记录，再看终端是否进入预期 VLAN。</p>
+  <p><strong>操作核验</strong>在终端核对目标 SSID、关联状态和实际地址，接着访问有线侧指定服务。</p>
+  <details><summary>自测　看到 SSID 后还要看什么？</summary><p>先确认关联和认证成功，再检查地址、网关及业务。</p></details>
+  </section></details>
+<details data-code="4-1" data-tags="[&#x27;AP部署&#x27;, &#x27;信道&#x27;, &#x27;覆盖&#x27;, &#x27;无线干扰&#x27;]"><summary><div><em>4-1.2</em><b>无线覆盖</b><small>课件　AccessPoint（无线接入点） / AP的部署</small></div></summary><section>
+  <p><strong>项目目标</strong>确认目标区域有可用覆盖</p>
+  <p class="warn"><strong>常见误判</strong>靠近 AP 的一台电脑能用就判整层达标</p>
+  <p class="pass"><strong>生效判据</strong>在覆盖中心和边缘分别记录关联、信号与业务表现。真实楼宇覆盖需现场测量。</p>
+  <p><strong>操作核验</strong>选择边缘位置和高密度区域复测接入与业务，仿真范围外的信号质量另记待测。</p>
+  <details><summary>自测　为什么要测离 AP 最远的位置？</summary><p>边缘区域更易受遮挡和衰减影响。中心位置的结果不能代表整个使用区。</p></details>
+  </section></details>
+<details data-code="4-2" data-tags="[&#x27;无线路由器&#x27;, &#x27;WAN口&#x27;, &#x27;LAN口&#x27;, &#x27;家庭网络&#x27;]"><summary><div><em>4-2.1</em><b>无线出口</b><small>课件　无线路由器 / 无线路由器的接口</small></div></summary><section>
+  <p><strong>项目目标</strong>确认无线出口按设计工作</p>
+  <p class="warn"><strong>常见误判</strong>同一无线网内能通就认为 WAN 可用</p>
+  <p class="pass"><strong>生效判据</strong>先确认桥接或路由用途。路由模式查内外网段和下一跳，桥接用途查上联与实际网关。</p>
+  <p><strong>操作核验</strong>比对上联接线、WAN 与 LAN 地址及终端租约，确认设备工作在路由还是桥接模式。</p>
+  <details><summary>自测　家用路由模式下，哪个接口接上级网络？</summary><p>通常是 WAN 接口。桥接或单纯扩展无线覆盖时，接线和取址方案可能不同。</p></details>
+  </section></details>
+<details data-code="4-2" data-tags="[&#x27;无线DHCP&#x27;, &#x27;地址分配&#x27;, &#x27;无线路由器&#x27;]"><summary><div><em>4-2.2</em><b>多地址源</b><small>课件　无线路由器 / 配置DHCP</small></div></summary><section>
+  <p><strong>项目目标</strong>让无线终端向预期服务器取址</p>
+  <p class="warn"><strong>常见误判</strong>无线路由器另开地址池，终端仍能上网</p>
+  <p class="pass"><strong>生效判据</strong>对照本次 ACK 来源和终端网关，查是否有非预期地址源参与。</p>
+  <p><strong>操作核验</strong>观察客户端收到的 Offer 来源和实际网关，确认是否符合分区规划。</p>
+  <details><summary>自测　怎样知道无线终端从谁拿到了地址？</summary><p>看租约提供者和仿真应答来源。不同广播域各有地址池是可行设计。</p></details>
+  </section></details>
+<details data-code="4-2" data-tags="[&#x27;WPA&#x27;, &#x27;RADIUS&#x27;, &#x27;身份认证&#x27;, &#x27;隐藏SSID&#x27;]"><summary><div><em>4-2.3</em><b>无线身份认证</b><small>课件　无线路由器 / 配置WPA认证</small></div></summary><section>
+  <p><strong>项目目标</strong>核实无线身份认证</p>
+  <p class="warn"><strong>常见误判</strong>有线电脑访问成功就判无线认证正确</p>
+  <p class="pass"><strong>生效判据</strong>在授权实验环境用测试终端验证允许和未授权两种关联结果。若使用集中认证，再对照认证记录。</p>
+  <p><strong>操作核验</strong>在课堂副本中分别检查授权和未授权测试终端的关联结果，核对认证方式。</p>
+  <details><summary>自测　企业认证模式由谁核对用户身份？</summary><p>在课件方案中接入设备将认证请求转给 RADIUS 服务器，随后按结果决定接入。</p></details>
+  </section></details>
+<details data-code="4-3" data-tags="[&#x27;基站&#x27;, &#x27;移动通信&#x27;, &#x27;Backbone&#x27;, &#x27;蜂窝&#x27;]"><summary><div><em>4-3.1</em><b>移动网络回传</b><small>课件　其它无线网络 / 基站和移动通信交换中心</small></div></summary><section>
+  <p><strong>项目目标</strong>验证移动接入及回传</p>
+  <p class="warn"><strong>常见误判</strong>终端显示信号就当远端可达</p>
+  <p class="pass"><strong>生效判据</strong>沿移动终端、基站和回传设备跟踪一次目标业务的请求及回复，确认没有改走 Wi-Fi。</p>
+  <p><strong>操作核验</strong>依次看终端接入、交换中心 Backbone 地址及到目标服务的返回路径。</p>
+  <details><summary>自测　移动用户访问有线服务器要经过哪处互联？</summary><p>在本课仿真中，基站经移动通信交换中心的骨干接口接入有线侧。</p></details>
+  </section></details>
+<details data-code="4-3" data-tags="[&#x27;蓝牙&#x27;, &#x27;蓝牙组网&#x27;, &#x27;Bluetooth&#x27;]"><summary><div><em>4-3.2</em><b>短距离连接</b><small>课件　其它无线网络 / 蓝牙</small></div></summary><section>
+  <p><strong>项目目标</strong>验证短距离设备实际交换数据</p>
+  <p class="warn"><strong>常见误判</strong>发现设备名就当已连通</p>
+  <p class="pass"><strong>生效判据</strong>核对目标设备配对、当前连接与一次短距离数据传送结果。</p>
+  <p><strong>操作核验</strong>在副本中检查双方配对状态及一项短距离数据交换。</p>
+  <details><summary>自测　怎样证明这两台设备已建立蓝牙连接？</summary><p>需要核对双方配对与实际数据交换，不能仅根据设备提供蓝牙选项来判断。</p></details>
+  </section></details>
+<details data-code="5-1" data-tags="[&#x27;三层交换&#x27;, &#x27;ip routing&#x27;, &#x27;多子网&#x27;, &#x27;跨网段&#x27;]"><summary><div><em>5-1.1</em><b>跨网段转发</b><small>课件　三层交换基础 / 多子网网络</small></div></summary><section>
+  <p><strong>项目目标</strong>让不同子网通过三层交换机转发</p>
+  <p class="warn"><strong>常见误判</strong>同一子网可以通信就判已启用路由</p>
+  <p class="pass"><strong>生效判据</strong>从一侧终端访问另一子网，核对这台设备的三层转发状态、两侧接口和实际首跳。</p>
+  <p><strong>操作核验</strong>查网关接口、路由功能和 show ip route，再从两个不同网段做业务测试。</p>
+  <details><summary>自测　两个不同子网间的数据由谁转发？</summary><p>需要有到达对方网络路径的三层设备，可以由开启路由的三层交换机承担。</p></details>
+  </section></details>
+<details data-code="5-1" data-tags="[&#x27;CLI&#x27;, &#x27;特权模式&#x27;, &#x27;接口模式&#x27;, &#x27;控制台&#x27;]"><summary><div><em>5-1.2</em><b>命令上下文</b><small>课件　三层交换基础 / CLI命令模式</small></div></summary><section>
+  <p><strong>项目目标</strong>把参数写进指定配置对象</p>
+  <p class="warn"><strong>常见误判</strong>命令敲过就当已经生效</p>
+  <p class="pass"><strong>生效判据</strong>核对命令提示符、设备名和选中的接口。回读当前配置的对应段，再看运行状态。</p>
+  <p><strong>操作核验</strong>检查当前提示符和帮助列表，查看运行状态时按授权使用对应 EXEC 模式。</p>
+  <details><summary>自测　提示符里的 config-if 说明什么？</summary><p>当前处于接口配置上下文。操作前要核对选中接口和可用命令。</p></details>
+  </section></details>
+<details data-code="5-2" data-tags="[&#x27;路由口&#x27;, &#x27;no switchport&#x27;, &#x27;三层口&#x27;]"><summary><div><em>5-2.1</em><b>物理路由口</b><small>课件　路由口 / 配置路由口</small></div></summary><section>
+  <p><strong>项目目标</strong>让物理口作为三层接口工作</p>
+  <p class="warn"><strong>常见误判</strong>在二层口上尝试写地址，业务从别处绕行</p>
+  <p class="pass"><strong>生效判据</strong>对照物理口三层模式、IP、掩码、接口状态和经该口形成的直连前缀。</p>
+  <p><strong>操作核验</strong>对照接口模式与 show ip interface brief，检查互联两端地址是否同网段且接口正常。</p><p class="cmd"><small>补充 · 三层设备</small><code>show ip interface brief</code></p>
+  <details><summary>自测　这条互联为什么要使用路由口？</summary><p>让物理口独立承担三层转发。若设计用 VLAN 接口作网关，则按对应逻辑接口检查。</p></details>
+  </section></details>
+<details data-code="5-2" data-tags="[&#x27;默认网关&#x27;, &#x27;网关地址&#x27;, &#x27;跨子网&#x27;]"><summary><div><em>5-2.2</em><b>终端网关</b><small>课件　路由口 / 网关的作用</small></div></summary><section>
+  <p><strong>项目目标</strong>让终端通过正确网关出网段</p>
+  <p class="warn"><strong>常见误判</strong>网关填错，邻机测试仍成功</p>
+  <p class="pass"><strong>生效判据</strong>对照终端掩码、网关和实际首跳。采用 HSRP 时核对虚拟地址，勿把单台设备实地址当作共用网关。</p>
+  <p><strong>操作核验</strong>先看客户端地址与网关，再从该终端访问一个非本地目标。</p><p class="cmd"><small>课件 2-2、3-4 · 电脑</small><code>ipconfig /all</code></p>
+  <details><summary>自测　为什么只测同网段不能验证网关？</summary><p>同网段通常直接交付，跨网段才需要将数据送至可达的下一跳。</p></details>
+  </section></details>
+<details data-code="5-2" data-tags="[&#x27;广播域&#x27;, &#x27;广播&#x27;, &#x27;DHCP广播&#x27;]"><summary><div><em>5-2.3</em><b>广播范围</b><small>课件　路由口 / 广播域</small></div></summary><section>
+  <p><strong>项目目标</strong>限制二层广播范围</p>
+  <p class="warn"><strong>常见误判</strong>跨网段可以通信就以为所有设备共享广播</p>
+  <p class="pass"><strong>生效判据</strong>观察一条 ARP 广播能到达哪些接入口，核对 VLAN 及三层边界。</p>
+  <p><strong>操作核验</strong>在仿真中跟踪一次 ARP 广播，检查是否止于对应三层边界。</p>
+  <details><summary>自测　普通 ARP 广播到达三层接口后会怎样？</summary><p>一般只在本地二层广播域传播。路由器转发 IP 数据时会在另一段重新封装。</p></details>
+  </section></details>
+<details data-code="5-3" data-tags="[&#x27;VLAN&#x27;, &#x27;Access&#x27;, &#x27;接入口&#x27;, &#x27;端口成员&#x27;]"><summary><div><em>5-3.1</em><b>接入划分</b><small>课件　VLAN / 把物理接口加入VLAN</small></div></summary><section>
+  <p><strong>项目目标</strong>把业务终端放入指定 VLAN</p>
+  <p class="warn"><strong>常见误判</strong>建了 VLAN，但端口仍在默认 VLAN</p>
+  <p class="pass"><strong>生效判据</strong>查终端实际接入口的工作模式、所属 VLAN 和 MAC 表。再从该口发一条业务流。</p>
+  <p><strong>操作核验</strong>对照线缆端点和 show vlan brief，查指定端口所属 VLAN，再做同 VLAN 互访。</p><p class="cmd"><small>补充 · 接入交换机</small><code>show vlan brief</code></p>
+  <details><summary>自测　怎样确认这台电脑接入了计划中的 VLAN？</summary><p>沿线找到真实接入口，再检查该口实际分配的 VLAN 编号。</p></details>
+  </section></details>
+<details data-code="5-3" data-tags="[&#x27;SVI&#x27;, &#x27;Vlan接口&#x27;, &#x27;VLAN网关&#x27;, &#x27;三层交换&#x27;]"><summary><div><em>5-3.2</em><b>逻辑网关</b><small>课件　VLAN / 为VLAN配置IP地址</small></div></summary><section>
+  <p><strong>项目目标</strong>让 VLAN 接口承担网关</p>
+  <p class="warn"><strong>常见误判</strong>配置了 SVI 地址，但接口没有工作</p>
+  <p class="pass"><strong>生效判据</strong>在对应交换机查 VLAN、活动成员口和 SVI 状态，核对网关地址与直连前缀，做一次跨网段访问。</p>
+  <p><strong>操作核验</strong>查 show ip interface brief，核对 SVI 状态、VLAN 存在性及活动成员，再由终端访问网关。</p><p class="cmd"><small>补充 · 三层设备</small><code>show ip interface brief</code></p>
+  <details><summary>自测　同一 VLAN 的多个接入口为什么能共用网关？</summary><p>它们属于同一逻辑网络，可以由一个 SVI 提供跨网段转发服务。</p></details>
+  </section></details>
+<details data-code="5-3" data-tags="[&#x27;Trunk&#x27;, &#x27;允许列表&#x27;, &#x27;VLAN&#x27;, &#x27;上联&#x27;]"><summary><div><em>5-3.3</em><b>跨交换机 VLAN</b><small>课件　VLAN / 二层交换机上配置VLAN</small></div></summary><section>
+  <p><strong>项目目标</strong>跨交换机延伸同一 VLAN</p>
+  <p class="warn"><strong>常见误判</strong>两台电脑接在同一台交换机就完成验证</p>
+  <p class="pass"><strong>生效判据</strong>选两台跨交换机的同 VLAN 终端。若用 Trunk，逐跳核对两端实际承载、允许且可转发的 VLAN。</p>
+  <p><strong>操作核验</strong>沿途用 show interfaces trunk 查所需 VLAN 的允许和转发状态。只承载单个 VLAN 时还可检查 Access 方案。</p><p class="cmd"><small>补充 · 交换机上联两端</small><code>show interfaces trunk</code></p>
+  <details><summary>自测　一条线要承载多个 VLAN 时，重点查什么？</summary><p>核对上联两端是否按 Trunk 工作，且目标 VLAN 在整条路径上都可通过。</p></details>
+  </section></details>
+<details data-code="5-4" data-tags="[&#x27;ip dhcp pool&#x27;, &#x27;DHCP服务&#x27;, &#x27;排除地址&#x27;]"><summary><div><em>5-4.1</em><b>本机供址</b><small>课件　子网间服务的配置 / 在三层交换机上配置DHCP服务</small></div></summary><section>
+  <p><strong>项目目标</strong>由网关设备为本地子网分配地址</p>
+  <p class="warn"><strong>常见误判</strong>池名正确，但网络范围、排除地址或网关不对</p>
+  <p class="pass"><strong>生效判据</strong>按终端所在子网找池，核对新绑定的客户端、地址、网关与排除范围，并比对客户端参数。</p>
+  <p><strong>操作核验</strong>对照 network、default-router 和排除地址，用 show ip dhcp binding 看实际租约。</p><p class="cmd"><small>补充 · IOS 供址设备</small><code>show ip dhcp binding</code></p>
+  <details><summary>自测　给不同子网发地址时为什么要区分地址池？</summary><p>各子网的有效地址范围和网关通常不同，客户端需取得本子网参数。</p></details>
+  </section></details>
+<details data-code="5-4" data-tags="[&#x27;DHCP中继&#x27;, &#x27;ip helper-address&#x27;, &#x27;中继代理&#x27;]"><summary><div><em>5-4.2</em><b>集中供址</b><small>课件　子网间服务的配置 / 在三层交换机上配置DHCP中继代理</small></div></summary><section>
+  <p><strong>项目目标</strong>通过中继从远端取得正确地址</p>
+  <p class="warn"><strong>常见误判</strong>服务器网段的终端能取址，就认为其他 VLAN 也能取址</p>
+  <p class="pass"><strong>生效判据</strong>选远端 VLAN 新客户，看广播到达其网关、中继发往指定服务器、服务器按来源选池及 ACK 返回。</p>
+  <p><strong>操作核验</strong>在客户端网关接口核对中继目标，再看服务器相应地址池、返回路由和实际 ACK。</p>
+  <details><summary>自测　DHCP 中继通常放在哪一侧的三层接口？</summary><p>放在能收到客户端广播的接口。中继把请求转给远端服务器，由服务器分配地址。</p></details>
+  </section></details>
+<details data-code="5-5" data-tags="[&#x27;STP&#x27;, &#x27;生成树&#x27;, &#x27;阻塞&#x27;, &#x27;环路&#x27;, &#x27;冗余链路&#x27;]"><summary><div><em>5-5.1</em><b>生成树与备用路径</b><small>课件　网络冗余和信息保护 / 环路的消除与冗余链路</small></div></summary><section>
+  <p><strong>项目目标</strong>避免二层环路且保留备份</p>
+  <p class="warn"><strong>常见误判</strong>某条线阻塞就说故障，或两条线亮灯就说有冗余</p>
+  <p class="pass"><strong>生效判据</strong>按目标 VLAN 核对根桥、转发与备用端口。要证明切换，在副本中让活动链路失效并观察恢复。</p>
+  <p><strong>操作核验</strong>按 VLAN 查看 show spanning-tree。只在副本断开当前转发路径，观察备用口变化和业务恢复，再还原。</p><p class="cmd"><small>补充 · 交换机</small><code>show spanning-tree</code></p>
+  <details><summary>自测　备用线正常时为什么可能不转发？</summary><p>生成树暂时阻止部分路径形成环路，拓扑变化后可重新选择转发路径。</p></details>
+  </section></details>
+<details data-code="5-5" data-tags="[&#x27;链路聚合&#x27;, &#x27;EtherChannel&#x27;, &#x27;带宽&#x27;, &#x27;冗余&#x27;]"><summary><div><em>5-5.2</em><b>聚合设计目的</b><small>课件　网络冗余和信息保护 / 链路聚合</small></div></summary><section>
+  <p><strong>项目目标</strong>让多条物理链路共同承担业务</p>
+  <p class="warn"><strong>常见误判</strong>两根线都插着，但只有一根实际在用</p>
+  <p class="pass"><strong>生效判据</strong>核对两端同一逻辑通道的实际成员。若声称均衡，用多组不同源或目的的流量查看成员计数。</p>
+  <p><strong>操作核验</strong>先定位共同承担流量的两端，再核对成员状态，比较多条会话及单成员中断后的业务。</p><p class="cmd"><small>补充 · 聚合两端</small><code>show etherchannel summary</code></p>
+  <details><summary>自测　为什么要在这两台交换机之间聚合？</summary><p>若多条业务共用这段上联，成组可增加总容量并减轻一根成员线失效的影响。两端设备故障仍需单独考虑。</p></details>
+  </section></details>
+<details data-code="5-5" data-tags="[&#x27;LACP&#x27;, &#x27;PAgP&#x27;, &#x27;channel-group&#x27;, &#x27;二层聚合&#x27;, &#x27;Port-channel&#x27;]"><summary><div><em>5-5.3</em><b>二层通道</b><small>课件　网络冗余和信息保护 / 在二层交换机上配置链路聚合</small></div></summary><section>
+  <p><strong>项目目标</strong>组成可承载 VLAN 的二层通道</p>
+  <p class="warn"><strong>常见误判</strong>成员挂起或仅单口入组，单机仍能通信</p>
+  <p class="pass"><strong>生效判据</strong>两端查通道是否作为二层接口在用、计划成员是否都入组，再看逻辑口的 VLAN 承载。静态与协商方式须兼容。</p>
+  <p><strong>操作核验</strong>逐根对照两端成员、协商方式和 VLAN 属性。用 show etherchannel summary 查实际加入逻辑口的成员。</p><p class="cmd"><small>补充 · 聚合两端</small><code>show etherchannel summary</code></p>
+  <details><summary>自测　哪条命令能查看成员有没有真正成组？</summary><p>可用 show etherchannel summary。channel-group 指定本地成员与模式，LACP 至少一端需主动协商。</p></details>
+  </section></details>
+<details data-code="5-5" data-tags="[&#x27;三层聚合&#x27;, &#x27;三层通道&#x27;, &#x27;路由聚合口&#x27;, &#x27;Port-channel&#x27;]"><summary><div><em>5-5.4</em><b>三层通道</b><small>课件　网络冗余和信息保护 / 在三层交换机上配置链路聚合</small></div></summary><section>
+  <p><strong>项目目标</strong>把通道作为三层互联</p>
+  <p class="warn"><strong>常见误判</strong>物理成员有连接，但逻辑口没参加路由</p>
+  <p class="pass"><strong>生效判据</strong>两端查三层通道在用及成员已入组，再核对逻辑口地址、直连路由和到对端的实际转发接口。</p>
+  <p><strong>操作核验</strong>查逻辑口的三层模式、地址及路由，再用 show etherchannel summary 检查物理成员。</p><p class="cmd"><small>补充 · 聚合两端</small><code>show etherchannel summary</code></p>
+  <details><summary>自测　三层聚合的互联地址通常配在哪里？</summary><p>配置在三层 Port-channel 上。物理成员共同提供该逻辑连接。</p></details>
+  </section></details>
+<details data-code="5-5" data-tags="[&#x27;HSRP&#x27;, &#x27;虚拟IP&#x27;, &#x27;虚拟网关&#x27;, &#x27;standby&#x27;]"><summary><div><em>5-5.5</em><b>虚拟网关</b><small>课件　网络冗余和信息保护 / HSRP的配置</small></div></summary><section>
+  <p><strong>项目目标</strong>让终端使用共享虚拟网关</p>
+  <p class="warn"><strong>常见误判</strong>两台设备都配置了 HSRP，终端却填了一台实地址</p>
+  <p class="pass"><strong>生效判据</strong>同一广播域两端核对组、版本、虚拟 IP 与主备状态，再对照真实终端或 DHCP 下发的网关。</p>
+  <p><strong>操作核验</strong>对照双方组号、版本、虚拟地址与终端 ipconfig /all，检查 DHCP 下发的网关。</p><p class="cmd"><small>补充 · 两台网关</small><code>show standby brief</code></p>
+  <details><summary>自测　需要主备保护的电脑应填哪个网关地址？</summary><p>填所在子网的虚拟地址，持有活动角色的设备负责转发。</p></details>
+  </section></details>
+<details data-code="5-5" data-tags="[&#x27;HSRP&#x27;, &#x27;主备切换&#x27;, &#x27;抢占&#x27;, &#x27;上联跟踪&#x27;]"><summary><div><em>5-5.6</em><b>主备接管</b><small>课件　网络冗余和信息保护 / HSRP冗余备份</small></div></summary><section>
+  <p><strong>项目目标</strong>主设备或指定上联失效后业务恢复</p>
+  <p class="warn"><strong>常见误判</strong>平时能通，切换时备用设备无可用路由</p>
+  <p class="pass"><strong>生效判据</strong>副本中按承诺模拟一种失效。对照切换前后角色、持续的跨网访问与中断时长。若承诺上联保护，再看跟踪降权。</p>
+  <p><strong>操作核验</strong>两端查 show standby brief。副本中分别模拟主机和上联故障，逐次恢复并复测同一跨网业务。</p><p class="cmd"><small>补充 · 两台网关</small><code>show standby brief</code></p>
+  <details><summary>自测　怎样证明原来的备用网关接手了？</summary><p>看原 Standby 是否转为 Active，再确认同一终端服务恢复。仅上联失效时还要核对跟踪和优先级变化。</p></details>
+  </section></details>
+<details data-code="5-5" data-tags="[&#x27;running-config&#x27;, &#x27;startup-config&#x27;, &#x27;启动配置&#x27;, &#x27;保存配置&#x27;]"><summary><div><em>5-5.7</em><b>运行与启动配置</b><small>课件　网络冗余和信息保护 / 配置文件的保存与备份</small></div></summary><section>
+  <p><strong>项目目标</strong>重启后保留预期配置</p>
+  <p class="warn"><strong>常见误判</strong>当下有效就认为已保存</p>
+  <p class="pass"><strong>生效判据</strong>比较运行和启动配置中同一接口或协议段。若要求重启验证，只在副本中重启并复测业务。</p>
+  <p><strong>操作核验</strong>只在本机对照运行配置和启动配置中的一个关键接口或路由，核实版本，不上传配置全文。</p>
+  <details><summary>自测　重启时通常从哪份配置恢复？</summary><p>设备通常读取启动配置。实验完成后应确认需要保留的修改已保存。</p></details>
+  </section></details>
+<details data-code="5-5" data-tags="[&#x27;特权模式&#x27;, &#x27;配置保护&#x27;, &#x27;管理权限&#x27;, &#x27;配置信息&#x27;]"><summary><div><em>5-5.8</em><b>管理权限与配置保护</b><small>课件　网络冗余和信息保护 / 配置信息的保护</small></div></summary><section>
+  <p><strong>项目目标</strong>限制配置修改权限</p>
+  <p class="warn"><strong>常见误判</strong>出现登录提示就判普通用户不能改配置</p>
+  <p class="pass"><strong>生效判据</strong>在授权实验设备对照只读与管理身份实际可进入的模式，仅记录权限结果，不保留口令。</p>
+  <p><strong>操作核验</strong>在授权的实验副本核对普通用户与特权模式的可用操作，保留脱敏的权限验证结果。</p>
+  <details><summary>自测　为什么要限制进入特权模式？</summary><p>控制管理操作可以减少未经授权的配置修改。展示结果时只说明验证现象，不提交口令。</p></details>
+  </section></details>
+<details data-code="6-1" data-tags="[&#x27;直连路由&#x27;, &#x27;直连网络&#x27;, &#x27;接口状态&#x27;]"><summary><div><em>6-1.1</em><b>直连前缀</b><small>课件　路由基础 / 直连路由</small></div></summary><section>
+  <p><strong>项目目标</strong>让接口产生对应直连路由</p>
+  <p class="warn"><strong>常见误判</strong>填了地址就判前缀已入表</p>
+  <p class="pass"><strong>生效判据</strong>对照接口和线路协议状态，在路由表找相同网络及掩码的 C 项。设备自身的 L 主机项单独识别。</p>
+  <p><strong>操作核验</strong>对照 show ip interface brief 和 show ip route 的 C 项，核对接口状态与网络前缀。</p><p class="cmd"><small>课件 6-1、6-3 · 路由设备</small><code>show ip route</code></p>
+  <details><summary>自测　表里的 C 说明什么？</summary><p>表示设备有到该网络的直连路由。L 通常表示本机接口地址。</p></details>
+  </section></details>
+<details data-code="6-1" data-tags="[&#x27;静态路由&#x27;, &#x27;下一跳&#x27;, &#x27;回程路由&#x27;, &#x27;ip route&#x27;]"><summary><div><em>6-1.2</em><b>下一跳与回程</b><small>课件　路由基础 / 静态路由</small></div></summary><section>
+  <p><strong>项目目标</strong>让目标经预期静态下一跳往返</p>
+  <p class="warn"><strong>常见误判</strong>配置行存在，但下一跳不可达，或改走默认路由</p>
+  <p class="pass"><strong>生效判据</strong>在沿途三层设备查同一目标选中的最具体前缀、S 来源和下一跳，再从目标侧查返回源网段的路径。</p>
+  <p><strong>操作核验</strong>两端分别用 show ip route 查目标和返回源网段的实际匹配，核实下一跳可达。</p><p class="cmd"><small>课件 6-1、6-3 · 路由设备</small><code>show ip route</code></p>
+  <details><summary>自测　请求到达服务器后，应答靠哪条路回来？</summary><p>服务器先交给它的网关，沿途每台三层设备都要能把应答转向源网络。</p></details>
+  </section></details>
+<details data-code="6-1" data-tags="[&#x27;默认路由&#x27;, &#x27;缺省路由&#x27;, &#x27;最长前缀&#x27;]"><summary><div><em>6-1.3</em><b>默认出口</b><small>课件　路由基础 / 默认路由</small></div></summary><section>
+  <p><strong>项目目标</strong>让未知目的从正确边界离开</p>
+  <p class="warn"><strong>常见误判</strong>访问有明细路由的服务器就判默认路由生效</p>
+  <p class="pass"><strong>生效判据</strong>选实验中无更具体匹配的外侧目标，查逐跳实际选中项。只有双方均把该目标交回对方时才支持环路判断。</p>
+  <p><strong>操作核验</strong>在路由表中为同一目标找出所有匹配前缀，先选最具体的一条。</p><p class="cmd"><small>课件 6-1、6-3 · 路由设备</small><code>show ip route</code></p>
+  <details><summary>自测　存在更具体的匹配路由时，默认路由有什么作用？</summary><p>常规按目的地址转发时先选最长匹配的前缀。没有更具体的匹配时才会用到默认路由。</p></details>
+  </section></details>
+<details data-code="6-2" data-tags="[&#x27;路由聚合&#x27;, &#x27;路由汇总&#x27;, &#x27;汇总路由&#x27;, &#x27;前缀连续&#x27;]"><summary><div><em>6-2.1</em><b>汇总条件</b><small>课件　路由聚合 / 路由聚合的条件</small></div></summary><section>
+  <p><strong>项目目标</strong>用一条前缀覆盖预定子网</p>
+  <p class="warn"><strong>常见误判</strong>汇总范围多包了别处网段，测首个子网仍然能通</p>
+  <p class="pass"><strong>生效判据</strong>计算对齐边界，逐一核对被覆盖前缀和下一跳。测试首尾子网以及一个应走别处的目标。</p>
+  <p><strong>操作核验</strong>展开汇总范围并标记各子网实际下一跳，检查空洞和异向网络是否另有更具体路由。</p><p class="cmd"><small>课件 6-1、6-3 · 路由设备</small><code>show ip route</code></p>
+  <details><summary>自测　为什么地址相近也不能直接合并路由？</summary><p>还要检查汇总边界和出口。汇总若指错方向，缺少更具体路由的流量会被送错。</p></details>
+  </section></details>
+<details data-code="6-2" data-tags="[&#x27;VLSM&#x27;, &#x27;CIDR&#x27;, &#x27;地址块&#x27;, &#x27;子网划分&#x27;, &#x27;网段重叠&#x27;]"><summary><div><em>6-2.2</em><b>按需切分</b><small>课件　路由聚合 / IP地址切块技术（CIDR技术）</small></div></summary><section>
+  <p><strong>项目目标</strong>按需求划分不重叠的地址块</p>
+  <p class="warn"><strong>常见误判</strong>各网段单独够用，放在整网却重叠</p>
+  <p class="pass"><strong>生效判据</strong>按前缀计算各块起止、可用容量和保留地址。放回总地址块检查对齐、重叠和越界。</p>
+  <p><strong>操作核验</strong>从最大需求开始列前缀、起止地址和可用数，确认每块对齐且互不重叠。</p>
+  <details><summary>自测　怎样给这个项目选出能容纳现有终端的最小子网？</summary><p>把终端、网关、固定地址和预留量计入需求。选择可用主机数足够的最小地址块，再检查边界对齐和重叠。</p></details>
+  </section></details>
+<details data-code="6-3" data-tags="[&#x27;RIP&#x27;, &#x27;动态路由&#x27;, &#x27;network&#x27;, &#x27;路由宣告&#x27;]"><summary><div><em>6-3.1</em><b>RIP 参与范围</b><small>课件　RIP协议 / RIP协议的配置</small></div></summary><section>
+  <p><strong>项目目标</strong>通过 RIP 获取并使用远端路由</p>
+  <p class="warn"><strong>常见误判</strong>开启 RIP 后靠静态路由仍能访问</p>
+  <p class="pass"><strong>生效判据</strong>在接收端查指定远端前缀是否由 R 路由承载，核对参与接口、通告及回程。只有 S 或默认项时继续查学习情况。</p>
+  <p><strong>操作核验</strong>查 show ip protocols 的参与接口，在接收端用 show ip route 找目标前缀的 R 项，核对回程。</p><p class="cmd"><small>课件 6-1、6-3 · 路由设备</small><code>show ip route</code></p><p class="cmd"><small>补充 · 路由设备</small><code>show ip protocols</code></p>
+  <details><summary>自测　接收端路由表中哪个字母表示 RIP？</summary><p>R 表示当前选用 RIP 路由。若只有静态项，还要区分未收到更新和收到后未被选中。</p></details>
+  </section></details>
+<details data-code="6-3" data-tags="[&#x27;RIP&#x27;, &#x27;跳数&#x27;, &#x27;度量&#x27;, &#x27;收敛&#x27;]"><summary><div><em>6-3.2</em><b>跳数与可达性</b><small>课件　RIP协议 / RIP协议的特点</small></div></summary><section>
+  <p><strong>项目目标</strong>按 RIP 度量选择可达路径</p>
+  <p class="warn"><strong>常见误判</strong>按带宽猜选路结果</p>
+  <p class="pass"><strong>生效判据</strong>选一个远端前缀，比较相邻设备更新中的跳数和收敛后本机记录的下一跳。16 跳表示不可达。</p>
+  <p><strong>操作核验</strong>对照候选路径和 RIP 条目的度量值，检查远端是否超过协议范围。</p><p class="cmd"><small>课件 6-1、6-3 · 路由设备</small><code>show ip route</code></p>
+  <details><summary>自测　RIP 主要按什么比较路径？</summary><p>主要比较跳数，16 表示不可达。跳数没有描述实际带宽和当前负载。</p></details>
+  </section></details>
+<details data-code="6-4" data-tags="[&#x27;串行口&#x27;, &#x27;DCE&#x27;, &#x27;DTE&#x27;, &#x27;时钟&#x27;, &#x27;HDLC&#x27;]"><summary><div><em>6-4.1</em><b>串口时钟</b><small>课件　广域网基础 / 配置接口</small></div></summary><section>
+  <p><strong>项目目标</strong>让串行链路可承载数据</p>
+  <p class="warn"><strong>常见误判</strong>线已接好，但时钟、封装或协议状态异常</p>
+  <p class="pass"><strong>生效判据</strong>检查两端接口与线路协议状态、互联封装及供时钟的一端。仅在需本地供时的 DCE 端核对时钟。</p>
+  <p><strong>操作核验</strong>核对串口两端角色、DCE 时钟及封装，再查看 show interfaces 的线路和协议状态。</p><p class="cmd"><small>补充 · 三层设备</small><code>show ip interface brief</code></p>
+  <details><summary>自测　课堂直连串口通常由哪一端提供时钟？</summary><p>由 DCE 一端提供。若实验链路由外部设备提供时钟，按实际连接判断。</p></details>
+  </section></details>
+<details data-code="6-4" data-tags="[&#x27;点对点&#x27;, &#x27;互联地址&#x27;, &#x27;/30&#x27;, &#x27;/31&#x27;]"><summary><div><em>6-4.2</em><b>点对点互联</b><small>课件　广域网基础 / 设备互联地址块</small></div></summary><section>
+  <p><strong>项目目标</strong>正确划分点对点互联</p>
+  <p class="warn"><strong>常见误判</strong>两端数字相近，但落在不同地址块</p>
+  <p class="pass"><strong>生效判据</strong>按实际掩码计算两端网络号，核对地址可用且不与别的链路重叠，再验证双方直连项。课件示例使用 /30。</p>
+  <p><strong>操作核验</strong>核对互联两端地址、掩码和相邻链路，确认没有复用冲突。</p><p class="cmd"><small>补充 · 三层设备</small><code>show ip interface brief</code></p>
+  <details><summary>自测　为什么两台路由器互联常用 /30？</summary><p>普通 /30 恰有两个可用地址。设备支持的点对点链路也可使用 /31。</p></details>
+  </section></details>
+<details data-code="6-4" data-tags="[&#x27;RIPv2&#x27;, &#x27;自动汇总&#x27;, &#x27;不连续子网&#x27;, &#x27;变长掩码&#x27;]"><summary><div><em>6-4.3</em><b>无类路由更新</b><small>课件　广域网基础 / RIPv2</small></div></summary><section>
+  <p><strong>项目目标</strong>让 RIPv2 携带所需掩码</p>
+  <p class="warn"><strong>常见误判</strong>业务经汇总或默认路由可达，明细前缀没有传来</p>
+  <p class="pass"><strong>生效判据</strong>核对发送和接收版本、更新中的目标掩码及接收端实际 R 项。仅在需要保留明细时再查自动汇总。</p>
+  <p><strong>操作核验</strong>查看 show ip protocols 中版本与汇总设置，在接收端逐项比对前缀长度。</p><p class="cmd"><small>课件 6-1、6-3 · 路由设备</small><code>show ip route</code></p><p class="cmd"><small>补充 · 路由设备</small><code>show ip protocols</code></p>
+  <details><summary>自测　为什么要检查接收端学到的掩码？</summary><p>RIPv2 更新能携带掩码。若中间被汇总，接收端看到的范围仍可能与预期不同。</p></details>
+  </section></details>
+<details data-code="6-5" data-tags="[&#x27;NAT&#x27;, &#x27;出网&#x27;, &#x27;外网&#x27;, &#x27;回程&#x27;]"><summary><div><em>6-5.1</em><b>出网与转换</b><small>课件　广域网接入技术 / 路由问题</small></div></summary><section>
+  <p><strong>项目目标</strong>确认哪台设备实际完成出网转换</p>
+  <p class="warn"><strong>常见误判</strong>连接外网或能开网页，就认为已做 NAT</p>
+  <p class="pass"><strong>生效判据</strong>按题目先确认转换责任。在实际出口对照同一次访问的转换前后地址与回复，排除直接路由或上游转换。</p>
+  <p><strong>操作核验</strong>固定内网测试主机和外网服务，核对实际出口、返回路径及外侧报文源地址。</p><p class="cmd"><small>课件 6-5 · IOS 出口</small><code>show ip nat translations</code></p>
+  <details><summary>自测　怎样证明本次外网访问在这个出口做了 NAT？</summary><p>还需看到本次地址变化或相应转换记录，并确认设计要求转换发生在这台设备上。</p></details>
+  </section></details>
+<details data-code="6-5" data-tags="[&#x27;静态NAT&#x27;, &#x27;一对一&#x27;, &#x27;地址映射&#x27;]"><summary><div><em>6-5.2</em><b>固定映射</b><small>课件　广域网接入技术 / 静态NAT</small></div></summary><section>
+  <p><strong>项目目标</strong>让外部访问固定映射的内部服务</p>
+  <p class="warn"><strong>常见误判</strong>有静态表项，外部请求却未到达服务器</p>
+  <p class="pass"><strong>生效判据</strong>从实验外侧访问映射地址，核对固定映射与真实目标响应，再查返回外侧的路由。仅有常驻表项不够。</p>
+  <p><strong>操作核验</strong>核对内外地址对应与到映射地址的路由，从获准的外侧测试终端访问指定服务。</p><p class="cmd"><small>课件 6-5 · IOS 出口</small><code>show ip nat translations</code></p>
+  <details><summary>自测　固定映射的哪一侧地址给外部用户使用？</summary><p>外部使用映射后的地址。实际服务、返回路径和访问策略仍需分别成立。</p></details>
+  </section></details>
+<details data-code="6-5" data-tags="[&#x27;动态NAT&#x27;, &#x27;地址池&#x27;, &#x27;inside&#x27;, &#x27;outside&#x27;]"><summary><div><em>6-5.3</em><b>动态转换池</b><small>课件　广域网接入技术 / 动态NAT的配置</small></div></summary><section>
+  <p><strong>项目目标</strong>由指定动态池为业务分配转换地址</p>
+  <p class="warn"><strong>常见误判</strong>有地址池却没有被规则引用</p>
+  <p class="pass"><strong>生效判据</strong>从允许的内网主机新建会话，核对匹配规则、转换表中的全局地址是否属于该池及回复情况。</p>
+  <p><strong>操作核验</strong>核对 inside、outside 和地址池，用匹配终端发起新业务，比较 show ip nat translations 前后结果。</p><p class="cmd"><small>课件 6-5 · IOS 出口</small><code>show ip nat translations</code></p>
+  <details><summary>自测　没有端口复用时，公网池用完会影响谁？</summary><p>需要新建映射的内网主机可能拿不到可用地址，已有映射仍可能继续工作。</p></details>
+  </section></details>
+<details data-code="6-5" data-tags="[&#x27;NAT匹配&#x27;, &#x27;NAT规则&#x27;, &#x27;访问控制列表&#x27;, &#x27;ACL&#x27;]"><summary><div><em>6-5.4</em><b>转换源选择</b><small>课件　广域网接入技术 / 访问控制列表</small></div></summary><section>
+  <p><strong>项目目标</strong>只转换计划内的来源</p>
+  <p class="warn"><strong>常见误判</strong>单台服务器能出网，其他业务网段漏配</p>
+  <p class="pass"><strong>生效判据</strong>按源网段查真实客户端与 ACL 首条匹配结果。各取应转换和例外样本核对本次映射，区分不转换与禁止访问。</p>
+  <p><strong>操作核验</strong>检查转换规则引用的列表与源子网，对比符合条件和不匹配的测试流量是否转换。</p><p class="cmd"><small>课件 6-5 · IOS 出口</small><code>show ip nat translations</code></p><p class="cmd"><small>课件 X2 · 规则所在设备</small><code>show access-lists</code></p>
+  <details><summary>自测　这里的 ACL 选中了哪些流量？</summary><p>普通源地址转换规则按列表选择要转换的来源。未匹配不等于一定被接口丢弃。</p></details>
+  </section></details>
+<details data-code="6-5" data-tags="[&#x27;PAT&#x27;, &#x27;overload&#x27;, &#x27;端口复用&#x27;, &#x27;端口NAT&#x27;]"><summary><div><em>6-5.5</em><b>端口复用</b><small>课件　广域网接入技术 / 端口多路复用技术</small></div></summary><section>
+  <p><strong>项目目标</strong>通过 PAT 共享外部地址</p>
+  <p class="warn"><strong>常见误判</strong>只试一台主机就认定实现端口复用</p>
+  <p class="pass"><strong>生效判据</strong>让两台内网主机同时访问同一外部 TCP 服务，对照相同全局地址、不同映射端口与各自回复。</p>
+  <p><strong>操作核验</strong>让两台内网终端访问同一外部服务，对照 Inside local、Inside global、协议与端口。</p><p class="cmd"><small>课件 6-5 · IOS 出口</small><code>show ip nat translations</code></p>
+  <details><summary>自测　共用一个公网地址时，返回数据怎样区分两台电脑？</summary><p>设备根据转换表中的协议和地址端口对应关系还原目标，必要时改写源端口。</p></details>
+  </section></details>
+<details data-code="6-5" data-tags="[&#x27;无线NAT&#x27;, &#x27;双重NAT&#x27;, &#x27;家庭出口&#x27;, &#x27;WAN接口&#x27;]"><summary><div><em>6-5.6</em><b>家用网关边界</b><small>课件　广域网接入技术 / 无线路由器的NAT</small></div></summary><section>
+  <p><strong>项目目标</strong>明确家庭路由器与上游的边界</p>
+  <p class="warn"><strong>常见误判</strong>无线能用就判只有一层 NAT</p>
+  <p class="pass"><strong>生效判据</strong>确认桥接或路由模式，比较 LAN、WAN 与上游观察到的源地址，逐段核对是否按设计发生转换。</p>
+  <p><strong>操作核验</strong>对照终端地址、无线路由器 WAN 地址和上游看到的源地址，逐段追踪变化。</p>
+  <details><summary>自测　怎样看出无线网关有没有改写源地址？</summary><p>对比同一次访问在 LAN 和 WAN 两侧的源地址。若只有上游记录，还不能定位转换发生处。</p></details>
+  </section></details>
+<details data-code="X1" data-tags="[&#x27;OSPF&#x27;, &#x27;邻居&#x27;, &#x27;区域&#x27;, &#x27;进程号&#x27;]"><summary><div><em>X1.1</em><b>OSPF 邻接</b><small>课件　OSPF协议 / 在路由器上启用OSPF协议</small></div></summary><section>
+  <p><strong>项目目标</strong>让预期邻居交换链路状态</p>
+  <p class="warn"><strong>常见误判</strong>两台路由器能互 ping 就判 OSPF 邻接正常</p>
+  <p class="pass"><strong>生效判据</strong>按链路类型核对相邻接口、区域、Router ID 和应形成的邻接状态。广播网中两台普通路由器可停留在 2-Way。</p>
+  <p><strong>操作核验</strong>对照互联接口所属区域、参与状态与 show ip ospf neighbor。共享网段还需看双方角色。</p><p class="cmd"><small>补充 · 互联两端</small><code>show ip ospf neighbor</code></p>
+  <details><summary>自测　互联接口要重点核对哪个编号？</summary><p>同一普通链路上的 OSPF 接口需在同一区域。进程号只在本机使用。</p></details>
+  </section></details>
+<details data-code="X1" data-tags="[&#x27;OSPF&#x27;, &#x27;动态路由&#x27;, &#x27;链路状态&#x27;, &#x27;代价&#x27;]"><summary><div><em>X1.2</em><b>链路状态与选路</b><small>课件　OSPF协议 / OSPF协议原理</small></div></summary><section>
+  <p><strong>项目目标</strong>让目标前缀使用 OSPF 路径</p>
+  <p class="warn"><strong>常见误判</strong>已有邻居或任意一条 O 路由就判目标走 OSPF</p>
+  <p class="pass"><strong>生效判据</strong>查指定远端目标实际匹配的 O 类前缀、开销和下一跳。等价路径逐条解释，必要时对照链路状态库与更优路由。</p>
+  <p><strong>操作核验</strong>在接收端比较 show ip ospf database 与 show ip route 中指定非直连前缀的 O 类来源。</p><p class="cmd"><small>课件 6-1、6-3 · 路由设备</small><code>show ip route</code></p>
+  <details><summary>自测　看到邻居后还要查哪张表？</summary><p>还要查看实际路由表，核对目标前缀、来源和下一跳，并确认回程路径。</p></details>
+  </section></details>
+<details data-code="X2" data-tags="[&#x27;标准ACL&#x27;, &#x27;通配符&#x27;, &#x27;反掩码&#x27;, &#x27;wildcard&#x27;]"><summary><div><em>X2.1</em><b>源地址范围</b><small>课件　标准访问控制列表 / 地址条件</small></div></summary><section>
+  <p><strong>项目目标</strong>以源地址精确限定访问</p>
+  <p class="warn"><strong>常见误判</strong>仅看 ACL 文本就判已过滤</p>
+  <p class="pass"><strong>生效判据</strong>按通配符推算覆盖范围，查实际经过的接口与绑定方向。让范围内、外各一台终端访问同一目标。</p>
+  <p><strong>操作核验</strong>选一台范围内和一台范围外的实验主机，按位核对匹配条件。</p><p class="cmd"><small>课件 X2 · 规则所在设备</small><code>show access-lists</code></p>
+  <details><summary>自测　通配符里为 0 的位有什么要求？</summary><p>对应位必须一致，为 1 的位忽略。标准 IPv4 ACL 通常依据源地址选择。</p></details>
+  </section></details>
+<details data-code="X2" data-tags="[&#x27;标准访问控制列表&#x27;, &#x27;ACL&#x27;, &#x27;隐式拒绝&#x27;, &#x27;方向&#x27;]"><summary><div><em>X2.2</em><b>顺序与隐含拒绝</b><small>课件　标准访问控制列表 / 标准访问控制列表特性</small></div></summary><section>
+  <p><strong>项目目标</strong>按首条匹配实现允许与拒绝</p>
+  <p class="warn"><strong>常见误判</strong>宽泛允许写在前面，后面的拒绝永远命不中</p>
+  <p class="pass"><strong>生效判据</strong>对同一源逐条匹配到第一条为止，检查无显式匹配时的隐含拒绝。对照允许和拒绝样本命中增量。</p>
+  <p><strong>操作核验</strong>从首条开始匹配，核对接口和方向，用一组应允许及一组应拒绝的业务测试。</p><p class="cmd"><small>课件 X2 · 规则所在设备</small><code>show access-lists</code></p>
+  <details><summary>自测　同一报文能匹配多条规则时，怎样决定处理结果？</summary><p>通常按第一条匹配执行。接口过滤时若列表没有匹配项，末尾的隐含拒绝会影响通行。</p></details>
+  </section></details>
+<details data-code="X3" data-tags="[&#x27;扩展ACL&#x27;, &#x27;ICMP&#x27;, &#x27;TCP&#x27;, &#x27;UDP&#x27;]"><summary><div><em>X3.1</em><b>区分测试协议</b><small>课件　扩展访问控制列表 / 按协议过滤</small></div></summary><section>
+  <p><strong>项目目标</strong>只限制题目指定的协议</p>
+  <p class="warn"><strong>常见误判</strong>ping 失败就判所有业务都被拒绝</p>
+  <p class="pass"><strong>生效判据</strong>固定源和目的，分别查 ICMP 与指定 TCP 或 UDP 业务结果，并核对对应规则的命中变化。</p>
+  <p><strong>操作核验</strong>对同一目标分别做课堂允许的探测和指定应用访问，核对规则匹配协议。</p><p class="cmd"><small>课件 X2 · 规则所在设备</small><code>show access-lists</code></p>
+  <details><summary>自测　为什么 ping 失败时网页仍可能打开？</summary><p>ICMP 与承载网页的传输层流量可分别受控，测试要与要求限制的协议一致。</p></details>
+  </section></details>
+<details data-code="X3" data-tags="[&#x27;扩展访问控制列表&#x27;, &#x27;目的端口&#x27;, &#x27;按端口过滤&#x27;, &#x27;ACL&#x27;]"><summary><div><em>X3.2</em><b>按服务授权</b><small>课件　扩展访问控制列表 / 按端口过滤</small></div></summary><section>
+  <p><strong>项目目标</strong>只允许指定服务</p>
+  <p class="warn"><strong>常见误判</strong>网页能开就判其他端口已受限</p>
+  <p class="pass"><strong>生效判据</strong>同一源访问同一服务器的允许和受限服务，先确认两项服务本身可用，再比较方向、目的端口和命中记录。</p>
+  <p><strong>操作核验</strong>用同一客户端对同一服务器访问两种指定服务，核对请求方向和目的端口。</p><p class="cmd"><small>课件 X2 · 规则所在设备</small><code>show access-lists</code></p>
+  <details><summary>自测　限制客户端访问某项服务通常看哪个端口？</summary><p>请求方向通常看目的端口，同时确认源、目的地址与协议。回包的端口方向相反。</p></details>
+  </section></details>
+<details data-code="X4" data-tags="[&#x27;IPv6&#x27;, &#x27;缩写&#x27;, &#x27;双冒号&#x27;, &#x27;地址比较&#x27;]"><summary><div><em>X4.1</em><b>地址规范化</b><small>课件　IPv6基础 / IPv6地址的缩写</small></div></summary><section>
+  <p><strong>项目目标</strong>正确识别等值 IPv6 地址</p>
+  <p class="warn"><strong>常见误判</strong>因缩写不同把同一地址记为两台设备</p>
+  <p class="pass"><strong>生效判据</strong>把地址还原成八段后逐段比较，再单独核对前缀长度和接口。</p>
+  <p><strong>操作核验</strong>把双方地址还原为八组，再按前缀长度比较网络部分。</p>
+  <details><summary>自测　一个 IPv6 地址为什么只能用一次双冒号压缩？</summary><p>双冒号代表省略的连续全零组，用两次会无法唯一确定各处省略的长度。</p></details>
+  </section></details>
+<details data-code="X4" data-tags="[&#x27;IPv6&#x27;, &#x27;链路本地&#x27;, &#x27;FE80&#x27;, &#x27;作用域&#x27;]"><summary><div><em>X4.2</em><b>地址作用域</b><small>课件　IPv6基础 / 链路本地地址的作用</small></div></summary><section>
+  <p><strong>项目目标</strong>理解链路本地地址的边界</p>
+  <p class="warn"><strong>常见误判</strong>邻居链路本地地址可达就当跨网正常</p>
+  <p class="pass"><strong>生效判据</strong>核对链路本地地址所属接口。另选可路由的远端 IPv6 地址，从不同链路发起访问。</p>
+  <p><strong>操作核验</strong>在指定接口先测试邻居，再使用可路由地址访问另一子网。</p>
+  <details><summary>自测　链路本地地址通常能直接到达多远？</summary><p>只在所属链路内有效。作为下一跳时还需要明确对应接口。</p></details>
+  </section></details>
+<details data-code="X5" data-tags="[&#x27;DHCPv6&#x27;, &#x27;SLAAC&#x27;, &#x27;RA&#x27;, &#x27;M标记&#x27;, &#x27;O标记&#x27;]"><summary><div><em>X5.1</em><b>IPv6 自动配置</b><small>课件　IPv6地址的配置 / M标记和O标记</small></div></summary><section>
+  <p><strong>项目目标</strong>按设计取得 IPv6 地址及其他参数</p>
+  <p class="warn"><strong>常见误判</strong>有自动地址就认为一定来自 DHCPv6</p>
+  <p class="pass"><strong>生效判据</strong>查路由器通告的前缀与 A、M、O 标志，核对客户端实际地址来源、DNS 和默认路由。必要时查看 DHCPv6 交换。</p>
+  <p><strong>操作核验</strong>对照路由通告的前缀、标志和默认路由器信息，再查客户端地址及 DNS。</p><p class="cmd"><small>课件 X5 · 三层设备</small><code>show ipv6 interface brief</code></p>
+  <details><summary>自测　客户端通常从哪里学习 IPv6 默认路由？</summary><p>通常从路由器通告学习。DHCPv6 可提供地址或附加参数，具体取决于通告和客户端行为。</p></details>
+  </section></details>
+<details data-code="X5" data-tags="[&#x27;IPv6静态路由&#x27;, &#x27;链路本地&#x27;, &#x27;下一跳&#x27;, &#x27;出接口&#x27;]"><summary><div><em>X5.2</em><b>IPv6 静态下一跳</b><small>课件　IPv6地址的配置 / 使用链路本地地址作为下一跳</small></div></summary><section>
+  <p><strong>项目目标</strong>以链路本地地址作静态下一跳</p>
+  <p class="warn"><strong>常见误判</strong>只写对方地址，忽略出接口</p>
+  <p class="pass"><strong>生效判据</strong>对照邻居所属链路与指定出接口，在 IPv6 路由表查远端前缀的静态项及返回路径。</p>
+  <p><strong>操作核验</strong>对照邻居所在接口和 show ipv6 route 的目的前缀、出接口及下一跳。</p><p class="cmd"><small>课件 X5 · 三层设备</small><code>show ipv6 interface brief</code></p><p class="cmd"><small>课件 X5 · 三层设备</small><code>show ipv6 route</code></p>
+  <details><summary>自测　为什么链路本地下一跳还要指明出口？</summary><p>不同链路上可以使用相同的链路本地地址，出口用来确定邻居所在链路。</p></details>
+  </section></details>
+<details data-code="X5" data-tags="[&#x27;IPv6地址&#x27;, &#x27;IPv6手工配置&#x27;, &#x27;ipv6 address&#x27;]"><summary><div><em>X5.3</em><b>手动接口地址</b><small>课件　IPv6地址的配置 / 在接口上配置IPv6地址</small></div></summary><section>
+  <p><strong>项目目标</strong>在正确接口配置可用 IPv6 地址</p>
+  <p class="warn"><strong>常见误判</strong>只看到链路本地地址就认为全局地址已配置</p>
+  <p class="pass"><strong>生效判据</strong>查接口实际地址和前缀，核对接口状态、地址唯一性及相邻端可达性。</p>
+  <p><strong>操作核验</strong>确认接口、前缀长度、地址类型和接口状态，复测同链路通信。</p><p class="cmd"><small>课件 X5 · 三层设备</small><code>show ipv6 interface brief</code></p>
+  <details><summary>自测　给接口手工填写 IPv6 地址时还需要哪项长度信息？</summary><p>同时需要前缀长度，才能判断网络边界。与邻居使用相同前缀时仍须保证接口标识唯一。</p></details>
+  </section></details>
+<details data-code="X5" data-tags="[&#x27;RIPng&#x27;, &#x27;IPv6动态路由&#x27;]"><summary><div><em>X5.4</em><b>IPv6 动态学习</b><small>课件　IPv6地址的配置 / 配置RIP协议</small></div></summary><section>
+  <p><strong>项目目标</strong>通过 RIPng 学到远端 IPv6 前缀</p>
+  <p class="warn"><strong>常见误判</strong>建立进程却未在相关接口启用</p>
+  <p class="pass"><strong>生效判据</strong>按接口核对进程参与情况，在接收端 IPv6 表找目标的 R 项和下一跳，并核对回程。</p>
+  <p><strong>操作核验</strong>核对 IPv6 转发、实际参与的接口及远端 IPv6 前缀的学习结果。</p><p class="cmd"><small>课件 X5 · 三层设备</small><code>show ipv6 route</code></p>
+  <details><summary>自测　在哪张表里验证 IPv6 路由学习结果？</summary><p>在接收端查 IPv6 路由表，对照目标前缀、路由来源和回程，再检查参与接口。</p></details>
+  </section></details>
+<details data-code="X6" data-tags="[&#x27;IPv6网络&#x27;, &#x27;多子网&#x27;, &#x27;IPv6路由&#x27;]"><summary><div><em>X6.1</em><b>IPv6 跨子网</b><small>课件　IPv6网络配置实例 / 多子网的局域网 - 1</small></div></summary><section>
+  <p><strong>项目目标</strong>让多个子网使用 IPv6 互联</p>
+  <p class="warn"><strong>常见误判</strong>双栈网页成功，实际走了 IPv4</p>
+  <p class="pass"><strong>生效判据</strong>明确使用远端 IPv6 地址测试，核对首跳、三层设备 IPv6 转发、匹配前缀及回程。</p>
+  <p><strong>操作核验</strong>取两个不同前缀的终端，分别核对默认路由、中间转发和双向业务。</p><p class="cmd"><small>课件 X5 · 三层设备</small><code>show ipv6 interface brief</code></p><p class="cmd"><small>课件 X5 · 三层设备</small><code>show ipv6 route</code></p>
+  <details><summary>自测　同一个子网测试通过后，下一步测什么？</summary><p>换成另一子网的目标，验证网关及三层设备能完成跨前缀转发。</p></details>
+  </section></details>
+<details data-code="X6" data-tags="[&#x27;IPv6聚合&#x27;, &#x27;IPv6汇总&#x27;, &#x27;IPv6前缀&#x27;]"><summary><div><em>X6.2</em><b>IPv6 前缀汇总</b><small>课件　IPv6网络配置实例 / IPv6的路由聚合</small></div></summary><section>
+  <p><strong>项目目标</strong>按 IPv6 前缀聚合路由</p>
+  <p class="warn"><strong>常见误判</strong>只通了汇总段里一个子网</p>
+  <p class="pass"><strong>生效判据</strong>按位核对汇总覆盖区间。在接收侧查汇总项，再测边界子网和一个应走其他路径的目标。</p>
+  <p><strong>操作核验</strong>还原前缀位，列出汇总覆盖的子网，在上游核对 show ipv6 route 与实际出口。</p><p class="cmd"><small>课件 X5 · 三层设备</small><code>show ipv6 route</code></p>
+  <details><summary>自测　合并多个 IPv6 子网前要确认什么？</summary><p>确认共同前缀和转发方向，并对有不同出口的例外保留正确路径。</p></details>
+  </section></details>
+<details data-code="X7" data-tags="[&#x27;VPN&#x27;, &#x27;远程办公&#x27;, &#x27;站点互联&#x27;]"><summary><div><em>X7.1</em><b>远程访问边界</b><small>课件　VPN概述 / VPN的常见用途</small></div></summary><section>
+  <p><strong>项目目标</strong>限定远程用户可访问的资源</p>
+  <p class="warn"><strong>常见误判</strong>能到公网入口就认为可以访问内网</p>
+  <p class="pass"><strong>生效判据</strong>用课程授权的远程测试身份，核对隧道状态及获准内网资源访问情况，再检查不应开放的范围。</p>
+  <p><strong>操作核验</strong>列出指定用户、目标服务和允许范围，观察授权业务与受限业务的不同结果。</p>
+  <details><summary>自测　这条 VPN 要让谁访问什么资源？</summary><p>先区分个人远程接入与两个站点互联，再按项目范围说明允许的业务。</p></details>
+  </section></details>
+<details data-code="X8" data-tags="[&#x27;AAA&#x27;, &#x27;RADIUS&#x27;, &#x27;TACACS+&#x27;, &#x27;授权&#x27;]"><summary><div><em>X8.1</em><b>认证与授权</b><small>课件　VPN相关技术 / AAA认证</small></div></summary><section>
+  <p><strong>项目目标</strong>让管理访问使用指定认证与授权来源</p>
+  <p class="warn"><strong>常见误判</strong>使用本地账号登录也会误以为集中认证生效</p>
+  <p class="pass"><strong>生效判据</strong>核对认证方法列表、实际认证记录和分配权限。区分本地回退与集中服务器批准。</p>
+  <p><strong>操作核验</strong>用课堂测试身份检查允许的操作、受限的操作及可用的审计记录，不提交凭据。</p>
+  <details><summary>自测　确认身份以后还要决定什么？</summary><p>授权决定已识别用户可以执行哪些操作，记账记录相关活动。</p></details>
+  </section></details>
+<details data-code="X8" data-tags="[&#x27;IPSec&#x27;, &#x27;感兴趣流&#x27;, &#x27;保护策略&#x27;, &#x27;加密范围&#x27;]"><summary><div><em>X8.2</em><b>保护流量范围</b><small>课件　VPN相关技术 / 第2阶段</small></div></summary><section>
+  <p><strong>项目目标</strong>把指定业务纳入 IPsec 保护</p>
+  <p class="warn"><strong>常见误判</strong>建立了协商关系，却没有业务进入保护范围</p>
+  <p class="pass"><strong>生效判据</strong>核对流量选择条件，比较目标请求前后两端匹配安全关联的封装与解封装计数。</p>
+  <p><strong>操作核验</strong>对照两端保护范围，发起授权测试业务，比较安全关联统计中的封装和解封装变化。</p><p class="cmd"><small>课件 X8 · 隧道端点，按协商方式选用</small><code>show crypto ipsec sa</code></p>
+  <details><summary>自测　如何确认指定业务经过了保护？</summary><p>检查符合策略的这次流量是否让双方对应计数变化，仅有配置或连通性不足。</p></details>
+  </section></details>
+<details data-code="X8" data-tags="[&#x27;远程登录&#x27;, &#x27;VTY&#x27;, &#x27;管理登录&#x27;]"><summary><div><em>X8.3</em><b>管理入口</b><small>课件　VPN相关技术 / 开启远程登录线路</small></div></summary><section>
+  <p><strong>项目目标</strong>让管理入口执行预定身份核验</p>
+  <p class="warn"><strong>常见误判</strong>控制台能登录就当远程线路也已受控</p>
+  <p class="pass"><strong>生效判据</strong>只在授权实验环境对照管理线路应用的方法、实际登录来源和所得权限。记录中隐去凭据。</p>
+  <p><strong>操作核验</strong>只在授权的教学副本中核对管理线路、认证方式与允许的访问来源，隐去账号和密码。</p>
+  <details><summary>自测　为什么能到达管理地址还不能说明登录已经正常？</summary><p>网络可达和账号认证属于不同环节，还要核对管理协议和授权结果。</p></details>
+  </section></details>
+<details data-code="X9" data-tags="[&#x27;GRE&#x27;, &#x27;Tunnel&#x27;, &#x27;隧道端点&#x27;, &#x27;隧道路由&#x27;]"><summary><div><em>X9.1</em><b>隧道与底层路径</b><small>课件　GRE VPN的配置 / GRE隧道的配置</small></div></summary><section>
+  <p><strong>项目目标</strong>让站点业务经 GRE 隧道转发</p>
+  <p class="warn"><strong>常见误判</strong>隧道外层端点能互通，内部流量仍走物理口</p>
+  <p class="pass"><strong>生效判据</strong>先确认底层端点有独立可达路径，再看内层目标的选中接口及业务前后隧道收发变化。</p>
+  <p><strong>操作核验</strong>先检查两端外层源与目的的独立路由，再查隧道接口与远端内网前缀。</p>
+  <details><summary>自测　为什么要先测试隧道两端的外层地址？</summary><p>封装后的报文先依赖底层网络到达另一端，内层业务才有机会被解封装。</p></details>
+  </section></details>
+<details data-code="X9" data-tags="[&#x27;GRE over IPSec&#x27;, &#x27;GRE VPN&#x27;, &#x27;隧道加密&#x27;]"><summary><div><em>X9.2</em><b>封装与保密</b><small>课件　GRE VPN的配置 / GRE over IPSec</small></div></summary><section>
+  <p><strong>项目目标</strong>在要求保密时保护 GRE 承载的业务</p>
+  <p class="warn"><strong>常见误判</strong>GRE 已通就认为已加密</p>
+  <p class="pass"><strong>生效判据</strong>查相应 IPsec 安全关联、实际保护变换和与该业务同步变化的双向计数。纯 GRE 项目按封装目标检查。</p>
+  <p><strong>操作核验</strong>核对 GRE 报文是否纳入保护策略，检查对应安全关联和业务前后统计。</p><p class="cmd"><small>课件 X8 · 隧道端点，按协商方式选用</small><code>show crypto ipsec sa</code></p>
+  <details><summary>自测　GRE 自身是否保证数据保密？</summary><p>GRE 提供封装。若要求保密，需另核对 IPsec 等保护机制是否覆盖该流量。</p></details>
+  </section></details>
+<details data-code="X10" data-tags="[&#x27;IPSec VPN&#x27;, &#x27;VPN地址池&#x27;, &#x27;远程接入&#x27;]"><summary><div><em>X10.1</em><b>远程用户地址</b><small>课件　IPSec VPN的配置 / 配置VPN地址池</small></div></summary><section>
+  <p><strong>项目目标</strong>给远程用户分配正确的虚拟地址</p>
+  <p class="warn"><strong>常见误判</strong>连接显示成功，却没有取得合适的内部地址</p>
+  <p class="pass"><strong>生效判据</strong>核对会话所获地址、VPN 地址池、地址冲突和内部回程。按项目的实际地址分配方式判断。</p>
+  <p><strong>操作核验</strong>在实验客户端核对分配地址及目标路由，再核实内网返回用户地址池的路径。</p>
+  <details><summary>自测　远程用户连上以后为什么要检查分配到的地址？</summary><p>地址决定业务源和回程目标。与其他网络重叠或无法返回都会影响实际访问。</p></details>
+  </section></details>
+<details data-code="X10" data-tags="[&#x27;IPSec&#x27;, &#x27;第二阶段&#x27;, &#x27;ISAKMP&#x27;, &#x27;VPN客户端&#x27;]"><summary><div><em>X10.2</em><b>接入与业务验证</b><small>课件　IPSec VPN的配置 / 配置IPSec第2阶段参数</small></div></summary><section>
+  <p><strong>项目目标</strong>确认远程用户获准的业务受保护</p>
+  <p class="warn"><strong>常见误判</strong>认证成功或第一阶段完成就算业务验证完成</p>
+  <p class="pass"><strong>生效判据</strong>从远程测试端访问授权内网服务，核对对应安全关联、双向流量计数和实际业务响应。</p>
+  <p><strong>操作核验</strong>在支持的模拟器查看安全关联，再从客户端访问获准内网服务，核对双向处理记录。</p><p class="cmd"><small>课件 X8 · 隧道端点，按协商方式选用</small><code>show crypto ipsec sa</code></p>
+  <details><summary>自测　客户端显示已连接后还需要做什么？</summary><p>实际访问设计允许的服务，并结合安全关联和返回流量核对第二阶段保护效果。</p></details>
+  </section></details></article>
+<footer>课件讲次与原小节按《计算机网络》课件标注，检索编号沿用网络问辩课程知识库。判据、核验步骤和自测问题为教学归纳。查询命令依设备支持情况使用，电脑命令在电脑运行，设备命令在相应设备运行。故障演练只在授权的实验副本中进行，完成后恢复。<br>Copyright (c) 2026 包头师范学院-人工智能科研虚拟教研室、计算机网络课程教学团队</footer></main>
+<script>
+const one=s=>document.querySelector(s),list=[...document.querySelectorAll('article>details')],q=one('#query'),pick=one('#chapter'),more=one('#more');
+const clean=s=>s.toLowerCase().replace(/\s/g,'');
+const terms=list.map(d=>clean(d.textContent+d.dataset.tags));
+const visible=()=>list.filter(d=>!d.hidden);
+function state(){let found=visible();more.disabled=!found.length;one('#print').disabled=!found.length;more.textContent=found.length&&found.every(d=>d.open)?'收起本页':'展开本页'}
+function refresh(){
+ const words=q.value.trim().toLowerCase().split(/\s+/);
+ list.forEach((d,i)=>{d.hidden=!!((pick.value&&pick.value!==d.dataset.code)||!words.every(w=>terms[i].includes(w)));d.open=false;d.querySelector('details').open=false});
+ let found=visible();if(found.length)found[0].open=true;
+ one('#status').textContent='找到 '+found.length+' 个考点';one('#empty').hidden=found.length!==0;state();
+ window.scrollTo(0,0)
+}
+q.oninput=pick.onchange=refresh;one('#filter').onreset=()=>setTimeout(refresh);one('#filter').onsubmit=e=>{e.preventDefault();refresh()};
+more.onclick=()=>{let v=visible(),open=!v.every(d=>d.open);v.forEach(d=>d.open=open);state()};
+list.forEach(d=>d.ontoggle=state);
+let snapshot;window.onbeforeprint=()=>{snapshot=list.map(d=>d.open);visible().forEach(d=>d.open=true)};window.onafterprint=()=>{if(snapshot)list.forEach((d,i)=>d.open=snapshot[i])};one('#print').onclick=()=>window.print();
+refresh();
+</script></body></html>

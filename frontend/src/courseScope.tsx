@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Btn, Modal, api } from "./core";
+import { labelDevices } from "./packetView";
 import {
   BookOpen,
   Check,
@@ -184,43 +185,40 @@ export function ScopePicker({
   );
 }
 
-export function Reference({ value: v }: any) {
-  return v ? (
+export function Reference({ value: v, names }: any) {
+  const label = (text: string) => labelDevices(text, names);
+  const info = [
+    ["本题参考回答", v?.example],
+    ["验证方法", v?.verify],
+    ["课程原理", v?.principle],
+    ["常见误区", v?.pitfall],
+    ["延伸追问", v?.followup],
+  ].filter(
+    ([, text], index, rows) =>
+      text?.trim() && rows.findIndex(([, value]) => value === text) === index,
+  );
+  if (!info.length && !v?.worked && !v?.source) return null;
+  return (
     <details className="courseRef">
       <summary>
-        参考回答与验证　·　{v.id} {v.name}
+        参考回答与验证{(v.id || v.name) && "　·　"}
+        {v.id} {v.name}
       </summary>
-      {v.example && (
-        <p>
-          <b>本题参考回答</b>　{v.example}
+      {info.map(([name, text]) => (
+        <p key={name}>
+          <b>{name}</b>　{label(text)}
         </p>
-      )}
-      <p>
-        <b>课程原理</b>　{v.principle}
-      </p>
-      <p>
-        <b>验证方法</b>　{v.verify}
-      </p>
-      {v.pitfall && (
-        <p>
-          <b>常见误区</b>　{v.pitfall}
-        </p>
-      )}
-      {v.followup && (
-        <p>
-          <b>延伸追问</b>　{v.followup}
-        </p>
-      )}
+      ))}
       {v.worked && (
         <details className="courseExample">
-          <summary>同类例题　·　{v.question}</summary>
+          <summary>同类例题{v.question && "　·　" + v.question}</summary>
           <p>{v.worked}</p>
           <small>示例中的条件只用于演示答题方法，请换成自己作品的证据。</small>
         </details>
       )}
-      <small>{v.source}　·　请以自己的测试结果为准。</small>
+      <small>{v.source && v.source + "　·　"}请以自己的测试结果为准。</small>
     </details>
-  ) : null;
+  );
 }
 
 export function Discussion({
@@ -232,6 +230,7 @@ export function Discussion({
   material,
   offline = false,
   busy = false,
+  names,
   onSaved,
 }: any) {
   const [memory, remember] = useState<any>(initial || {}),
@@ -241,6 +240,7 @@ export function Discussion({
     [quote, edit] = useState(""),
     [picture, setPic] = useState("");
   const end = useRef<HTMLDivElement>(null);
+  const pending = useRef(false);
   useEffect(() => {
     if (!manual) return;
     let ok = true;
@@ -262,13 +262,14 @@ export function Discussion({
     if (end.current) end.current.scrollTop = end.current.scrollHeight;
   }, [memory.count]);
   async function send(clear = false) {
-    if (working || busy) return;
+    if (pending.current || working || busy) return;
     if (clear && !confirm("清空本题讨论和记忆摘要？已写的回答会保留。")) return;
     if (!clear && !question.trim()) return;
     if (!clear && !offline && auth && !auth.key) {
       auth.configure();
       return;
     }
+    pending.current = true;
     wait(true);
     warn("");
     try {
@@ -293,6 +294,7 @@ export function Discussion({
     } catch (e: any) {
       warn(e.message);
     } finally {
+      pending.current = false;
       wait(false);
     }
   }
@@ -304,13 +306,13 @@ export function Discussion({
           <Sparkles size={18} />
           {offline ? "课程提示" : "AI 讨论"}
         </h3>
-        <small>讨论不随回答提交</small>
+        <small>讨论不随回答提交给教师</small>
       </div>
       {!!memory.count && (
         <details className="courseRef">
           <summary>本题记忆 · {memory.count} 轮</summary>
-          <p>{memory.summary}</p>
-          {memory.issue && <p>待验证　{memory.issue}</p>}
+          <p>{labelDevices(memory.summary, names)}</p>
+          {memory.issue && <p>待验证　{labelDevices(memory.issue, names)}</p>}
           {!!memory.sources?.length && (
             <p>本轮参考　{memory.sources.join("、")}</p>
           )}
@@ -319,28 +321,37 @@ export function Discussion({
           </Btn>
         </details>
       )}
-      <div className="chatWindow" ref={end}>
+      <div className="chatWindow" role="log" aria-label="本题讨论" ref={end}>
         {(memory.recent || []).map((v) => (
           <div key={v.n}>
             <p className="mine">{v.student}</p>
-            <p>{v.coach}</p>
+            <p>{labelDevices(v.coach, names)}</p>
           </div>
         ))}
         {!memory.count && !working && (
           <p>
             {offline
               ? "当前是免密钥示例，提供对应课程的验证提示。"
-              : "可以描述你卡住的地方，或请 AI 检查自己的解释。用“更正”开头可重置本题讨论并写入新判断。"}
+              : "说说你卡在哪一步。用“更正”开头可以重置本题讨论。"}
           </p>
         )}
       </div>
       {manual && (
         <details className="quotePick">
-          <summary>选择本次讨论附带的作品片段（可选）</summary>
+          <summary>
+            {quote.trim() || picture
+              ? "本轮将附带" +
+                [quote.trim() && "文字", picture && "截图"]
+                  .filter(Boolean)
+                  .join("和") +
+                "，请确认已脱敏"
+              : "选择本次讨论附带的作品片段（可选）"}
+          </summary>
           {blocks.filter((b) => b.text).length > 0 && (
             <select
               aria-label="插入作品原文"
               value=""
+              disabled={working || busy}
               onChange={(e) => edit(e.target.value)}
             >
               <option value="">选择一段文字…</option>
@@ -355,6 +366,7 @@ export function Discussion({
           )}
           <textarea
             value={quote}
+            disabled={working || busy}
             maxLength={2400}
             placeholder="确认脱敏后再发送文字"
             onChange={(e) => edit(e.target.value)}
@@ -364,6 +376,7 @@ export function Discussion({
               <select
                 aria-label="选择作品截图"
                 value={picture}
+                disabled={working || busy}
                 onChange={(e) => setPic(e.target.value)}
               >
                 <option value="">不发送图片</option>
@@ -394,7 +407,14 @@ export function Discussion({
           disabled={working || busy}
           onChange={(e) => setQ(e.target.value)}
           onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.nativeEvent.isComposing) send();
+            if (
+              e.key !== "Enter" ||
+              e.nativeEvent.isComposing ||
+              e.keyCode === 229
+            )
+              return;
+            e.preventDefault();
+            if (!e.repeat) send();
           }}
         />
         <Btn
@@ -421,7 +441,7 @@ export function Discussion({
   );
 }
 
-export function TalkButton({ s, i, studio, busy }: any) {
+export function TalkButton({ s, i, studio, busy, names }: any) {
   const [open, show] = useState(false);
   const [memory, save] = useState(s.discussions?.[i + 1]);
   const t = s.turns[i];
@@ -435,12 +455,19 @@ export function TalkButton({ s, i, studio, busy }: any) {
       </Btn>
       {open && (
         <Modal
-          title={"第 " + (i + 1) + " 题 · " + t.topic}
+          title={"第 " + (i + 1) + " 题 · " + labelDevices(t.topic, names)}
           close={() => show(false)}
         >
-          <p>{t.question}</p>
+          <p>{labelDevices(t.question, names)}</p>
+          {s.overview?.paths?.[0]?.path?.length > 1 && (
+            <small>
+              可按工程代号追问，例如「{s.overview.paths[0].path[0]} 到{" "}
+              {s.overview.paths[0].path.at(-1)} 经过哪些设备？」
+            </small>
+          )}
           <Discussion
             initial={memory}
+            names={names}
             turn={i + 1}
             route={(studio?.prefix || "") + "runs/" + s.id + "/talk"}
             auth={studio?.auth}

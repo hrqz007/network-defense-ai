@@ -1,0 +1,1261 @@
+/* Shared student and classroom guide. Native dialog keeps the workspace intact. */
+.pgLaunch,
+.projectGuide button,
+.pgHead,
+.pgHead > span,
+.pgContext,
+.pgAttach,
+.pgInput > div,
+.pgPictures,
+.pgWaiting,
+.pgCommands > div,
+.pgTurn h3,
+.pgTurn h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pgLaunch {
+  border: 1px solid #87c6bf;
+  background: #e9f8f5;
+  color: #006962;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 39px;
+  padding: 7px 14px;
+  white-space: nowrap;
+}
+.pgLaunch:hover {
+  background: #d6f2ec;
+}
+.navin .pgLaunch {
+  background: #006e69;
+  border-color: #309d92;
+  color: white;
+  margin-left: auto;
+}
+.navin .pgLaunch:hover {
+  background: #008378;
+}
+.navin .pgLaunch + .apiGear {
+  margin-left: -52px;
+}
+@media (max-width: 1150px) and (min-width: 791px) {
+  .studentApp .navin {
+    gap: 20px;
+    width: 96%;
+  }
+  .studentApp .ptabs {
+    gap: 14px;
+  }
+  .navin .pgLaunch + .apiGear {
+    margin-left: -10px;
+  }
+  .navin .apiGear {
+    max-width: 17vw;
+    line-height: 1.35;
+    white-space: normal;
+  }
+}
+@media (min-width: 791px) and (max-width: 945px) {
+  .navin .ptabs button svg {
+    display: none;
+  }
+  .studentApp .navin {
+    gap: 12px;
+  }
+  .navin .pgLaunch + .apiGear {
+    margin-left: 0;
+  }
+  .navin .pgLaunch {
+    padding: 6px 10px;
+  }
+}
+@media (max-width: 790px) {
+  .studentApp .navin {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 5px 9px;
+  }
+  .navin .pgLaunch {
+    min-height: 36px;
+    padding: 6px 9px;
+    font-size: 13px;
+    gap: 4px;
+  }
+  .studentApp .navin .apiGear {
+    margin: 0;
+    max-width: 40vw;
+  }
+  .navin .ptabs {
+    padding: 0;
+  }
+}
+@media (max-width: 540px) {
+  .studentApp .navin .apiGear {
+    font-size: 0;
+    gap: 4px;
+    min-height: 36px;
+  }
+  .navin .apiGear span {
+    display: none;
+  }
+  .navin .apiGear::after {
+    content: "AI 设置";
+    font-size: 12px;
+  }
+  .studentApp .navin .apiGear svg {
+    width: 16px;
+  }
+  .studentApp .ptabs {
+    gap: 4px;
+  }
+  .studentApp .ptabs button {
+    padding-inline: 0;
+  }
+  .navin .ptabs button svg {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  .studentApp .navin {
+    width: 96%;
+    column-gap: 5px;
+  }
+  .navin .pgLaunch svg,
+  .studentApp .navin .apiGear svg {
+    display: none;
+  }
+  .navin .pbrand {
+    font-size: 16px;
+  }
+}
+.projectGuide {
+  --teal: #006c64;
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(548px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  padding: 0;
+  box-shadow: -12px 0 45px #12375621;
+  background: #fff;
+  color: #1b3853;
+  line-height: 1.65;
+  text-align: left;
+  white-space: normal;
+  font-size: 14px;
+}
+.projectGuide::backdrop {
+  background: #0a213962;
+}
+.pgFrame {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.projectGuide button {
+  font-size: 14px;
+  color: var(--teal);
+  line-height: 1.4;
+  min-height: 34px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  justify-content: center;
+}
+.projectGuide button:not(:disabled):hover {
+  background: #e6f5f3;
+}
+.projectGuide button:focus-visible {
+  outline: 2px solid #159589;
+  outline-offset: 2px;
+}
+.projectGuide small {
+  font-size: 12px;
+  color: #536b81;
+  line-height: 1.6;
+}
+.pgHead {
+  padding: 16px 18px 16px 22px;
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.pgHead > span {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  justify-content: center;
+  background: #d9f3ee;
+  color: var(--teal);
+}
+.pgHead h2 {
+  font-size: 18px;
+  line-height: 1.4;
+}
+.pgHead .pgReset {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.pgContext {
+  padding: 10px 22px;
+  border-bottom: 1px solid var(--line);
+  color: #37526b;
+  font-weight: 600;
+  font-size: 13px;
+}
+.pgContext select {
+  width: 0;
+  flex: 1;
+  font-size: 13px;
+  font-weight: 400;
+  min-height: 36px;
+  padding-block: 5px;
+}
+.pgLog {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  min-height: 110px;
+  padding: 20px 22px;
+  background: #f6f9fc;
+  overflow-wrap: anywhere;
+}
+.pgStart {
+  margin: clamp(8px, 7vh, 78px) auto 24px;
+  max-width: 410px;
+}
+.pgStart h2 {
+  font-size: 22px;
+}
+.pgStart p {
+  margin: 7px 0 18px;
+  color: #536b81;
+  line-height: 1.8;
+  font-size: 15px;
+}
+.pgStart button {
+  gap: 12px;
+  width: 100%;
+  font-weight: 600;
+  justify-content: flex-start;
+  padding: 13px 15px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  margin-top: 10px;
+}
+.pgStart button span {
+  flex: 1;
+  color: #173855;
+}
+.pgStart small {
+  display: block;
+  margin-top: 18px;
+}
+.pgTurn h3,
+.pgTurn h4 {
+  margin: 14px 0 6px;
+  font-size: 15px;
+}
+.pgTurn h3 svg,
+.pgTurn h4 svg {
+  color: var(--teal);
+}
+.pgTurn h3 small {
+  font-weight: 400;
+}
+.pgTurn .pgAnswer {
+  white-space: pre-wrap;
+  font-size: 15px;
+  line-height: 1.8;
+}
+.pgTurn ol,
+.pgTurn ul {
+  margin: 4px 0;
+  padding-left: 1.4em;
+}
+.pgTurn li + li {
+  margin-top: 5px;
+}
+.pgTurn details {
+  margin-top: 12px;
+  color: #516a80;
+  font-size: 13px;
+}
+.pgCommands {
+  border-radius: 11px;
+  overflow: hidden;
+  border: 1px solid #cddae5;
+  margin-top: 14px;
+  background: white;
+}
+.pgCommands > div {
+  justify-content: space-between;
+  padding: 5px 10px 5px 14px;
+}
+.pgCommands button {
+  font-size: 13px;
+  flex: none;
+}
+.pgCommands p {
+  padding: 0 14px 10px;
+  color: #516a80;
+  font-size: 13px;
+}
+.pgCommands p.pgTemplate {
+  color: #97500e;
+}
+.pgCommands pre {
+  color: #eaf8ff;
+  background: #122e47;
+  overflow: auto;
+  font:
+    14px/1.72 Consolas,
+    monospace;
+  padding: 14px;
+  margin: 0;
+  white-space: pre;
+}
+.pgAsk,
+.pgWarn {
+  padding: 10px 14px;
+  border-radius: 9px;
+  background: #e0f3f0;
+  margin-top: 12px;
+}
+.pgWarn {
+  background: #fff2d9;
+}
+.pgWaiting {
+  color: var(--teal);
+  margin-top: 18px;
+}
+.pgCompose {
+  padding: 14px 18px max(14px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  overflow-y: auto;
+  max-height: 60dvh;
+}
+.pgInput {
+  border-radius: 12px;
+  border: 1px solid #afc3d6;
+  background: white;
+  padding: 7px;
+}
+.pgInput:focus-within {
+  border-color: #008a7e;
+  box-shadow: 0 0 0 2px #068b7917;
+}
+.projectGuide .pgInput textarea,
+.projectGuide .pgInput textarea:focus {
+  width: 100%;
+  min-height: 50px;
+  height: 72px;
+  max-height: 160px;
+  display: block;
+  box-shadow: none;
+  resize: vertical;
+  padding: 5px 7px;
+  font-size: 15px;
+  border: 0;
+  outline: none;
+}
+.pgInput .pgSend {
+  background: #007e75;
+  color: white;
+  padding: 8px 16px;
+  margin-left: auto;
+}
+.projectGuide .pgSend:not(:disabled):hover {
+  background: #00635b;
+}
+.pgCompose > small {
+  display: block;
+  margin-top: 7px;
+}
+.pgAttach,
+.pgPictures {
+  padding-bottom: 10px;
+  font-size: 13px;
+}
+.pgAttach img,
+.pgPictures img {
+  width: 70px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+}
+.pgAttach label {
+  cursor: pointer;
+  flex: 1;
+}
+.pgPictures {
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.pgError {
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  width: 100%;
+  font-size: 13px;
+  background: #edf8f6;
+}
+.pgError {
+  color: #8a370a;
+  background: #fff1e0;
+}
+@media (max-width: 540px) {
+  .pgHead {
+    padding: 12px;
+    gap: 7px;
+  }
+  .pgHead > span {
+    height: 32px;
+    width: 32px;
+  }
+  .pgHead h2 {
+    font-size: 16px;
+  }
+  .pgContext,
+  .pgLog {
+    padding: 12px 14px;
+  }
+  .pgCompose {
+    padding: 10px 12px max(10px, env(safe-area-inset-bottom));
+  }
+  .pgStart {
+    margin-top: 12px;
+  }
+  .pgInput small,
+  .pgHead .pgReset svg {
+    display: none;
+  }
+  .pgStart button {
+    padding-block: 10px;
+  }
+  .pgStart p {
+    font-size: 14px;
+  }
+}
+@media print {
+  .pgLaunch,
+  .projectGuide {
+    display: none !important;
+  }
+}
+.pktLocator .pgDeviceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: auto;
+  background: #e3f4f1;
+  border-radius: 6px;
+  padding: 4px 8px;
+}
+
+/* The latest answer and the earlier turns share one scroll surface. */
+.projectGuide [hidden] {
+  display: none !important;
+}
+.projectGuide .pgLog {
+  min-width: 0;
+  overflow-anchor: none;
+  background: #fff;
+}
+.projectGuide .pgBrowse {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 13px;
+  background: #edf7f4;
+  padding: 4px 8px;
+  gap: 5px;
+}
+.projectGuide .pgBrowse svg {
+  width: 16px;
+  height: 16px;
+}
+.projectGuide .pgBrowse[aria-expanded="true"] {
+  background: #d7f1ec;
+}
+.projectGuide .pgBrowse + .pgReset {
+  margin-left: 0;
+}
+.pgHistoryTitle {
+  color: #4d677f;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.pgTurn summary {
+  cursor: pointer;
+}
+.projectGuide .pgOriginal {
+  display: block;
+  color: #123d47;
+  border: 1px solid #c8e6df;
+  background: #f0faf7;
+  width: 100%;
+  padding: 9px 12px;
+  margin: 0 0 12px;
+  border-radius: 10px;
+  text-align: left;
+  font-weight: 400;
+}
+.projectGuide .pgTurnMeta {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #00685e;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.pgTurnMeta > b,
+.pgTurnMeta .pgFold {
+  flex: none;
+}
+.pgTurnMeta .pgFold {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.pgTurnMeta svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+.pgOriginal[aria-expanded="true"] .pgFold svg {
+  transform: rotate(180deg);
+}
+.projectGuide .pgOriginal .pgQuestion {
+  display: block;
+  font-weight: 550;
+  white-space: pre-wrap;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
+.projectGuide .pgOriginal[aria-expanded="false"] .pgQuestion,
+.projectGuide .pgPending .pgQuestion {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.projectGuide .pgPast .pgOriginal[aria-expanded="false"] {
+  background: #f6f9fc;
+  border-color: #dfebf2;
+  color: #264460;
+  margin-bottom: 8px;
+}
+.projectGuide .pgPast .pgOriginal[aria-expanded="false"] .pgQuestion {
+  -webkit-line-clamp: 1;
+}
+.projectGuide .pgOriginal[aria-expanded="false"] .pgTurnMeta span:nth-child(2) {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.projectGuide .pgOriginal:hover:not(:disabled):is(button) {
+  background: #e6f5f3;
+  border-color: #8ac8bb;
+}
+.pgPast .pgBody {
+  margin-bottom: 18px;
+}
+.pgBody {
+  display: flow-root;
+  min-width: 0;
+}
+.pgTurn .pgLead {
+  margin: 0 0 8px;
+}
+.pgLead {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 2px 0 6px;
+}
+.pgLead svg {
+  flex: none;
+  color: #00786c;
+  margin-top: 3px;
+}
+.projectGuide .pgTurn .pgAnswer {
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 700;
+  color: #102d43;
+  margin: 0;
+}
+.projectGuide .pgTurn p.pgNext {
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 4px 0 8px;
+  color: #294963;
+}
+.pgNotice {
+  font-size: 13px;
+  color: #814811;
+  background: #fff3dc;
+  border-left: 3px solid #dd9833;
+  padding: 6px 9px;
+  margin: 7px 0;
+}
+.pgDevices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+}
+.projectGuide .pgDevices button {
+  font-size: 13px;
+  min-height: 30px;
+  padding: 4px 8px;
+  border: 1px solid #d4dfe4;
+  color: #395369;
+  background: white;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.projectGuide .pgDevices button[aria-pressed="true"] {
+  color: #005c53;
+  background: #ddf6ef;
+  border-color: #60b9ad;
+  font-weight: 650;
+}
+.pgTurn .pgCommands {
+  border-radius: 9px;
+  margin-top: 8px;
+  background: white;
+}
+.pgTurn .pgCommands > div {
+  padding: 5px 8px 2px 12px;
+  color: #163951;
+}
+.projectGuide .pgCommands button {
+  font-size: 13px;
+  min-height: 30px;
+  padding: 4px 8px;
+  gap: 4px;
+  color: #00655c;
+  background: #e2f5ef;
+}
+.projectGuide .pgCommands button:hover:not(:disabled) {
+  background: #c6ece2;
+}
+.pgCommands button svg {
+  width: 15px;
+  height: 15px;
+}
+.projectGuide .pgCommands .pgMode {
+  display: block;
+  margin: 0;
+  padding: 0 12px 6px;
+}
+.projectGuide .pgCommands p {
+  padding: 0 12px 8px;
+  font-size: 13px;
+}
+.projectGuide .pgCommands p.pgBefore {
+  margin: 0;
+  color: #764607;
+  line-height: 1.5;
+}
+.projectGuide .pgCommands p.pgObserve {
+  background: #eff7f6;
+  color: #205b56;
+  padding: 7px 12px;
+  margin: 0;
+}
+.projectGuide .pgMore .pgPasteHelp {
+  color: #516a80;
+  font-size: 13px;
+  margin-top: 8px;
+}
+.pgTurn .pgChecks summary {
+  font-weight: 600;
+  color: #006b63;
+}
+.projectGuide .pgTurn .pgCommands pre {
+  max-height: clamp(148px, 27dvh, 340px);
+  font-size: 13px;
+  line-height: 1.64;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 10px 12px;
+  text-align: left;
+}
+.projectGuide .pgCommands code {
+  font: inherit;
+  white-space: inherit;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+.pgReadLine {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.pgReadLine + .pgReadLine {
+  margin-top: 6px;
+}
+.projectGuide .pgCommands .pgReadLine button {
+  background: #284762;
+  color: #eaf8ff;
+}
+.projectGuide .pgCommands .pgReadLine button:hover:not(:disabled) {
+  background: #345b7e;
+}
+.pgTurn .pgJump {
+  margin: 10px 0 4px;
+}
+.projectGuide .pgJump .pgLocate {
+  margin: 0;
+  width: auto;
+  align-items: center;
+}
+.projectGuide .pgJump .pgLocate svg {
+  margin: 0;
+}
+.pgTurn .pgMore {
+  padding-top: 9px;
+  border-top: 1px solid #cddce2;
+  margin: 10px 0;
+}
+.pgMore summary {
+  font-size: 13px;
+  font-weight: 600;
+  color: #006b63;
+  line-height: 1.9;
+}
+.pgMore > small {
+  display: block;
+  margin-top: 10px;
+}
+.pgReason {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  margin: 7px 0;
+}
+.pgTurn .pgMore h4 {
+  font-size: 14px;
+  color: #203c55;
+}
+.projectGuide.pgDock .pgContext {
+  max-height: 56px;
+  padding-block: 6px;
+}
+.projectGuide.pgDock .pgCompose {
+  padding-block: 8px;
+}
+.projectGuide.pgDock .pgInput textarea {
+  height: 42px;
+  min-height: 42px;
+  font-size: 14px;
+}
+.projectGuide.pgDock .pgHead {
+  padding-block: 6px;
+}
+.pgDock .pgCompose > small {
+  line-height: 1.45;
+  margin-top: 4px;
+}
+@media (max-height: 780px), (max-width: 540px) {
+  .projectGuide.pgDock .pgHead small {
+    display: none;
+  }
+  .pgTurn .pgOriginal {
+    margin-bottom: 5px;
+  }
+  .projectGuide .pgTurn .pgAnswer {
+    font-size: 15px;
+  }
+  .pgDock .pgLog {
+    padding-block: 6px;
+  }
+}
+
+/* Keep the question, primary action, and response together in short windows. */
+.pgStart {
+  margin: clamp(4px, 2dvh, 18px) auto;
+  max-width: 460px;
+}
+.pgStart p {
+  margin-bottom: 12px;
+}
+.pgTopics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.pgTopics button {
+  min-width: 0;
+  margin: 0;
+  padding: 11px;
+  gap: 6px;
+  text-align: left;
+}
+.pgTopics svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.pgStart small {
+  margin-top: 12px;
+}
+.pgTopics button:only-child,
+.pgTopics button:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+.pgDock .pgTopics {
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 8px;
+  gap: 5px;
+}
+.pgDock .pgTopics button {
+  min-height: 36px;
+  padding: 7px 9px;
+}
+.pgDock .pgOptions {
+  padding: 4px 10px;
+}
+.pgDock label.pgContext {
+  cursor: pointer;
+}
+.pgDock .pgInput textarea,
+.pgDock .pgInput textarea:focus {
+  padding: 2px 4px;
+  line-height: 1.4;
+}
+.pgFrame .pgInput > div {
+  flex-wrap: wrap;
+}
+.pgInput .pgSetup {
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+.pgHead > div,
+.pgCommands > div b {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 500px) {
+  .pgTopics {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .pgStart {
+    margin: 0 auto;
+  }
+  .pgTopics button {
+    padding: 9px;
+  }
+  .pgStart p {
+    line-height: 1.45;
+  }
+  .pgHead {
+    padding: 8px 10px;
+  }
+  .projectGuide .pgInput textarea,
+  .projectGuide .pgInput textarea:focus {
+    font-size: 16px;
+  }
+  .projectGuide .pgHead > button,
+  .projectGuide .pgInput button {
+    min-height: 40px;
+    min-width: 36px;
+  }
+}
+@media (max-height: 540px) {
+  .projectGuide .pgHead,
+  .projectGuide .pgOptions,
+  .projectGuide .pgContext,
+  .projectGuide .pgCompose {
+    padding-block: 3px;
+  }
+  .projectGuide .pgHead > span {
+    display: none;
+  }
+  .pgHead h2 {
+    font-size: 15px;
+  }
+  .projectGuide .pgInput textarea {
+    min-height: 38px;
+    height: 38px;
+  }
+  .projectGuide .pgFrame {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .pgFrame .pgCompose {
+    flex: none;
+    max-height: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .pgFrame .pgInput > div {
+    gap: 2px;
+  }
+  .projectGuide .pgInput .pgSend,
+  .projectGuide .pgInput button {
+    gap: 4px;
+    padding: 4px 6px;
+  }
+  .pgFrame .pgInput svg {
+    width: 17px;
+  }
+}
+@media (max-height: 710px) and (max-width: 900px) {
+  .tw .pgDock .pgHead {
+    padding-block: 0;
+  }
+  .tw .pgDock .pgContext,
+  .tw .pgDock .pgOptions {
+    padding-block: 2px;
+  }
+  .tw .pgDock .pgCompose {
+    padding: 5px;
+    max-height: 65%;
+  }
+  .tw .pgDock .pgInput {
+    padding: 3px;
+  }
+  .tw .pgDock .pgInput textarea,
+  .tw .pgDock .pgInput textarea:focus {
+    min-height: 36px;
+    height: 36px;
+  }
+  .tw .pgDock .pgLog {
+    min-height: 92px;
+  }
+}
+
+.projectGuide .pgTurn p.pgExplanation {
+  line-height: 1.7;
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.pgEvidenceSource {
+  display: block;
+  margin: 8px 0;
+  color: var(--muted, #52667b);
+}
+
+/* Size to the dock itself: on laptops the available height is much less
+   than the browser viewport, especially below the topology toolbar. */
+.pgFrame {
+  container: guide / size;
+  position: relative;
+  min-width: 0;
+}
+.tw .twAssistant:has(.pgDock) {
+  min-height: min(206px, 100dvh);
+}
+.projectGuide .pgFrame .pgHistory,
+.projectGuide .pgFrame .pgActive {
+  min-width: 0;
+}
+@container guide (max-width: 455px) {
+  .projectGuide .pgFrame .pgHead {
+    gap: 5px;
+    padding: 6px 9px;
+  }
+  .projectGuide .pgFrame .pgHead h2 {
+    font-size: 15px;
+  }
+  .projectGuide .pgFrame .pgHead > span,
+  .projectGuide .pgFrame .pgHead .pgReset svg {
+    display: none;
+  }
+  .projectGuide .pgFrame .pgHead button {
+    padding: 4px;
+    gap: 3px;
+  }
+  .projectGuide .pgFrame .pgLog {
+    padding: 10px 12px;
+  }
+  .projectGuide .pgFrame .pgInput small {
+    display: none;
+  }
+  .projectGuide .pgFrame .pgOptions {
+    padding: 5px 10px;
+  }
+}
+@container guide (max-width: 343px) {
+  .projectGuide .pgFrame .pgHead .pgBrowse svg,
+  .projectGuide .pgFrame .pgHead small {
+    display: none;
+  }
+  .projectGuide .pgFrame .pgHead h2 {
+    font-size: 14px;
+  }
+  .projectGuide .pgFrame .pgHead button {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  .projectGuide .pgFrame .pgInput button {
+    font-size: 13px;
+  }
+}
+@container guide (max-height: 590px) {
+  .projectGuide .pgFrame .pgLog {
+    padding: 8px 10px;
+    min-height: 100px;
+  }
+  .projectGuide .pgFrame .pgHead small,
+  .projectGuide .pgFrame .pgHead > span {
+    display: none;
+  }
+  .projectGuide .pgFrame .pgHead {
+    padding: 1px 8px;
+  }
+  .projectGuide .pgFrame .pgOptions {
+    padding: 3px 10px;
+  }
+  .projectGuide .pgFrame .pgContext {
+    padding: 4px 10px;
+    overflow-wrap: anywhere;
+  }
+  .projectGuide .pgFrame .pgCompose {
+    padding: 5px 8px;
+    max-height: 47%;
+    overflow-y: auto;
+    flex-shrink: 1;
+  }
+  .projectGuide .pgFrame .pgCompose > small {
+    line-height: 1.3;
+    margin-top: 3px;
+  }
+  .projectGuide .pgFrame .pgInput {
+    padding: 4px;
+  }
+  .projectGuide .pgFrame .pgInput textarea {
+    padding: 3px;
+    min-height: 36px;
+    height: 40px;
+  }
+  .projectGuide .pgFrame .pgOriginal {
+    padding: 6px 9px;
+    margin-bottom: 9px;
+  }
+}
+@container guide (max-height: 435px) {
+  .projectGuide .pgFrame .pgHead button,
+  .projectGuide .pgFrame .pgInput button {
+    min-height: 30px;
+    padding-block: 2px;
+  }
+  .projectGuide .pgFrame .pgOptions select {
+    min-height: 26px;
+  }
+  .projectGuide .pgFrame .pgContext,
+  .projectGuide .pgFrame .pgOptions {
+    padding-block: 1px;
+  }
+  .projectGuide .pgFrame .pgInput textarea {
+    min-height: 30px;
+    height: 30px;
+  }
+  .projectGuide .pgFrame .pgCompose > small {
+    font-size: 11px;
+  }
+  .projectGuide .pgFrame .pgCompose {
+    padding: 4px 6px;
+  }
+  .projectGuide .pgFrame .pgLog {
+    min-height: 85px;
+  }
+}
+
+@container guide (max-height: 335px) {
+  .projectGuide .pgFrame .pgInput {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .projectGuide .pgFrame .pgInput > div {
+    flex-wrap: nowrap;
+    flex: none;
+  }
+  .projectGuide .pgFrame .pgInput > div > button {
+    padding: 4px;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  .projectGuide .pgFrame .pgInput small {
+    display: none;
+  }
+  .projectGuide .pgFrame .pgInput textarea {
+    flex: 1;
+    min-width: 0;
+    resize: none;
+    height: 38px;
+  }
+}
+@container guide (max-height: 335px) and (max-width: 430px) {
+  .projectGuide .pgFrame .pgInput > div > button:not(.pgSend) {
+    font-size: 0;
+    gap: 0;
+  }
+}
+
+/* On a short landscape phone share one row for source and guidance mode. */
+@container guide (max-height: 275px) and (min-width: 435px) {
+  .projectGuide .pgFrame .pgHead {
+    position: relative;
+  }
+  .projectGuide .pgFrame .pgContext {
+    padding-right: 230px;
+    min-height: 33px;
+    max-height: 33px;
+    overflow: auto;
+  }
+  .projectGuide .pgFrame .pgOptions {
+    position: absolute;
+    top: 33px;
+    right: 0;
+    height: 32px;
+    width: 222px;
+  }
+  .projectGuide .pgFrame .pgLog {
+    min-height: 64px;
+    padding-block: 4px;
+  }
+  .projectGuide .pgFrame .pgOriginal {
+    padding: 2px 7px;
+    margin-bottom: 3px;
+  }
+  .projectGuide .pgFrame .pgOriginal:not([aria-expanded="true"]) {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .projectGuide .pgFrame .pgOriginal:not([aria-expanded="true"]) .pgTurnMeta {
+    max-width: 51%;
+    flex: none;
+  }
+  .projectGuide .pgFrame .pgOriginal:not([aria-expanded="true"]) .pgQuestion {
+    margin: 0;
+    min-width: 0;
+    flex: 1;
+    font-size: 13px;
+    -webkit-line-clamp: 1;
+  }
+  .projectGuide .pgFrame .pgInput textarea {
+    min-height: 29px;
+    height: 29px;
+  }
+  .projectGuide .pgFrame .pgCompose {
+    padding-block: 2px;
+  }
+}
+
+.designAnswer {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-left: 3px solid #087a6c;
+  border-radius: 0 6px 6px 0;
+  background: #087a6c0c;
+  font-size: 14px;
+  line-height: 1.62;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.designAnswer > div + div {
+  margin-top: 5px;
+}
+.designAnswer > small {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--muted, #536877);
+}
+
+/* Keep teaching actions in the current turn. Older messages stay compact. */
+.pgTools {
+  margin: 10px 0 6px;
+  font-size: 14px;
+}
+.pgTools .pgActions,
+.pgPreview {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pgTools .pgActions {
+  margin: 7px 0 5px;
+}
+.pgPreview {
+  min-width: 0;
+  padding: 4px 10px;
+  background: #edf8f6;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.projectGuide .pgTools .pgActions button,
+.projectGuide .pgPreview button {
+  padding: 6px 9px;
+  min-height: 32px;
+  font-size: 13px;
+  line-height: 1.25;
+  border-radius: 7px;
+  color: #03665c;
+  border: 1px solid #b0d4ce;
+  background: white;
+  font-weight: 600;
+}
+.projectGuide .pgTools .pgActions button:hover,
+.projectGuide .pgPreview button:hover {
+  background: #e1f4f0;
+}
+.projectGuide .pgTools .pgActions button.pgTeach {
+  background: #006d62;
+  color: white;
+  border-color: #006d62;
+}
+.projectGuide .pgTools .pgActions button.pgTeach:hover {
+  background: #00594f;
+}
+.pgTools > small,
+.pgWalk > span {
+  font-size: 12px;
+  color: #4f6779;
+  line-height: 1.45;
+}
+.pgTools .pgWalk,
+.pgTools .pgExample {
+  background: #edf8f6;
+  border-left: 3px solid #008178;
+  padding: 9px 12px;
+  margin: 6px 0;
+  border-radius: 0 9px 9px 0;
+  line-height: 1.65;
+}
+.pgTools .pgWalk b {
+  display: block;
+  margin: 4px 0;
+}
+.projectGuide .pgWalk p {
+  font-size: 14px;
+  margin: 6px 0;
+}
+.projectGuide .pgBody > .pgEvidenceSource {
+  display: block;
+  margin: 6px 0;
+}

@@ -46,6 +46,9 @@ class PracticeStore:
         self.busy = set()
         with self.db() as con:
             con.execute(
+                "CREATE TABLE IF NOT EXISTS project_book(id INTEGER PRIMARY KEY,body TEXT NOT NULL)"
+            )
+            con.execute(
                 "CREATE TABLE IF NOT EXISTS runs(id TEXT PRIMARY KEY,updated INTEGER,title TEXT,mode TEXT,progress TEXT,state TEXT,images TEXT)"
             )
             con.execute(
@@ -101,6 +104,12 @@ class PracticeStore:
         )
         fields = (s["updated"], label, s["mode"], progress, body, s["id"])
         with self.db() as c:
+            if s.get("project_id") and s["node"] in ("ready", "done"):
+                from . import project_book as pb
+
+                pb.local_write(
+                    c, lambda b: pb.run_event(pb.project(b, s["project_id"], False), s)
+                )
             if not c.execute(
                 "UPDATE runs SET updated=?,title=?,mode=?,progress=?,state=? WHERE id=?",
                 fields,
@@ -140,4 +149,7 @@ class PracticeStore:
 
     def remove(self, uid):
         with self.db() as c:
+            from . import project_book as pb
+
+            pb.local_write(c, lambda b: pb.discard(b, uid))
             c.execute("DELETE FROM runs WHERE id=?", (uid,))

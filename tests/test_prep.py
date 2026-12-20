@@ -304,6 +304,7 @@ def test_private_picture_and_small_draft(client, monkeypatch):
             provider="deepseek",
             mode="image",
             images=[img],
+            text="计划为 PC1 和 PC2 划分 VLAN。",
             assignment=task_id,
             scope=["5-3", "5-4"],
             limit=3,
@@ -371,7 +372,7 @@ def test_scope_guard_and_memory_bound(client, monkeypatch):
             return json.dumps(
                 dict(reply="怎样验证？", takeaway=m["message"][:90], issue="端口归属")
             ), {}
-        if module(system) == "ask":
+        if module(system) == "ask" and "请修正上次" not in system:
             return json.dumps(
                 dict(question="你准备如何配置 OSPF？", ref=1, hint="请解释")
             ), {"tokens": 1, "model": "mock"}
@@ -432,7 +433,11 @@ def test_illustrations_only_in_reference():
         original = syllabus.context_card(key)
         assert "worked" not in original and original["source"]
         answer = syllabus.answer(key)
-        assert answer["question"] == original["question"]
+        assert (
+            "question" not in original
+            and "followup" not in original
+            and answer["question"] == card["question"]
+        )
         assert len(answer["worked"]) >= 40
 
 
@@ -483,7 +488,8 @@ def test_report_cards_stay_in_scope_and_keep_example_out_of_prompts():
         )
         asked = syllabus.local_question(state, payload)
         assert (
-            c["question"] in syllabus.check_question(state, payload, asked)["question"]
+            syllabus.STARTERS[k]["question"]
+            != syllabus.check_question(state, payload, asked)["question"]
         )
         coach.transition(state, "ask", asked)
         practice.apply_action(
@@ -506,7 +512,8 @@ def test_report_cards_stay_in_scope_and_keep_example_out_of_prompts():
         meta = coach.next_question(state)
         assert (
             meta["follow"]
-            and c["followup"] in syllabus.local_question(state, meta)["question"]
+            and syllabus.STARTERS[k]["choice"]
+            != syllabus.local_question(state, meta)["question"]
         )
         assert state["turns"][0]["reference"]["pitfall"] == c["pitfall"]
     project = dict(title="无线", brief="网关冗余 HSRP 主备切换 虚拟网关", facts=[])
@@ -545,8 +552,15 @@ def test_report_lesson_matches_both_apps(client, tmp_path):
             json=dict(turn=1, kind="answer", text="不知道"),
         )
         nxt = req(cl, "POST", path + "/continue", json={})
+        assert nxt["turns"][0]["deferred"] and "reference" not in nxt["turns"][0]
+        assert nxt["turns"][1]["question"] != syllabus.STARTERS["R8b"]["choice"]
+        nxt = req(cl, "POST", path + "/action", json=dict(turn=2, kind="reveal"))
+        assert nxt["turns"][1]["seen_example"]
         assert nxt["turns"][0]["reference"]["worked"] == syllabus.CARDS["R8b"]["worked"]
-        assert nxt["turns"][0]["reference"]["followup"] in nxt["turns"][1]["question"]
+        assert (
+            nxt["turns"][0]["reference"]["example"]
+            == syllabus.CARDS["R8b"]["principle"]
+        )
         pairs.append(nxt["turns"])
     assert pairs[0] == pairs[1]
 

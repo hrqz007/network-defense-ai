@@ -4,7 +4,7 @@ import json
 
 import pytest
 from fastapi import HTTPException
-from app import coach, providers, questioning
+from app import coach, providers, questioning, scaffold
 from studio_fixtures import fake, module
 from test_practice import local, request, set_key, create, pic
 
@@ -35,17 +35,18 @@ def valid_state():
 @pytest.mark.parametrize("ref", [2, "2", "材料 2", [2], None, 0])
 def test_presentation_fixes_do_not_change_the_evidence(ref):
     s = valid_state()
+    s["directions"] = [dict(ref=2, lesson="1-1", anchor="访客", focus="终端接入")]
     raw = json.dumps(
         dict(
             ref=ref,
-            question="阅览区有哪些终端。",
+            question="为阅览区访客提供终端接入有什么用。",
             hint=None,
             change=None,
             role="untrusted",
         )
     )
     q = coach.validate_answer("ask", "\x60\x60\x60json\n" + raw + "\n\x60\x60\x60", s)
-    assert q["ref"] == 2 and q["question"] == "阅览区有哪些终端？"
+    assert q["ref"] == 2 and q["question"] == "为阅览区访客提供终端接入有什么用？"
     assert q["hint"] and q["change"] == "" and "role" not in q
 
 
@@ -69,7 +70,7 @@ def test_cannot_guess_an_unidentified_or_invalid_citation(ref):
         ('{"ref":1}', "题干"),
     ],
 )
-def test_unusable_question_progresses_with_no_extra_request(
+def test_unusable_question_one_repair_then_valid_grounded_response(
     tmp_path, monkeypatch, raw, why
 ):
     c = local(tmp_path)
@@ -89,14 +90,14 @@ def test_unusable_question_progresses_with_no_extra_request(
     route = "runs/" + create(c)
     r = request(c, route + "/continue")
     assert r["node"] == "ready" and len(r["turns"]) == 1
-    assert r["turns"][0]["source"] == "outline" and r["turns"][0]["ref"] == 1
-    assert why in r["calls"][-1]["validation"] and "BROKEN_PRIVATE" not in str(r)
+    assert "source" not in r["turns"][0] and r["turns"][0]["ref"] == 1
+    assert why in r["calls"][-2]["validation"] and "BROKEN_PRIVATE" not in str(r)
     assert "ref" not in r["project"]["facts"][0]
-    assert steps == ["generate", "diagnose", "ask"]
+    assert steps == ["generate", "diagnose", "ask", "ask"]
     assert request(c, route + "/continue") == r
     request(c, route + "/action", {"turn": 1, "kind": "answer", "text": "访问网关。"})
     r = request(c, route + "/continue")
-    assert steps == ["generate", "diagnose", "ask", "evaluate", "ask"]
+    assert steps == ["generate", "diagnose", "ask", "ask", "evaluate", "ask"]
     assert r["node"] == "ready" and len(r["turns"]) == 2
     assert "source" not in r["turns"][1] and r["turns"][1]["follow"]
 
@@ -177,19 +178,22 @@ def test_other_steps_have_specific_redacted_repair_reason(tmp_path, monkeypatch)
 
 def test_topic_and_repeat_control():
     s = valid_state()
-    first = questioning.outline_question(s, coach.next_question(s))
+    first = scaffold.local(s, coach.next_question(s))
     assert (
         first["ref"] == 1
-        and "借阅区" in first["question"]
-        and "VLAN" in first["question"]
+        and "查阅" in first["question"]
+        and "VLAN" not in first["question"]
     )
     coach.transition(s, "ask", first)
     with pytest.raises(questioning.QuestionError, match="重复"):
         coach.validate_answer("ask", json.dumps(first), s)
     s["turns"][-1]["review"] = dict(action="追问", gap="没有说明访客权限")
-    follow = questioning.outline_question(s, coach.next_question(s))
-    assert follow["ref"] == 1 and "访客权限" in follow["question"]
+    follow = scaffold.local(s, coach.next_question(s))
+    assert (
+        follow["ref"] == 1
+        and follow["question"].endswith("？")
+        and follow["question"] != first["question"]
+    )
     s["turns"] = []
     s["project"]["facts"] = []
-    q = questioning.outline_question(s, coach.next_question(s))
-    assert q["ref"] == 0 and q["question"].count("？") == 1
+    assert not scaffold.candidates(s)

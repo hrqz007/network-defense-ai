@@ -74,7 +74,18 @@ function Plot({ a }) {
       chart.dispose();
     };
   }, [a]);
-  return <div ref={ref} style={{ height: 300 }} />;
+  return (
+    <div
+      ref={ref}
+      role="img"
+      aria-label={
+        "AI 与教师评分差异散点图，共 " +
+        a.pairs.filter((v) => v.有效配对).length +
+        " 组有效配对，横轴为两者均值，纵轴为 AI 减教师。"
+      }
+      style={{ height: 300 }}
+    />
+  );
 }
 function Bars({ obj, title }: any) {
   const max = Math.max(1, ...(Object.values(obj) as number[]));

@@ -22,7 +22,6 @@
   margin: 0 0 14px;
   white-space: pre-wrap;
 }
-.prep .freePrep,
 .prep .actionsPrep,
 .prepForm .actionsPrep,
 .practiceBranch,
@@ -32,13 +31,6 @@
   align-items: center;
   gap: 12px;
 }
-.prep .freePrep {
-  background: #eef9f7;
-  border-color: #cce6df;
-  justify-content: space-between;
-  flex-wrap: wrap;
-}
-.freePrep p,
 .taskPrep small,
 .prepGrid small,
 .prepForm small {
@@ -336,5 +328,145 @@
   }
   .prepGrid .writing > h2 {
     font-size: 22px;
+  }
+}
+
+.prepFilters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(140px, 200px);
+  gap: 10px;
+  margin: 12px 0;
+}
+.prepFilters input,
+.prepFilters select {
+  min-width: 0;
+  width: 100%;
+}
+#prep-tasks,
+#prep-history {
+  scroll-margin-top: 76px;
+}
+.prep small.prepIssue,
+.prepFeedback {
+  display: block;
+  background: #fff4df;
+  color: #81460c;
+  border-left: 3px solid #c67520;
+  padding: 10px 14px;
+  border-radius: 5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.prepFeedback p {
+  color: inherit;
+  margin: 4px 0;
+}
+.qlist > button > span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 540px) {
+  .prepFilters {
+    grid-template-columns: 1fr;
+  }
+}
+
+.prepDiscuss > summary {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 0;
+  cursor: pointer;
+}
+.prepDiscuss + hr {
+  margin: 10px 0;
+}
+
+.prep .actionsPrep.courseActions {
+  margin: 0;
+}
+.prep .writing .compactNumber {
+  display: none;
+}
+.prep .taskPrep > span:first-child {
+  min-width: 0;
+}
+.prep .taskPrep > span:nth-child(2) {
+  flex-shrink: 0;
+}
+.prep .prepForm .field {
+  margin: 0;
+}
+.prep .prepForm .syllabus {
+  margin: 0;
+}
+.prep .prepForm .courseActions {
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .prep .prepGrid .writing:has(.compactNumber) {
+    grid-row: 1;
+  }
+  .prep .writing .wideNumber {
+    display: none;
+  }
+  .prep .writing .compactNumber {
+    display: block;
+  }
+  .prep .actionsPrep.courseActions {
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .prep .actionsPrep.courseActions .btn {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+  .prep .writing .actionsPrep.courseActions .btn.primary {
+    flex-grow: 1;
+  }
+  .prep .writing .actionsPrep.courseActions .btn:last-child:not(:disabled) {
+    flex-grow: 1;
+  }
+  .prep .proofList {
+    max-height: 34dvh;
+  }
+  .prep.prep-audit,
+  .prep.prep-practice {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+  }
+  .prep:is(.prep-audit, .prep-practice) > :not(.heading, .btn) {
+    grid-column: 1/-1;
+    min-width: 0;
+  }
+  .prep:is(.prep-audit, .prep-practice) > .heading {
+    justify-content: flex-end;
+    margin: 0;
+    gap: 8px;
+  }
+  .prep:is(.prep-audit, .prep-practice) > .heading .muted {
+    display: none;
+  }
+  .prep:is(.prep-audit, .prep-practice) > .heading h1 {
+    font-size: 18px;
+  }
+}
+@media (max-width: 540px) {
+  .prep:is(.prep-audit, .prep-practice) > .heading {
+    display: contents;
+  }
+  .prep:is(.prep-audit, .prep-practice) > .heading > .row {
+    grid-column: 1/-1;
+  }
+  .prep:is(.prep-audit, .prep-practice) > .heading h1 {
+    font-size: 19px;
+  }
+  .prep .qedit select {
+    width: 54%;
   }
 }

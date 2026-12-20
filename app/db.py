@@ -346,6 +346,16 @@ class PersonalRun(Base):
     __mapper_args__ = {"version_id_col": revision}
 
 
+class ProjectBook(Base):
+    __tablename__ = "project_books"
+    student = Column(
+        String(40), ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    content = Column(JSON, nullable=False)
+    revision = Column(Integer, nullable=False, default=1)
+    __mapper_args__ = {"version_id_col": revision}
+
+
 class PrivateThread(Base):
     __tablename__ = "prep_dialogues"
     id = key()

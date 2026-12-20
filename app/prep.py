@@ -1,23 +1,34 @@
 """Course pre-defense. Private sessions never appear in the teacher's task queries."""
 
-from typing import Literal
 import base64
 import os
-from sqlalchemy.orm.attributes import flag_modified
+from typing import Literal
 
 from fastapi import APIRouter, Form, HTTPException, Request, Response, UploadFile
-from sqlalchemy import func, select
 from fastapi.responses import FileResponse
 from pydantic import Field, SecretStr
+from sqlalchemy import func, select
 from sqlalchemy.orm import defer
+from sqlalchemy.orm.attributes import flag_modified
 
-from . import coach, practice, providers, syllabus, tutor
+from . import (
+    coach,
+    design_plan,
+    diagram,
+    practice,
+    project_guide,
+    providers,
+    syllabus,
+    tutor,
+)
+from . import engineering_review as er
+from . import project_book as pb
 from .access import AUTH, DB, Input, check_account, exclusive, group, role
+from .ai import slots
+from .catalog import RUBRIC
 from .db import (
-    FILES,
     DEMO,
-    digest,
-    PrivateThread,
+    FILES,
     Asset,
     Course,
     Group,
@@ -25,18 +36,19 @@ from .db import (
     PersonalRun,
     PrepTask,
     PrepWork,
+    PrivateThread,
+    ProjectBook,
     add,
     audit,
     check,
     data,
+    digest,
     get,
     now,
     require,
 )
-from .ai import slots
-from .catalog import RUBRIC
+from .parse import index_files, readfile, save_file
 from .rehearsal import guides
-from .parse import index_files, save_file, readfile
 
 router = APIRouter(prefix="/api/prep")
 
@@ -97,7 +109,7 @@ def profile(x):
         x.provider in allowed and service["url"].startswith("https://"),
         "当前服务商未开放",
     )
-    return dict(provider=x.provider, workspace=x.workspace, key=raw)
+    return {"provider": x.provider, "workspace": x.workspace, "key": raw}
 
 
 def get_task(s, u, id, write=False):
@@ -168,25 +180,26 @@ def desk(u=AUTH, s=DB):
             for r in s.query(PersonalRun)
             .options(defer(PersonalRun.content), defer(PersonalRun.pictures))
             .filter_by(student=u.id)
+            .filter(PersonalRun.stage != "engineering")
             .order_by(PersonalRun.updated.desc(), PersonalRun.id.desc())
         ]
-    return dict(
-        tasks=[
+    return {
+        "tasks": [
             data(
                 a,
                 "id group_id name mode instructions scope curriculum rounds active created",
             )
             for a in tasks
         ],
-        works=[dict(r._mapping) for r in rows],
-        runs=runs,
-        curriculum=syllabus.public(),
-        presets=providers.PRESETS,
-        rubric=RUBRIC,
-        nodes=coach.NODES,
-        guides=guides(),
-        modes=coach.MODE,
-    )
+        "works": [dict(r._mapping) for r in rows],
+        "runs": runs,
+        "curriculum": syllabus.public(),
+        "presets": providers.PRESETS,
+        "rubric": RUBRIC,
+        "nodes": coach.NODES,
+        "guides": guides(),
+        "modes": coach.MODE,
+    }
 
 
 @router.post("/tasks")
@@ -247,7 +260,7 @@ def upload(
             assignment=i,
             student=u.id,
             status="waiting",
-            material=dict(note=note.strip(), files=originals, blocks=blocks),
+            material={"note": note.strip(), "files": originals, "blocks": blocks},
         )
         return save(s, u, w, "提交预答辩作品")
 
@@ -300,7 +313,7 @@ def questions(i: str, x: Questions, u=AUTH, s=DB):
 @router.post("/works/{i}/answers")
 def answers(i: str, x: Answers, u=AUTH, s=DB):
     role(u, "student")
-    w, t = get_work(s, u, i, True, x.revision)
+    w, _t = get_work(s, u, i, True, x.revision)
     check(w.status in ("answering", "returned"), "当前不在作答阶段。", 409)
     values = [a.strip() for a in x.answers]
     require(
@@ -320,7 +333,7 @@ def answers(i: str, x: Answers, u=AUTH, s=DB):
 @router.post("/works/{i}/review")
 def review(i: str, x: Review, u=AUTH, s=DB):
     role(u, "teacher")
-    w, t = get_work(s, u, i, True, x.revision)
+    w, _t = get_work(s, u, i, True, x.revision)
     check(w.status == "submitted", "学生尚未提交新回答。", 409)
     require(
         len(x.comments) == len(w.questions) and all(len(c) <= 1600 for c in x.comments),
@@ -328,13 +341,13 @@ def review(i: str, x: Review, u=AUTH, s=DB):
     )
     w.journal = [
         *w.journal,
-        dict(
-            comments=x.comments,
-            summary=x.summary,
-            answers=w.answers,
-            revise=x.revise,
-            at=now(),
-        ),
+        {
+            "comments": x.comments,
+            "summary": x.summary,
+            "answers": w.answers,
+            "revise": x.revise,
+            "at": now(),
+        },
     ]
     w.status = "returned" if x.revise else "reviewed"
     return save(s, u, w, "退回补充" if x.revise else "发布预答辩点评")
@@ -420,20 +433,208 @@ async def discuss(i: str, idx: int, x: Talk, u=AUTH, s=DB):
     return tutor.view(updated)
 
 
+class AIReview(Provider):
+    request: er.RequestAI
+
+
+def audit_row(s, u, i):
+    check(u.role in ("teacher", "student"))
+    row = s.get(PersonalRun, i, options=[defer(PersonalRun.pictures, raiseload=True)])
+    check(
+        row and row.stage == "engineering" and row.student == u.id,
+        "没有这条点评记录",
+        404,
+    )
+    return row
+
+
+@router.get("/lesson-checks")
+def lesson_checks(u=AUTH):
+    check(u.role in ("teacher", "student"))
+    return {**er.lesson_review.catalog(), "commands": er.lessons.COMMANDS}
+
+
+class PersonalGuide(Provider, project_guide.Question):
+    pass
+
+
+def read_book(s, owner):
+    row = s.get(ProjectBook, owner)
+    return row.content if row else pb.blank()
+
+
+def write_book(s, owner, action):
+    import copy
+
+    row = s.get(ProjectBook, owner, populate_existing=True, with_for_update=True)
+    data = copy.deepcopy(row.content) if row else pb.blank()
+    action(data)
+    data["revision"] += 1
+    if row:
+        row.content = data
+    else:
+        s.add(ProjectBook(student=owner, content=data))
+    return data
+
+
+@router.get("/projects")
+def projects(u=AUTH, s=DB):
+    role(u, "student")
+    return read_book(s, u.id)
+
+
+@router.post("/projects")
+def project_update(x: pb.Change, u=AUTH, s=DB):
+    role(u, "student")
+    data = write_book(s, u.id, lambda b: pb.change(b, x))
+    s.commit()
+    return data
+
+
+@router.post("/guide")
+async def guide(x: PersonalGuide, u=AUTH, s=DB):
+    check(u.role in ("teacher", "student"))
+    key = profile(x)
+
+    def current():
+        s.refresh(u)
+        check_account(u)
+        s.commit()
+
+    with exclusive("prep-model-" + u.id):
+        p = None
+        if x.project_id:
+            role(u, "student")
+            p = pb.project(read_book(s, u.id), x.project_id)
+        request = pb.prepare_guide(p, x, x.provider)
+        if x.audit_id:
+            request._audit = audit_row(s, u, x.audit_id).content
+        s.commit()
+        async with slots:
+            result = await project_guide.ask(request, key, current)
+        if p and pb.fresh_guide(result, x, request):
+            write_book(
+                s,
+                u.id,
+                lambda b: pb.guide_event(
+                    pb.project(b, x.project_id, False), x, result, x.provider, p
+                ),
+            )
+            s.commit()
+        return result
+
+
+@router.get("/audits")
+def list_audits(u=AUTH, s=DB):
+    check(u.role in ("teacher", "student"))
+    return [
+        {
+            "id": v.id,
+            "created": v.updated,
+            "title": v.title_text,
+            "mode": v.content["mode"],
+            "levels": v.content["levels"],
+            "scene": v.content["scene"],
+            "model": (v.content.get("ai") or {}).get("model", ""),
+        }
+        for v in s.query(PersonalRun)
+        .options(defer(PersonalRun.pictures))
+        .filter_by(student=u.id, stage="engineering")
+        .order_by(PersonalRun.updated.desc(), PersonalRun.id.desc())
+        .yield_per(10)
+    ]
+
+
+@router.post("/audits/plan")
+def design_jobs(x: design_plan.PlanRequest, u=AUTH):
+    check(u.role in ("teacher", "student"))
+    return design_plan.plan(x)
+
+
+@router.post("/audits")
+def create_audit(x: er.Submission, u=AUTH, s=DB):
+    check(u.role in ("teacher", "student"))
+    previous = audit_row(s, u, x.previous).content if x.previous else None
+    if (
+        previous
+        and previous.get("project_id")
+        and x.project_id
+        and previous["project_id"] != x.project_id
+    ):
+        raise HTTPException(409, "请在原项目下复查，或新建一次独立检查。")
+    view = er.build(x, previous)
+    if x.project_id:
+        role(u, "student")
+        write_book(s, u.id, lambda b: pb.audit_event(pb.project(b, x.project_id), view))
+    row = PersonalRun(
+        id=view["id"],
+        stage="engineering",
+        student=u.id,
+        assignment=None,
+        pictures=[],
+        content=view,
+        title_text=view["title"],
+        updated=view["created"],
+        progress=0,
+    )
+    s.add(row)
+    s.commit()
+    return er.public(view)
+
+
+@router.get("/audits/{i}")
+def get_audit(i: str, u=AUTH, s=DB):
+    return er.public(audit_row(s, u, i).content)
+
+
+@router.delete("/audits/{i}")
+def delete_audit(i: str, u=AUTH, s=DB):
+    with exclusive("audit-" + i):
+        s.delete(audit_row(s, u, i))
+        if u.role == "student" and read_book(s, u.id)["projects"]:
+            write_book(s, u.id, lambda b: pb.discard(b, i))
+        s.commit()
+        return {"ok": True}
+
+
+@router.post("/audits/{i}/ai")
+async def audit_coach(i: str, x: AIReview, u=AUTH, s=DB):
+    with exclusive("audit-" + i), exclusive("prep-model-" + u.id):
+        row = audit_row(s, u, i)
+        key = profile(x)
+        view = row.content.copy()
+        s.commit()
+
+        async def invoke(system, user):
+            async with slots:
+                s.refresh(u)
+                check_account(u)
+                s.commit()
+                return await providers.complete(key, system, user)
+
+        result = await er.explain(view, x.request, invoke)
+        s.refresh(u)
+        check_account(u)
+        row.content = result
+        flag_modified(row, "content")
+        s.commit()
+        return er.public(result)
+
+
 class Begin(practice.New):
     assignment: str = Field(default="", max_length=40)
 
 
 @router.post("/material")
-def material(file: UploadFile, mode: str = Form(), u=AUTH):
-    role(u, "student")
-    return practice.read_material(file, mode)
+def material(file: UploadFile, mode: str = Form(), design: bool = Form(False), u=AUTH):
+    check(u.role in ("student", "teacher"))
+    return practice.read_material(file, mode, design)
 
 
 def private_run(s, u, i, write=False):
     role(u, "student")
     row = s.get(PersonalRun, i, options=[defer(PersonalRun.pictures, raiseload=True)])
-    check(row, "记录不存在", 404)
+    check(row and row.stage != "engineering", "记录不存在", 404)
     check(row.student == u.id)
     if row.assignment and write:
         get_task(s, u, row.assignment, True)
@@ -450,7 +651,7 @@ def full(s, row):
                 PersonalRun.id == row.id
             )
         )
-    return row.content | dict(image_count=count, images=image_urls(row.id, count))
+    return row.content | {"image_count": count, "images": image_urls(row.id, count)}
 
 
 def image_urls(run, count):
@@ -458,6 +659,12 @@ def image_urls(run, count):
 
 
 def store_run(s, row, state):
+    if state.get("project_id") and state["node"] in ("ready", "done"):
+        write_book(
+            s,
+            row.student,
+            lambda b: pb.run_event(pb.project(b, state["project_id"], False), state),
+        )
     row.updated = now()
     row.title_text = (
         state.get("project", {}).get("title")
@@ -495,7 +702,10 @@ def begin(x: Begin, u=AUTH, s=DB):
             require(DEMO, "指定范围任务请使用个人 AI 服务。")
     if x.online:
         providers.endpoint(x.provider)
-    state = practice.start_state(x, True)
+    source = audit_row(s, u, x.audit_id).content if x.audit_id else None
+    state = practice.start_state(x, True, source)
+    if not task and x.project_id:
+        pb.attach(pb.for_run(read_book(s, u.id), x, source), state)
     if task:
         state["assignment"] = task.instructions
         state["assignment_id"] = task.id
@@ -553,6 +763,8 @@ def delete_run(i: str, u=AUTH, s=DB):
     with exclusive("prep-run-" + i):
         row = private_run(s, u, i)
         s.delete(row)
+        if row.content.get("project_id"):
+            write_book(s, u.id, lambda b: pb.discard(b, i))
         s.commit()
     return {"ok": True}
 
@@ -597,7 +809,7 @@ async def advance(i: str, x: Provider, u=AUTH, s=DB):
 
         async def invoke(a, b, c):
             check(
-                len(state["calls"]) < state["limit"] * 6 + 10,
+                len(state["calls"]) < coach.call_limit(state),
                 "本次练习已达调用上限。",
                 409,
             )
@@ -613,7 +825,16 @@ async def advance(i: str, x: Provider, u=AUTH, s=DB):
                     )
                     check(c, "练习图片已删除", 404)
                 s.commit()
-                return await providers.complete(key, a, b, c)
+                return await diagram.complete(
+                    state,
+                    lambda system, user, pics: providers.complete(
+                        key, system, user, pics
+                    ),
+                    a,
+                    b,
+                    c,
+                    coach.COMMON,
+                )
 
         def checkpoint(v):
             recheck()
@@ -685,13 +906,13 @@ def submit(i: str, u=AUTH, s=DB):
             student=u.id,
             status="submitted",
             questions=[
-                dict(
-                    lesson=q["lesson"],
-                    text=(q.get("change", "") + " " + q["question"]).strip(),
-                )
+                {
+                    "lesson": q["lesson"],
+                    "text": (q.get("change", "") + " " + q["question"]).strip(),
+                }
                 for q in r["turns"]
             ],
             answers=[q["answer"] for q in r["turns"]],
-            material=dict(note=row.title_text, files=[], blocks=[]),
+            material={"note": row.title_text, "files": [], "blocks": []},
         )
         return save(s, u, w, "提交指定范围预答辩")

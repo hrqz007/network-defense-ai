@@ -1,0 +1,302 @@
+.studentApp .defenseAction {
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  background: #edf7f5;
+}
+
+.studentApp .defenseAction p {
+  margin: 0;
+}
+
+.studentApp .defenseAction b + p {
+  margin-top: 8px;
+}
+
+.studentApp .defenseAction .btn {
+  margin-top: 6px;
+}
+
+.studentApp .defenseExtend {
+  margin-block: 10px;
+}
+
+.studentApp .defenseExtend > summary,
+.studentApp .reviewGrid .crit summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.studentApp .reviewGrid .crit summary small {
+  float: right;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.studentApp .reviewGrid .crit > div {
+  margin: 8px 0;
+}
+
+.studentApp .reviewGrid {
+  margin-bottom: 18px;
+}
+
+@media print {
+  .reviewGrid details::details-content,
+  .recapList .defenseExtend::details-content {
+    content-visibility: visible;
+  }
+}
+
+/* Keep the start action beside the material even with a long packet inventory. */
+.studentApp .builder {
+  align-items: start;
+}
+.studentApp .builder .options,
+.studentApp .reviewGrid,
+.studentApp .recapList .oneQA {
+  scroll-margin-block-start: 14px;
+}
+.studentApp .focusRoom .jumpToReply,
+.studentApp .setupToggle,
+.studentApp .setupShortcut,
+.studentApp .guidePicker {
+  display: none;
+}
+.studentApp .builder .packetSetupDetails {
+  margin-block: 8px;
+  font-size: 14px;
+}
+.studentApp .builder .packetSetupDetails > summary {
+  color: var(--accent);
+  cursor: pointer;
+  padding-block: 6px;
+}
+.studentApp .builder .actionArea .packetSetupDetails {
+  margin: 0;
+  font-size: 13px;
+}
+.studentApp .builder .actionArea .packetSetupDetails > summary {
+  padding: 2px 0;
+}
+.studentApp .builder .options .actionArea {
+  border-top: none;
+  margin-top: 8px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--line);
+}
+.studentApp .builder .options .actionArea .text {
+  color: #006a62;
+}
+.studentApp .builder .options .actionArea .text:disabled {
+  color: var(--muted);
+}
+.studentApp .focusRoom .focusBody .lastFeedback {
+  margin: 0 0 12px;
+}
+.studentApp .builder .filePreview {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.studentApp .builder .filebar {
+  overflow-wrap: anywhere;
+}
+.studentApp .guideGrid .guide .primary {
+  margin: 0 0 22px;
+}
+.studentApp .reviewJump,
+.studentApp .reviewTop {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 14px;
+}
+.studentApp .reviewTop {
+  margin-left: auto;
+  order: 1;
+  min-height: 32px;
+  color: var(--accent);
+}
+.studentApp .reviewJump {
+  margin: 14px 0;
+}
+.studentApp .reviewJump button {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  min-width: 36px;
+  min-height: 36px;
+  text-align: center;
+  color: var(--accent);
+  font-weight: 600;
+}
+.studentApp .reviewJump button:hover {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+.studentApp .recapList .who {
+  flex-wrap: wrap;
+}
+@media screen and (max-width: 900px) {
+  .studentApp .focusRoom .jumpToReply {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 4px 8px;
+    background: var(--soft);
+    border-radius: 6px;
+    color: #006a62;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .studentApp .focusRoom .tw .compose textarea {
+    min-height: 72px;
+    height: 80px;
+    padding: 10px;
+  }
+}
+@media screen and (max-width: 790px) {
+  .studentApp .guideGrid .navlist {
+    display: none;
+  }
+  .studentApp .guideGrid .guidePicker {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .studentApp .guideGrid .guidePicker select {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+  }
+  .studentApp .guideGrid .guide .primary {
+    justify-content: center;
+    width: 100%;
+  }
+  .studentApp .record button:first-child {
+    flex-direction: column;
+    align-items: start;
+    gap: 6px;
+    padding: 10px 0;
+  }
+  .studentApp .record button:first-child > span:nth-child(2) {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    font-weight: 600;
+  }
+  .studentApp .builder .options {
+    grid-row: 1;
+  }
+  .studentApp .builder .setupToggle,
+  .studentApp .builder .setupShortcut {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--accent);
+    background: var(--soft);
+    padding: 9px 10px;
+    gap: 6px;
+    border-radius: 8px;
+    margin-top: 9px;
+    width: 100%;
+    min-height: 42px;
+    font-size: 14px;
+    text-align: left;
+  }
+  .studentApp .builder .setupToggle b {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+  .studentApp .builder .setupToggle[aria-expanded="true"] svg {
+    transform: rotate(90deg);
+  }
+  .studentApp .builder .setupPreferences:not(.expanded) {
+    display: none;
+  }
+  .studentApp
+    .builder
+    .options:has(.setupToggle[aria-expanded="false"])
+    .actionArea {
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+  .studentApp .builder .actionArea small {
+    margin-bottom: 0;
+  }
+  .studentApp .builder .actionArea .text {
+    min-height: 38px;
+    justify-content: center;
+  }
+  .studentApp .builder .setupPreferences .roundChoices button {
+    min-height: 36px;
+  }
+}
+@media print {
+  .studentApp .reviewJump,
+  .studentApp .reviewTop {
+    display: none;
+  }
+}
+
+.studentApp .defenseScene,
+.studentApp .defenseCoach {
+  padding: 10px 14px;
+  margin: 8px 0;
+  border-left: 3px solid var(--accent);
+  background: #edf7f5;
+  border-radius: 0 8px 8px 0;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.studentApp .defenseHelp {
+  margin-bottom: 10px;
+}
+.studentApp .defenseHelp > .line {
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.studentApp .defenseHelp > .line button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 14px;
+  line-height: 1.4;
+  border: 1px solid #96c8bf;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.studentApp .defenseHelp > .line button:hover,
+.studentApp .defenseHelp button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+}
+.studentApp .defenseHelp > small {
+  display: block;
+  margin-top: 6px;
+}
+.studentApp .defenseProgress {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.studentApp .focusRoom .lastFeedback[data-retry]:not([open]) summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px;
+}
+.studentApp .focusRoom .lastFeedback[data-retry]:not([open]) summary span {
+  grid-area: 2 / 1 / 3 / -1;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}

@@ -160,7 +160,7 @@ def test_online_student_modes(mode, tmp_path, monkeypatch):
             ),
         )
     s = request(c, path + "/continue")
-    assert s["turns"][3]["change"] and s["node"] == "done"
+    assert not any(t["change"] for t in s["turns"]) and s["node"] == "done"
     assert len(set(t["question"] for t in s["turns"])) == 5
     assert s["tools"][0]["result"]["可用"] == 30
     assert c.get("/api/studio").json()["history"][0]["progress"] == "5 / 5"

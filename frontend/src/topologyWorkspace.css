@@ -1,0 +1,863 @@
+/* One shared work surface. Keep the answer mounted when switching panes. */
+.studentApp .practiceMain:has(.tw) {
+  width: min(1840px, 96%);
+  max-width: none;
+}
+.studentApp .focusRoom:has(.tw),
+.eng:has(.tw) {
+  max-width: none;
+}
+.tw,
+.pgHome {
+  --tw-blue: #143351;
+  --tw-teal: #00766d;
+  --tw-line: #d6e2eb;
+  color: var(--tw-blue);
+  border: 1px solid var(--tw-line);
+  background: #fff;
+  border-radius: 15px;
+  min-width: 0;
+  box-sizing: border-box;
+  line-height: 1.55;
+}
+.tw {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: clamp(min(480px, 88dvh), calc(100dvh - 150px), 1130px);
+  scroll-margin-block: 88px 10px;
+  margin: 14px auto 22px;
+  max-width: 100%;
+  text-align: left;
+  isolation: isolate;
+  font-size: 14px;
+}
+.tw [hidden] {
+  display: none !important;
+}
+.tw.twFull {
+  position: fixed;
+  inset: 0;
+  z-index: 22;
+  height: 100dvh;
+  border-radius: 0;
+  margin: 0;
+  width: 100vw;
+  scroll-margin: 0;
+}
+#appViewport:has(.twFull) {
+  overflow: hidden;
+}
+.tw .twResults [aria-selected="true"] {
+  color: #005f54;
+  background: #e0f5ef;
+  box-shadow: inset 3px 0 #00766d;
+}
+.tw .twResults button {
+  overflow-wrap: anywhere;
+}
+.tw button:focus-visible,
+.tw summary:focus-visible,
+.twResize:focus-visible {
+  outline: 2px solid #006962;
+  outline-offset: -2px;
+}
+.twSearch:focus-within {
+  box-shadow: 0 0 0 2px #00766d38;
+}
+.tw :is(.twTop, .twFoot) button {
+  min-height: 36px;
+  min-width: 32px;
+  justify-content: center;
+}
+.twTop,
+.twFoot,
+.twTop strong,
+.twTop button,
+.twSearch,
+.twGo,
+.twLink,
+.twTabs,
+.twTabs button,
+.twRow,
+.twPort,
+.twLegend,
+.twFlag,
+.twCompare summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.twTop,
+.twFoot {
+  flex: none;
+  position: relative;
+  padding: 10px 14px;
+  gap: 14px;
+}
+.twTop {
+  border-bottom: 1px solid var(--tw-line);
+  z-index: 5;
+}
+.twTop strong {
+  font-size: 16px;
+  white-space: nowrap;
+}
+.twTop strong svg,
+.twTop button,
+.twLink,
+.twFoot button,
+.twCompare summary {
+  color: var(--tw-teal);
+}
+.tw small {
+  font-size: 12px;
+  color: #566f86;
+}
+.tw button {
+  cursor: pointer;
+}
+.tw button:disabled {
+  cursor: default;
+}
+.tw :is(.twTop, .twFoot, .twTabs, .twInfo) button {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.tw :is(.twTop, .twFoot, .twTabs, .twInfo) button:not(.twGo):hover {
+  color: #006c65;
+  background: #ecf8f6;
+}
+.tw :is(.twTop, .twFoot, .twTabs, .twInfo) svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+.twTop > button {
+  padding: 6px 4px;
+  white-space: nowrap;
+}
+.twSearch {
+  position: relative;
+  margin-left: auto;
+  border: 1px solid #c9d9e5;
+  background: #f9fbfd;
+  padding: 0 9px;
+  color: #456780;
+  width: min(36%, 390px);
+  border-radius: 8px;
+}
+.tw .twTop .twSearch input {
+  padding: 6px 0;
+  min-width: 0;
+  min-height: 34px;
+  box-shadow: none;
+  outline: none;
+  border: none;
+  flex: 1;
+  font-size: 14px;
+  background: none;
+}
+.twSearch:focus-within {
+  border-color: var(--tw-teal);
+}
+.twResults {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  width: 100%;
+  max-height: 296px;
+  overflow: auto;
+  box-shadow: 0 8px 18px #213e5925;
+  background: white;
+  padding: 6px;
+  border: 1px solid var(--tw-line);
+  border-radius: 9px;
+}
+.twResults button,
+.twRow {
+  justify-content: space-between;
+  padding: 9px;
+  width: 100%;
+  text-align: left;
+}
+.twResults small,
+.twRow small {
+  white-space: nowrap;
+}
+.twGrid {
+  display: grid;
+  grid-template-columns: minmax(0, min(var(--map), 100% - 395px)) 8px minmax(
+      0,
+      1fr
+    );
+  flex: 1;
+  min-height: 0;
+}
+.twLeft,
+.twSide {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.twMap,
+.twPanels {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.twResize {
+  position: relative;
+  touch-action: none;
+  cursor: col-resize;
+  background: #f0f5f9;
+  border-inline: 1px solid var(--tw-line);
+}
+.twResize:after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  top: 45%;
+  height: 10%;
+  left: calc(50% - 1.5px);
+  background: #adbdce;
+  border-radius: 5px;
+}
+.twResize:hover:after {
+  background: var(--tw-teal);
+}
+.twFoot {
+  border-top: 1px solid var(--tw-line);
+  padding: 8px 12px;
+  font-size: 13px;
+  background: #fcfefe;
+}
+.twFoot > span {
+  flex: 1;
+  white-space: nowrap;
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.twFoot b {
+  color: #547088;
+  font-weight: 500;
+  margin-right: 6px;
+}
+.twFoot .twGo,
+.twInfo .twGo {
+  color: #fff;
+  background: var(--tw-teal);
+  padding: 8px 13px;
+  justify-content: center;
+  font-weight: 600;
+  flex: none;
+  border-radius: 8px;
+}
+.twFoot .twGo:hover,
+.twInfo .twGo:hover {
+  background: #025e58;
+}
+.twFlag {
+  background: #fff7e8;
+  border-top: 1px solid #eed4a4;
+  justify-content: space-between;
+  text-align: left;
+  font-size: 13px;
+  color: #7b460c;
+  padding: 8px 13px;
+}
+.twTabs {
+  gap: 0;
+  border-bottom: 1px solid var(--tw-line);
+  justify-content: space-evenly;
+}
+.tw .twTabs button {
+  border-bottom: 3px solid transparent;
+  padding: 13px 4px 10px;
+  justify-content: center;
+  color: #526a80;
+  font-size: 14px;
+  white-space: nowrap;
+  gap: 4px;
+  flex: 1;
+}
+.twTabs button[aria-pressed="true"] {
+  color: var(--tw-teal);
+  border-bottom-color: var(--tw-teal);
+  font-weight: bold;
+  background: #f0faf8;
+}
+.twPanels {
+  overflow: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.twInfo {
+  padding: 17px;
+}
+.twInfo h3 {
+  font-size: 18px;
+  margin: 0 0 6px;
+}
+.twInfo h4 {
+  font-size: 14px;
+  margin: 14px 0 6px;
+}
+.twInfo p {
+  font-size: 13px;
+  color: #4b637a;
+  margin: 6px 0;
+  line-height: 1.65;
+}
+.twInfo > .twGo,
+.twLink {
+  margin: 12px 0;
+  width: 100%;
+  padding: 8px 0;
+}
+.twNote {
+  background: #eef5fc;
+  border-radius: 9px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.twPort,
+.twRow,
+.twFinding {
+  border-top: 1px solid #e3eaf1;
+}
+.twPort {
+  padding: 6px;
+  justify-content: space-between;
+}
+.twPort button,
+.twFinding button,
+.twCompare button {
+  display: block;
+  text-align: left;
+  padding: 5px 1px;
+  line-height: 1.7;
+  color: #3c566f;
+}
+.twPort button:first-child {
+  flex: 1;
+}
+.twPort b {
+  color: var(--tw-blue);
+}
+.twPort button:last-child {
+  color: var(--tw-teal);
+  padding: 8px;
+}
+.twLegend {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 11px 0;
+}
+.twLegend button,
+[data-level] {
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 12px;
+}
+.twLegend button[aria-pressed="true"] {
+  outline: 1.5px solid currentColor;
+}
+.tw [data-level="问题"] {
+  color: #a93235;
+  background: #fce9ea;
+}
+.tw [data-level="风险"] {
+  color: #9d4f00;
+  background: #ffedd8;
+}
+.tw [data-level="待验证"] {
+  color: #765b04;
+  background: #fff5ce;
+}
+.tw [data-level="通过"] {
+  color: #116e48;
+  background: #e2f7ed;
+}
+.twInfo label {
+  font-size: 13px;
+}
+.twCompare {
+  margin: 8px 0;
+  padding: 9px 0;
+  font-size: 13px;
+}
+.twCompare input {
+  max-width: 100%;
+}
+.twFinding {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  padding: 9px 5px;
+}
+.twFinding > button:first-child {
+  width: 100%;
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
+}
+.twFinding > button small {
+  display: block;
+  margin-top: 4px;
+}
+.twBasis {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.twFinding .twBasis summary {
+  cursor: pointer;
+  color: var(--tw-teal);
+  width: fit-content;
+  line-height: 1.7;
+  margin: 0;
+  padding: 6px 0;
+}
+.twBasis:has(+ .twLink) summary {
+  max-width: calc(100% - 75px);
+}
+.twBasis,
+.twFinding .twLink {
+  grid-row: 2;
+}
+.twFinding small svg {
+  vertical-align: middle;
+}
+.twFinding .twLink {
+  color: var(--tw-teal);
+  display: flex;
+  grid-column: 2;
+  padding: 6px 0;
+  margin: 0;
+  z-index: 1;
+}
+.twPicked {
+  background: #edf6ff;
+  box-shadow: inset 3px 0 #1e67c6;
+  padding-left: 11px;
+}
+.twAssistant {
+  height: 100%;
+}
+.tw .projectGuide.pgDock {
+  display: block;
+  position: static;
+  inset: auto;
+  width: 100%;
+  height: 100%;
+  border: none;
+  box-shadow: none;
+  margin: 0;
+  max-height: 100%;
+  overflow: hidden;
+  border-radius: 0;
+}
+.pgDock .pgHead,
+.pgDock .pgContext,
+.pgDock .pgLog,
+.pgDock .pgCompose {
+  padding: 10px 12px;
+}
+.pgDock .pgContext {
+  max-height: 75px;
+  overflow: auto;
+  font-size: 13px;
+}
+.pgDock .pgContext svg {
+  flex-shrink: 0;
+}
+.pgDock .pgStart {
+  margin: 3px auto;
+}
+.pgDock .pgHead h2,
+.pgDock .pgStart h2 {
+  font-size: 16px;
+}
+.pgDock .pgHead > span,
+.pgDock .pgReset svg,
+.pgDock .pgInput small {
+  display: none;
+}
+.pgDock .pgStart button {
+  padding: 8px 10px;
+}
+.pgDock .pgStart p,
+.pgDock .pgTurn p,
+.pgDock .pgStart button {
+  font-size: 14px;
+}
+.pgDock .pgCompose {
+  max-height: 50%;
+}
+.pgDock .pgInput textarea {
+  max-height: 60px;
+}
+.pgDock .pgCommands pre {
+  font-size: 13px;
+  overflow: auto;
+}
+.pgDock .pgTurn {
+  min-width: 0;
+}
+.projectGuide button.pgLocate {
+  width: 100%;
+  align-items: flex-start;
+  background: #e7f3ff;
+  margin-top: 8px;
+  text-align: left;
+  justify-content: flex-start;
+  padding: 9px;
+  color: #195991;
+}
+.pgLocate svg {
+  flex: none;
+  margin-top: 2px;
+}
+.pgLocate b {
+  display: block;
+}
+.pgJump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0 0 10px;
+}
+.projectGuide .pgJump button {
+  font-size: 13px;
+  min-height: 28px;
+  padding: 2px 7px;
+  gap: 4px;
+  background: #e7f3ff;
+  color: #195991;
+}
+.pgJump svg,
+.twFlag svg {
+  width: 15px;
+  height: 15px;
+}
+.pgChecks summary {
+  color: #006c64;
+  font-weight: 600;
+  cursor: pointer;
+}
+dialog.projectGuide:not(.pgDock) {
+  max-height: 960px;
+  margin-block: auto;
+  border-radius: 14px 0 0 14px;
+}
+.studentApp .tw .focusPaper {
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+.studentApp .tw .focusBody,
+.studentApp .tw .roundTitle {
+  padding: 13px 15px;
+}
+.studentApp .tw .roundTitle .line,
+.studentApp .tw .compose .line {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.studentApp .tw .question {
+  font-size: 19px;
+  margin: 7px 0 12px;
+}
+.studentApp .tw .focusExtras,
+.studentApp .tw .compose .spread {
+  flex-wrap: wrap;
+}
+.studentApp .tw .focusNav .btn.text {
+  font-size: 13px;
+  padding: 0;
+}
+.studentApp .tw .focusNav svg {
+  display: none;
+}
+.studentApp .tw .compose textarea {
+  min-height: 78px;
+}
+.pgHome,
+.pgChoices,
+.pgChoices button,
+.pgHome > span {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.pgHome {
+  border: 1px solid #b8e3db;
+  padding: 18px 22px;
+  gap: 15px;
+  background: linear-gradient(110deg, #e4f8f2, #f4faff);
+  margin: 0 0 24px;
+  flex-wrap: wrap;
+}
+.pgHome > span {
+  border-radius: 14px;
+  background: #00776c;
+  color: #fff;
+  justify-content: center;
+  width: 49px;
+  height: 49px;
+}
+.pgHome > div:first-of-type {
+  flex: 1;
+  min-width: 230px;
+}
+.pgHome h2 {
+  font-size: 19px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  margin: 0;
+}
+.pgHome p {
+  font-size: 14px;
+  color: #49637a;
+  margin: 3px 0 0;
+}
+.pgChoices {
+  flex-wrap: wrap;
+}
+.pgChoices button {
+  font-size: 14px;
+  color: #006a64;
+  border: 1px solid #bddedc;
+  background: white;
+  padding: 10px 13px;
+  border-radius: 8px;
+  gap: 6px;
+  font-weight: 600;
+}
+.pgChoices button svg {
+  width: 18px;
+  height: 18px;
+}
+.pgChoices button:last-child {
+  background: #00766d;
+  color: white;
+  border-color: #00766d;
+}
+.pgChoices button:hover {
+  box-shadow: 0 3px 12px #04675e22;
+  transform: translateY(-1px);
+}
+@media (min-width: 950px) and (max-height: 915px) {
+  .practiceMain:has(.pgHome) {
+    padding-top: 14px;
+  }
+  .practiceMain .pgHome {
+    padding: 12px 18px;
+    margin-bottom: 15px;
+  }
+  .pgHome + .ptitle > div:first-child {
+    display: flex;
+    gap: 18px;
+    align-items: baseline;
+  }
+  .pgHome + .ptitle {
+    margin-bottom: 12px;
+  }
+  .pgHome + .ptitle h1 {
+    font-size: 23px;
+  }
+  .pgHome + .ptitle p {
+    font-size: 14px;
+  }
+  .pgHome ~ .modeRow {
+    margin-bottom: 13px;
+  }
+  .pgHome ~ .modeRow button {
+    padding-block: 12px;
+  }
+}
+@media (max-width: 900px) {
+  .tw:not(.twFull) {
+    height: min(830px, max(min(460px, 92dvh), 100dvh - 154px));
+    scroll-margin-block: 80px 8px;
+  }
+  .twGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .twLeft,
+  .twPanels {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    overscroll-behavior: auto;
+  }
+  .twResize {
+    display: none;
+  }
+  .twSide {
+    display: contents;
+  }
+  .twTabs {
+    grid-row: 1;
+  }
+  .tw .twTabs button {
+    min-height: 40px;
+    padding: 8px 2px 6px;
+  }
+  .twTop > small {
+    display: none;
+  }
+  .twTop strong {
+    margin-right: auto;
+  }
+  .twTop > button {
+    font-size: 13px;
+  }
+  .twTop > .twNext,
+  .twTop > .twBack {
+    margin-left: 0;
+  }
+  .tw .twTop .twSearch input {
+    font-size: 16px;
+  }
+  .twTop {
+    min-height: 0;
+    flex-wrap: wrap;
+    gap: 4px 9px;
+    padding: 8px 10px;
+  }
+  .twSearch {
+    order: 4;
+    width: 100%;
+  }
+  .twFoot {
+    gap: 6px;
+    padding: 7px 8px;
+  }
+  .twTop strong {
+    font-size: 14px;
+  }
+  .tw .twTabs button {
+    font-size: 13px;
+  }
+  .twInfo {
+    padding: 13px;
+  }
+}
+@media (max-width: 640px) {
+  .pgHome {
+    padding: 14px;
+    gap: 10px;
+  }
+  .pgHome > span {
+    width: 38px;
+    height: 38px;
+  }
+  .pgHome h2 {
+    font-size: 17px;
+  }
+  .pgHome p {
+    font-size: 13px;
+  }
+  .pgChoices {
+    gap: 5px;
+  }
+  .pgChoices button {
+    padding: 8px 7px;
+    font-size: 13px;
+  }
+  .pgChoices button svg {
+    display: none;
+  }
+  .tw .pgDock .pgHead {
+    gap: 3px;
+  }
+  .tw .pgDock .pgHead button {
+    font-size: 12px;
+    padding: 2px 3px;
+  }
+  .tw .pgDock .pgContext,
+  .tw .pgDock .pgLog,
+  .tw .pgDock .pgCompose {
+    padding: 8px;
+  }
+}
+@media print {
+  .pgHome,
+  .tw {
+    display: none !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .tw .twTop {
+    gap: 4px 5px;
+    padding: 6px 8px;
+  }
+  .tw .twTop > button {
+    padding: 4px 2px;
+  }
+  .tw .twTop .twNext svg,
+  .tw .twTop:has(.twBack) > strong svg {
+    display: none;
+  }
+  .tw .twTabs button {
+    font-size: 13px;
+  }
+  .tw .twFoot button {
+    min-height: 38px;
+    padding: 6px;
+  }
+  .tw .twFoot .twGo svg {
+    display: none;
+  }
+}
+@media (max-height: 565px) {
+  .tw .twTop {
+    padding-block: 4px;
+  }
+  .tw .twTop > strong,
+  .tw .twTop > small {
+    display: none;
+  }
+  .tw .twSearch {
+    order: 0;
+    width: 0;
+    flex: 1;
+  }
+  .tw .twAssistant {
+    min-height: 460px;
+  }
+  .tw .twResults {
+    max-height: min(220px, 60dvh);
+  }
+}
+
+@media (max-height: 710px) and (max-width: 900px) {
+  /* The map stays one tab away, including its device search. */
+  .tw[data-surface="AI 指导"] .twSearch,
+  .tw[data-surface="答辩"] .twSearch {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .tw .twFoot > span b {
+    display: none;
+  }
+}
+
+.tw .twTabs button {
+  min-width: 0;
+}
+@media (max-width: 385px) {
+  .tw .twTabs button:last-child {
+    flex: 1.4;
+  }
+}

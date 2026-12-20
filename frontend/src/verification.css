@@ -1,0 +1,272 @@
+.vxPanel {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.vxPanel .engPriorityHead strong {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.vxPanel .engPriorityHead svg {
+  width: 19px;
+  color: #00796d;
+}
+.vxTabs,
+.vxFoot {
+  display: flex;
+  align-items: center;
+  gap: 5px 14px;
+  flex-wrap: wrap;
+}
+.vxTabs {
+  gap: 6px;
+  padding: 9px 0 12px;
+}
+.vxTabs button {
+  padding: 5px 11px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.vxTabs button[aria-pressed="true"] {
+  background: #006d63;
+  color: #fff;
+  border-color: #006d63;
+}
+.vxBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px 24px;
+  align-items: start;
+  padding: 16px 18px;
+  background: rgba(112, 144, 163, 0.065);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.vxBody h3 {
+  font-size: 17px;
+  line-height: 1.58;
+  margin: 3px 0 7px;
+}
+.vxBody > div {
+  min-width: 0;
+}
+.vxPhase {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 7px;
+}
+.vxPhase strong,
+.vxPhase span,
+.vxPhase small {
+  display: block;
+  line-height: 1.6;
+}
+.vxPhase strong {
+  font-size: 19px;
+  font-variant-numeric: tabular-nums;
+}
+.vxPhase > div {
+  color: #00675b;
+}
+.vxPhase > div[data-lost="true"] {
+  color: #a23a0a;
+}
+.vxPhase > div > div {
+  background: rgba(90, 110, 124, 0.15);
+  height: 5px;
+  border-radius: 6px;
+  margin: 3px 0 5px;
+  overflow: hidden;
+}
+.vxPhase i {
+  background: currentColor;
+  display: block;
+  height: 100%;
+}
+.vxNext {
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+}
+.vxNext b {
+  color: #006b63;
+}
+.vxNext p {
+  margin-top: 3px;
+}
+.vxCmd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--line);
+  margin-top: 3px;
+}
+.vxCmd code {
+  font-size: 14px;
+  color: inherit;
+  user-select: all;
+  padding: 3px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.vxFoot {
+  padding-top: 5px;
+}
+.vxFoot small {
+  margin-left: auto;
+}
+@media (max-width: 820px) {
+  .vxBody {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+    gap: 10px;
+  }
+  .vxNext {
+    border-left: none;
+    border-top: 1px solid var(--line);
+    padding: 8px 0 0;
+  }
+  .vxFoot small {
+    margin-left: 0;
+  }
+  .vxPhase {
+    gap: 5px;
+  }
+  .vxPhase small {
+    font-size: 12px;
+  }
+  .vxPhase strong {
+    font-size: 16px;
+  }
+  .vxTabs button {
+    padding: 4px 7px;
+  }
+}
+
+.vxStudy dl {
+  display: block;
+  margin: 8px 0;
+}
+.vxStudy dl > div {
+  display: grid;
+  grid-template-columns: 6em minmax(0, 1fr);
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding: 5px 0;
+}
+.vxStudy dd {
+  white-space: normal;
+  margin: 0;
+  font-weight: 600;
+}
+.vxStudy p {
+  margin: 6px 0;
+}
+.vxStudy small {
+  display: block;
+}
+
+.vxProtocol {
+  border-left: 3px solid var(--brand, #008270);
+  background: rgba(0, 128, 110, 0.055);
+  margin: 8px 0;
+  padding: 8px 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.vxProtocol strong {
+  margin-right: 6px;
+}
+.vxProtocol summary {
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 4px;
+}
+.vxProtocol p {
+  font-size: 13px;
+}
+
+.vxRemoteSteps,
+.vxRemoteSteps span,
+.vxRemote button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.vxRemoteSteps {
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+  color: #006a60;
+  font-size: 14px;
+}
+.vxRemoteSteps svg,
+.vxRemote button svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.vxRemote {
+  margin: 6px 0 10px;
+  padding: 0;
+  list-style: none;
+}
+.vxRemote li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 10px;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+.vxRemote li span {
+  font-size: 14px;
+  color: #006356;
+}
+.vxRemote li[data-pass="false"] span {
+  color: #9a4008;
+  font-weight: bold;
+}
+.vxRemote button {
+  max-width: 100%;
+  text-align: left;
+  color: var(--ink);
+  padding: 0;
+  background: none;
+  border: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.vxRemote button:hover {
+  text-decoration: underline;
+}
+.vxPatNote {
+  border-left: 3px solid #bd642a;
+  background: rgba(215, 129, 43, 0.08);
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.65;
+  margin: 14px 0;
+}
+.vxPatNote strong {
+  color: #984005;
+}
+.vxNext .vxPatNote p {
+  margin: 5px 0 0;
+}
+.vxStudy details.vxProtocol {
+  padding: 4px 10px;
+}
+.vxStudy details.vxProtocol summary {
+  margin: 0;
+  padding: 5px 0;
+}

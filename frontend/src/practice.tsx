@@ -1,3 +1,23 @@
+import { useStudentLearning } from "./studentLearning";
+import { EngineeringReview } from "./EngineeringReview";
+import { GuideLaunch, ProjectGuide } from "./ProjectGuide";
+import { ProjectDesk } from "./ProjectDesk";
+import {
+  useProjects,
+  useProjectBook,
+  currentProjectId,
+  refreshBook,
+} from "./projectMemory";
+import {
+  forgetNames,
+  localConfig,
+  localAuditMap,
+  useGuideProject,
+  localLayout,
+  localNames,
+  retainedNames,
+  setDeviceOwner,
+} from "./packetView";
 import React, { useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -28,11 +48,23 @@ import {
   Lightbulb,
   RefreshCw,
 } from "lucide-react";
-import { AppFrame, scrollPageTop, api, Btn, Field, Modal, Pill } from "./core";
-import { Setup, initial } from "./setup";
+import {
+  AppFrame,
+  scrollPageTop,
+  api,
+  Btn,
+  Field,
+  Modal,
+  Pill,
+  useDialogFocus,
+} from "./core";
+import { auditSelection, bindPracticeNames } from "./auditPractice";
+import { Setup, initial, practiceMaterials } from "./setup";
 import { Room, Report, Material } from "./practiceRoom";
 import "./style.css";
 import "./practice.css";
+
+setDeviceOwner();
 
 function Settings({ studio, close, save }: any) {
   const c = studio.config;
@@ -91,6 +123,7 @@ function Settings({ studio, close, save }: any) {
           }))}
           onChange={(x) => {
             setProvider(x);
+            eye(false);
             setSecret("");
             setWS(x === c.provider ? c.workspace : "");
             err("");
@@ -123,7 +156,10 @@ function Settings({ studio, close, save }: any) {
               value={workspace}
               onChange={(x) => {
                 setWS(x.trim());
+                eye(false);
                 setSecret("");
+                err("");
+                tell("");
               }}
             />
           </details>
@@ -167,12 +203,20 @@ function Settings({ studio, close, save }: any) {
           />
         )}
         <small>
-          默认只保留至启动窗口关闭。保存设置不会发起测试。测试和 AI
-          练习使用你的服务商额度，图片只在首次读图时发送。公共电脑请勿勾选记住密钥。
+          默认关掉服务即清除密钥。公共电脑请勿勾选记住密钥。保存时不调用
+          AI，测试和练习使用个人额度。
         </small>
-        {error && <div className="notice">{error}</div>}
-        {info && <div className="ok">{info}</div>}
-        <div className="spread">
+        {error && (
+          <div className="notice" role="alert">
+            {error}
+          </div>
+        )}
+        {info && (
+          <div className="ok" role="status">
+            {info}
+          </div>
+        )}
+        <div className="spread keyActions">
           <div>
             {(c.configured || c.problem) && (
               <Btn kind="text" disabled={!!busy} onClick={() => act("forget")}>
@@ -193,7 +237,7 @@ function Settings({ studio, close, save }: any) {
               disabled={!!busy || (!kept && !secret.trim())}
               onClick={() => act("save")}
             >
-              保存设置
+              {busy === "save" ? "保存中…" : "保存设置"}
             </Btn>
           </div>
         </div>
@@ -206,10 +250,21 @@ function Guides({ studio, onPick }: any) {
   const g = studio.guides[idx];
   return (
     <div className="pgrid guideGrid">
-      <section className="paper navlist">
+      <label className="guidePicker">
+        选择项目方向
+        <select value={idx} onChange={(e) => sel(Number(e.target.value))}>
+          {studio.guides.map((x, i) => (
+            <option key={x.title} value={i}>
+              {x.title}
+            </option>
+          ))}
+        </select>
+      </label>
+      <section className="paper navlist" aria-label="项目方向">
         {studio.guides.map((x, i) => (
           <button
             key={x.title}
+            aria-pressed={i === idx}
             onClick={() => sel(i)}
             className={i === idx ? "selected" : ""}
           >
@@ -221,12 +276,15 @@ function Guides({ studio, onPick }: any) {
       </section>
       <article className="paper guide">
         <div className="spread">
-          <h2>{g.title}</h2>
+          <h2 aria-live="polite">{g.title}</h2>
           <Pill>虚构练习条件</Pill>
         </div>
         <p>
           {g.goal} {g.sample}。
         </p>
+        <Btn kind="primary" onClick={() => onPick(g.title)}>
+          用这个方向出题 <ArrowRight />
+        </Btn>
         <h3>可以按这三步准备</h3>
         {g.steps.map((v, i) => (
           <div className="seq" key={v}>
@@ -242,9 +300,6 @@ function Guides({ studio, onPick }: any) {
           <br />
           原理实验室　{g.lab}
         </p>
-        <Btn kind="primary" onClick={() => onPick(g.title)}>
-          用这个方向出题 <ArrowRight />
-        </Btn>
       </article>
     </div>
   );
@@ -265,7 +320,12 @@ function Previous({ studio, resume, remove, home }: any) {
     <section className="paper previous">
       {studio.history.map((r) => (
         <div key={r.id} className="record">
-          <button onClick={() => resume(r.id)}>
+          <button
+            onClick={() => resume(r.id)}
+            aria-label={
+              (r.node === "done" ? "查看复盘" : "继续练习") + " · " + r.title
+            }
+          >
             <span>
               <b>{r.title}</b>{" "}
               <Pill tone={r.node === "done" ? "" : "blue"}>
@@ -282,7 +342,12 @@ function Previous({ studio, resume, remove, home }: any) {
               <ChevronRight />
             </span>
           </button>
-          <Btn kind="icon" aria-label="删除练习" onClick={() => remove(r.id)}>
+          <Btn
+            kind="icon"
+            aria-label="删除练习"
+            title={"删除练习 · " + r.title}
+            onClick={() => remove(r.id)}
+          >
             <Trash2 />
           </Btn>
         </div>
@@ -291,8 +356,17 @@ function Previous({ studio, resume, remove, home }: any) {
   );
 }
 function App() {
+  useProjects("local", false);
+  const book = useProjectBook();
+  const study = useStudentLearning();
+  const [setupOpen, openSetup] = useState(false);
+
+  const [readingFirst, setReadingFirst] = useState(false);
+  const [auditId, targetAudit] = useState("");
+  const [auditProject, setAuditProject] = useState<any>();
   const [studio, show] = useState<any>(),
     [page, navigate] = useState("home"),
+    [pastReviews, showReviews] = useState(false),
     [cfg, settings] = useState(false),
     [draft, edit] = useState<any>(initial),
     [session, put] = useState<any>(),
@@ -302,13 +376,9 @@ function App() {
     [zoom, enlarge] = useState(""),
     [received, saved] = useState(false);
   const [scale, magnify] = useState(100);
+  const imageDialog = useDialogFocus<HTMLDivElement>(() => enlarge(""), !!zoom);
   useEffect(() => {
     magnify(100);
-    const esc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") enlarge("");
-    };
-    window.addEventListener("keydown", esc);
-    return () => window.removeEventListener("keydown", esc);
   }, [zoom]);
   const active = useRef(false);
   async function refresh() {
@@ -324,17 +394,21 @@ function App() {
       })
       .catch((e) => err(e.message));
   }, []);
-  function go(p: string) {
+  function go(p: string, historyMode = false, auditId = "", reading = false) {
     if (active.current) return;
     err("");
     put(null);
     tick(null);
+    showReviews(historyMode);
+    setReadingFirst(reading);
+    targetAudit(auditId);
     navigate(p);
     history.replaceState(null, "", location.pathname);
     scrollPageTop();
     if (p === "history") refresh().catch((e) => err(e.message));
   }
   function select(r) {
+    if (r.project_id && ["ready", "done"].includes(r.node)) void refreshBook();
     put(r);
     history.replaceState(null, "", "#" + r.id);
     navigate("run");
@@ -403,21 +477,28 @@ function App() {
     }
     guard(async () => {
       const r = await api("runs", {
+        project_id:
+          draft.audit?.project_id &&
+          draft.audit.project_id !== currentProjectId()
+            ? ""
+            : currentProjectId(),
         mode: draft.mode,
-        topic: draft.topic,
-        text: draft.text,
+        ...practiceMaterials(draft, online),
         level: draft.level,
+        difficulty: draft.difficulty,
+        need_topics:
+          draft.audit?.project_id && draft.audit.project_id !== book.active
+            ? []
+            : study.needs,
         limit: draft.limit,
         scope: draft.scope,
         provider: studio.config.provider,
-        images: online
-          ? draft.pictures.filter((p) => p.selected).map((p) => p.url)
-          : [],
         online,
         consent: online,
       });
+      bindPracticeNames(r.id, draft);
       saved(false);
-      edit({ ...initial });
+      edit({ ...initial, difficulty: study.level });
       scrollPageTop();
       await step(r);
     });
@@ -426,6 +507,8 @@ function App() {
     if (
       session.online &&
       kind !== "hint" &&
+      kind !== "reveal" &&
+      kind !== "difficulty" &&
       (!studio.config.configured || studio.config.provider !== session.provider)
     ) {
       settings(true);
@@ -434,10 +517,11 @@ function App() {
     return guard(async () => {
       const r = await api("runs/" + session.id + "/action", {
         kind,
-        text,
+        ...(kind === "difficulty" ? { difficulty: text } : { text }),
         finish,
         ref,
         turn: session.turns.length,
+        revision: session.revision || 0,
       });
       await step(r);
     });
@@ -447,7 +531,8 @@ function App() {
       return;
     guard(async () => {
       await api("runs/" + id, undefined, "DELETE");
-      await refresh();
+      forgetNames(id);
+      await Promise.all([refresh(), refreshBook()]);
     });
   }
   const config = studio?.config,
@@ -459,305 +544,468 @@ function App() {
       !studio?.version &&
       card?.node === "ask" &&
       card.error?.includes("结构或引用"),
-    waitingInChat = busy && !ready && !done && card?.turns?.length > 0,
+    waitingInChat =
+      busy &&
+      !ready &&
+      !done &&
+      card?.turns?.length > 0 &&
+      !card?.replanning &&
+      !card?.rewrite &&
+      !!card?.turns?.at(-1)?.answer,
     p = pulse || card;
+  function fromAudit(
+    v,
+    options = { ...draft, difficulty: study.level },
+    scope: string[] = [],
+  ) {
+    openSetup(true);
+    edit({
+      ...initial,
+      ...auditSelection(v),
+      difficulty: options.difficulty || initial.difficulty,
+      level: options.level || initial.level,
+      limit: options.limit || initial.limit,
+      scope,
+    });
+    go("home");
+  }
+  function beginPractice(audit?: string) {
+    openSetup(true);
+    if (audit)
+      void guard(async () => {
+        const v = await api("audits/" + audit);
+        edit({ ...initial, ...auditSelection(v), difficulty: study.level });
+        navigate("home");
+        scrollPageTop();
+      });
+    else {
+      if (!setupOpen) edit((old) => ({ ...old, difficulty: study.level }));
+      requestAnimationFrame(() =>
+        document
+          .getElementById("practiceSetup")
+          ?.scrollIntoView({ block: "start" }),
+      );
+    }
+  }
   function replay(r) {
+    openSetup(true);
+    if (r.audit_context?.id) return fromAudit(r, r, r.scope || []);
     edit({
       ...initial,
       mode: r.mode,
-      topic: r.topic || r.project?.title || "",
+      topic: r.packet ? "" : r.topic || r.project?.title || "",
+      packet: r.packet,
+      names: localNames(r.id),
+      localConfig: localConfig(r.id),
+      auditMap: localAuditMap(r.id),
+      layout: localLayout(r.id),
+      keepDeviceNames: retainedNames(r.id),
+      filename: r.packet ? "已保存的工程摘要" : "",
       text: r.text,
       level: r.level,
+      difficulty: r.difficulty || initial.difficulty,
       limit: r.limit,
       scope: r.scope || [],
       pictures: r.images.map((url, i) => ({
         url,
-        where: "图 " + (i + 1),
+        where: r.figure_locations?.[i] || "图 " + (i + 1),
         selected: true,
       })),
     });
     go("home");
   }
+  const guideProject = useGuideProject(
+    card ||
+      (page === "home" ? draft : page === "audit" ? auditProject : undefined),
+  );
   if (!studio)
     return <div className="nothing">{error || "正在打开学生模拟答辩室…"}</div>;
+  const desk = page === "home" && !setupOpen;
   const menus = [
     ["home", "模拟答辩", MessagesSquare],
+    ["audit", "工程点评", ShieldCheck],
     ["guides", "项目指南", Compass],
     ["history", "练习记录", Clock3],
   ];
   return (
-    <div className="studentApp">
-      <div className="pnav">
-        <div className="navin">
-          <button className="pbrand" disabled={busy} onClick={() => go("home")}>
-            <span>
-              <Network />
-            </span>
-            网络问辩
-          </button>
-          <div className="ptabs">
-            {menus.map(([id, label, Icon]: any) => (
-              <button
-                key={id}
-                disabled={busy}
-                className={
-                  page === id || (run && id === "home") ? "current" : ""
-                }
-                onClick={() => go(id)}
-              >
-                <Icon />
-                {label}
-              </button>
-            ))}
-          </div>
-          <button
-            className="apiGear"
-            disabled={busy}
-            onClick={() => settings(true)}
-          >
-            <i className={config.configured ? "green" : ""} />
-            {config.configured
-              ? studio.presets[config.provider].name
-              : "未配置"}
-            <span />
-            <Settings2 /> AI 设置
-          </button>
-        </div>
-      </div>
-      <main className={"practiceMain" + (run ? " inRun" : "")}>
-        {!run && (
-          <div className="spread ptitle">
-            <div>
-              <h1>
-                {
-                  {
-                    home: "开始一次模拟答辩",
-                    guides: "项目指南",
-                    history: "练习记录",
-                  }[page]
-                }
-              </h1>
-              <p>
-                {
-                  {
-                    home: "选一种方式，让 AI 扮演甲方，陪你把网络设计讲清楚。",
-                    guides:
-                      "先看不同项目怎么做，再用自己的方案练习说明和验证。",
-                    history:
-                      "记录只保存在这台电脑的当前用户下，可以随时接着练。",
-                  }[page]
-                }
-              </p>
-            </div>
-            {page !== "home" && (
-              <Btn kind="primary" onClick={() => go("home")}>
-                <Plus />
-                新建练习
-              </Btn>
-            )}
-          </div>
-        )}
-        {config.problem && (
-          <p className="notice">上次保存的密钥无法解密，请在本机重新填写。</p>
-        )}
-        {received && !run && (
-          <div className="ok">
-            <CheckCircle2 /> 设置已保存。点击开始答辩时才会发送材料。
-            <Btn kind="icon" aria-label="关闭提示" onClick={() => saved(false)}>
-              <X />
-            </Btn>
-          </div>
-        )}
-        {error && (
-          <div role="alert" className="notice line">
-            <TriangleAlert />
-            {error}
-            <Btn kind="icon" aria-label="关闭提示" onClick={() => err("")}>
-              <X />
-            </Btn>
-          </div>
-        )}
-        {page === "home" && (
-          <Setup
-            {...{ draft, edit, studio, start, busy, enlarge }}
-            settings={() => settings(true)}
-            guides={() => go("guides")}
-          />
-        )}
-        {page === "guides" && (
-          <Guides
-            studio={studio}
-            onPick={(topic) => {
-              edit({ ...initial, topic });
-              go("home");
-            }}
-          />
-        )}
-        {page === "history" && (
-          <Previous
-            {...{ studio, remove }}
-            resume={openRun}
-            home={() => go("home")}
-          />
-        )}
-        {card && (
-          <>
-            <div className="spread runHead">
-              <div className="line">
-                <Btn
-                  kind="icon"
+    <ProjectGuide
+      project={guideProject}
+      config={config}
+      presets={studio.presets}
+      configure={() => settings(true)}
+      configuring={cfg}
+    >
+      <div className="studentApp">
+        <div className="pnav">
+          <div className="navin">
+            <button
+              className="pbrand"
+              disabled={busy}
+              onClick={() => {
+                openSetup(false);
+                go("home");
+              }}
+            >
+              <span>
+                <Network />
+              </span>
+              网络问辩
+            </button>
+            <div role="navigation" className="ptabs" aria-label="学生工作区">
+              {menus.map(([id, label, Icon]: any) => (
+                <button
+                  key={id}
+                  aria-current={
+                    (!desk && page === id) || (run && id === "home")
+                      ? "page"
+                      : undefined
+                  }
                   disabled={busy}
-                  aria-label="返回练习记录"
-                  onClick={() => go("history")}
+                  className={
+                    (!desk && page === id) || (run && id === "home")
+                      ? "current"
+                      : ""
+                  }
+                  onClick={() => {
+                    go(id);
+                    if (id === "home")
+                      requestAnimationFrame(() => beginPractice());
+                  }}
                 >
-                  <ChevronLeft />
-                </Btn>
-                <h2>
-                  {card.project?.title || card.topic || studio.modes[card.mode]}
-                </h2>
-                <Pill tone={card.online ? "blue" : "amber"}>
-                  {card.online
-                    ? studio.presets[card.provider].name
-                    : "示例练习"}
-                </Pill>
-              </div>
-              <div className="line">
-                {done ? (
-                  <>
-                    <Btn onClick={() => window.print()}>打印 / PDF</Btn>
-                    <Btn kind="primary" onClick={() => replay(card)}>
-                      <RefreshCw />
-                      再练一次
-                    </Btn>
-                  </>
-                ) : (
-                  <small>
-                    {card.level}　·　{card.limit} 轮
-                  </small>
-                )}
-              </div>
+                  <Icon />
+                  {label}
+                </button>
+              ))}
             </div>
-            {!ready && !done && !waitingInChat && (
-              <div className="paper preparation">
-                {busy ? <LoaderCircle className="spin" /> : <TriangleAlert />}
-                <h2>{busy ? studio.nodes[p.node] : "练习已暂停"}</h2>
+            <GuideLaunch />
+            <button
+              className="apiGear"
+              disabled={busy}
+              onClick={() => settings(true)}
+            >
+              <i className={config.configured ? "green" : ""} />
+              {config.configured
+                ? studio.presets[config.provider].name
+                : "未配置"}
+              <span />
+              <Settings2 /> AI 设置
+            </button>
+          </div>
+        </div>
+        <main className={"practiceMain" + (run ? " inRun" : "")}>
+          {desk && !run && (
+            <ProjectDesk
+              audit={(id, reading) => go("audit", false, id, reading)}
+              resume={openRun}
+              practice={beginPractice}
+              onSwitch={() => edit({ ...initial })}
+            />
+          )}
+          {!run && !desk && (
+            <Btn
+              kind="text"
+              disabled={busy}
+              onClick={() => {
+                openSetup(false);
+                go("home");
+              }}
+            >
+              ← 返回我的项目
+            </Btn>
+          )}
+          {!run && !desk && (
+            <div id="practiceSetup" className="spread ptitle">
+              <div>
+                <h1>
+                  {
+                    {
+                      home: "开始一次模拟答辩",
+                      audit: "网络工程点评",
+                      guides: "项目指南",
+                      history: "练习记录",
+                    }[page]
+                  }
+                </h1>
                 <p>
-                  {busy
-                    ? "正在按步骤处理，完成后自动进入下一步。"
-                    : "已保留上次进度，继续时从「" +
-                      studio.nodes[card.node] +
-                      "」开始。"}
-                  {card.error && !error && !needsRestart
-                    ? " " + card.error
-                    : ""}
+                  {
+                    {
+                      home: draft.audit
+                        ? "已选择工程点评，确认难度和轮数即可开始。"
+                        : "初次练习可选入门，每轮回答一个要点。",
+                      audit: "对照工程和设计报告，找到最需要复查的地方。",
+                      guides:
+                        "先看不同项目怎么做，再用自己的方案练习说明和验证。",
+                      history:
+                        "记录只保存在这台电脑的当前用户下，可以随时接着练。",
+                    }[page]
+                  }
                 </p>
-                <div className="line milestones">
-                  {Array.from(new Set((p.events || []).map((v) => v.step))).map(
-                    (x: any) => (
+              </div>
+              {page !== "home" && page !== "audit" && (
+                <Btn
+                  kind="primary"
+                  onClick={() => {
+                    if (
+                      (draft.topic ||
+                        draft.text ||
+                        draft.filename ||
+                        draft.audit ||
+                        draft.pictures.length) &&
+                      !confirm("新建练习会清空尚未开始的题目和材料。继续吗？")
+                    )
+                      return;
+                    edit({ ...initial, difficulty: study.level });
+                    go("home");
+                    requestAnimationFrame(() => beginPractice());
+                  }}
+                >
+                  <Plus />
+                  新建练习
+                </Btn>
+              )}
+            </div>
+          )}
+          {config.problem && (
+            <p className="notice">上次保存的密钥无法解密，请在本机重新填写。</p>
+          )}
+          {received && !run && page !== "audit" && (
+            <div className="ok">
+              <CheckCircle2 /> 设置已保存。使用 AI 功能时才会向模型发送材料。
+              <Btn
+                kind="icon"
+                aria-label="关闭提示"
+                onClick={() => saved(false)}
+              >
+                <X />
+              </Btn>
+            </div>
+          )}
+          {error && (
+            <div role="alert" className="notice line">
+              <TriangleAlert />
+              {error}
+              <Btn kind="icon" aria-label="关闭提示" onClick={() => err("")}>
+                <X />
+              </Btn>
+            </div>
+          )}
+          {page === "audit" && (
+            <EngineeringReview
+              readingFirst={readingFirst}
+              initialId={auditId}
+              onGuideProject={setAuditProject}
+              initialHistory={pastReviews}
+              practice={(v) => fromAudit(v)}
+              configured={config.configured}
+              settings={() => settings(true)}
+            />
+          )}
+          {page === "home" && setupOpen && (
+            <Setup
+              key={book.active}
+              {...{ draft, edit, studio, start, busy, enlarge }}
+              changeAudit={() => go("audit", true)}
+              settings={() => settings(true)}
+              guides={() => go("guides")}
+            />
+          )}
+          {page === "guides" && (
+            <Guides
+              studio={studio}
+              onPick={(topic) => {
+                edit({ ...initial, topic, difficulty: study.level });
+                go("home");
+                requestAnimationFrame(() => beginPractice());
+              }}
+            />
+          )}
+          {page === "history" && (
+            <Previous
+              {...{ studio, remove }}
+              resume={openRun}
+              home={() => go("home")}
+            />
+          )}
+          {card && (
+            <>
+              <div className="spread runHead">
+                <div className="line">
+                  <Btn
+                    kind="icon"
+                    disabled={busy}
+                    aria-label="返回练习记录"
+                    onClick={() => go("history")}
+                  >
+                    <ChevronLeft />
+                  </Btn>
+                  <h2>
+                    {card.project?.title ||
+                      card.topic ||
+                      studio.modes[card.mode]}
+                  </h2>
+                  <Pill tone={card.online ? "blue" : "amber"}>
+                    {card.online
+                      ? studio.presets[card.provider].name
+                      : card.packet
+                        ? "工程自练"
+                        : card.audit_context
+                          ? "点评自练"
+                          : "示例练习"}
+                  </Pill>
+                </div>
+                <div className="line">
+                  {done ? (
+                    <>
+                      <Btn onClick={() => window.print()}>打印 / PDF</Btn>
+                      <Btn kind="primary" onClick={() => replay(card)}>
+                        <RefreshCw />
+                        再练一次
+                      </Btn>
+                    </>
+                  ) : (
+                    <small>
+                      {card.level}　·　{card.limit} 轮
+                    </small>
+                  )}
+                </div>
+              </div>
+              {!ready && !done && !waitingInChat && (
+                <div className="paper preparation">
+                  {busy ? <LoaderCircle className="spin" /> : <TriangleAlert />}
+                  <h2>{busy ? studio.nodes[p.node] : "练习已暂停"}</h2>
+                  <p>
+                    {busy
+                      ? "正在按步骤处理，完成后自动进入下一步。"
+                      : "已保留上次进度，继续时从「" +
+                        studio.nodes[card.node] +
+                        "」开始。"}
+                    {card.error && !error && !needsRestart
+                      ? " " + card.error
+                      : ""}
+                  </p>
+                  <div className="line milestones">
+                    {Array.from(
+                      new Set((p.events || []).map((v) => v.step)),
+                    ).map((x: any) => (
                       <span key={x}>
                         <CheckCircle2 /> {studio.nodes[x]}
                       </span>
-                    ),
+                    ))}
+                  </div>
+                  {needsRestart && (
+                    <p className="notice">
+                      此窗口仍连接旧版后台。请重新双击「启动网络问辩.bat」，在新窗口的「练习记录」中继续本次练习。
+                    </p>
+                  )}
+                  {!busy && !needsRestart && (
+                    <div className="line">
+                      <Btn onClick={() => replay(card)}>调整材料</Btn>
+                      <Btn
+                        kind="primary"
+                        onClick={() => guard(() => step(card))}
+                      >
+                        从本步继续 <ArrowRight />
+                      </Btn>
+                    </div>
+                  )}
+                  {busy && (
+                    <small>
+                      本次练习已经收到{" "}
+                      {typeof p.calls === "number" ? p.calls : p.calls.length}{" "}
+                      次模型响应
+                    </small>
                   )}
                 </div>
-                {needsRestart && (
-                  <p className="notice">
-                    此窗口仍连接旧版后台。请重新双击「启动网络问辩.bat」，在新窗口的「练习记录」中继续本次练习。
-                  </p>
-                )}
-                {!busy && !needsRestart && (
-                  <div className="line">
-                    <Btn onClick={() => replay(card)}>调整材料</Btn>
-                    <Btn kind="primary" onClick={() => guard(() => step(card))}>
-                      从本步继续 <ArrowRight />
-                    </Btn>
+              )}
+              {ready &&
+                card.online &&
+                (!config.configured || config.provider !== card.provider) && (
+                  <div className="line notice">
+                    已恢复题目。提交回答前，请在右上角「AI
+                    设置」中配置本次练习使用的{" "}
+                    {studio.presets[card.provider].name} 密钥。
                   </div>
                 )}
-                {busy && (
-                  <small>
-                    本次练习已经收到{" "}
-                    {typeof p.calls === "number" ? p.calls : p.calls.length}{" "}
-                    次模型响应
-                  </small>
-                )}
-              </div>
-            )}
-            {ready &&
-              card.online &&
-              (!config.configured || config.provider !== card.provider) && (
-                <div className="line notice">
-                  已恢复题目。提交回答前，请在右上角「AI
-                  设置」中配置本次练习使用的{" "}
-                  {studio.presets[card.provider].name} 密钥。
-                </div>
+              {(ready || waitingInChat) && (
+                <Room
+                  key={card.id}
+                  {...{ studio, busy, act, enlarge }}
+                  pending={waitingInChat ? studio.nodes[p.node] : ""}
+                  s={card}
+                />
               )}
-            {(ready || waitingInChat) && (
-              <Room
-                key={card.id}
-                {...{ studio, busy, act, enlarge }}
-                pending={waitingInChat ? studio.nodes[p.node] : ""}
-                s={card}
-              />
-            )}
-            {done && (
-              <Report
-                studio={{
-                  ...studio,
-                  repeatGaps: (scope: string[]) => {
-                    edit({ ...initial, scope });
-                    go("home");
-                  },
-                }}
-                enlarge={enlarge}
-                s={card}
-              />
-            )}
-          </>
-        )}
-      </main>
-      {cfg && (
-        <Settings
-          studio={studio}
-          close={() => settings(false)}
-          save={async () => {
-            let v = await refresh();
-            settings(false);
-            saved(v.config.configured);
-            err("");
-          }}
-        />
-      )}
-      {zoom && (
-        <div role="dialog" className="imgLayer" onClick={() => enlarge("")}>
-          <button onClick={() => enlarge("")}>
-            <X /> 关闭
-          </button>
-          <div className="zoomBar" onClick={(e) => e.stopPropagation()}>
-            <button
-              aria-label="缩小"
-              disabled={scale <= 50}
-              onClick={() => magnify((v) => v - 25)}
-            >
-              −
-            </button>
-            <span>{scale}%</span>
-            <button
-              aria-label="放大"
-              disabled={scale >= 350}
-              onClick={() => magnify((v) => v + 25)}
-            >
-              ＋
-            </button>
-          </div>
-          <img
-            style={{ width: scale + "%" }}
-            src={zoom}
-            onClick={(e) => e.stopPropagation()}
-            alt="放大查看拓扑材料"
+              {done && (
+                <Report
+                  studio={{
+                    ...studio,
+                    repeatGaps: (scope: string[]) => {
+                      if (card?.audit_context?.id)
+                        return fromAudit(card, card, scope);
+                      edit({
+                        ...initial,
+                        scope,
+                        difficulty: card?.difficulty || initial.difficulty,
+                      });
+                      go("home");
+                      requestAnimationFrame(() => beginPractice());
+                    },
+                  }}
+                  enlarge={enlarge}
+                  s={card}
+                />
+              )}
+            </>
+          )}
+        </main>
+        {cfg && (
+          <Settings
+            studio={studio}
+            close={() => settings(false)}
+            save={async () => {
+              let v = await refresh();
+              settings(false);
+              saved(page !== "audit" && v.config.configured);
+              err("");
+            }}
           />
-        </div>
-      )}
-    </div>
+        )}
+        {zoom && (
+          <div
+            {...imageDialog}
+            aria-label="放大查看拓扑材料"
+            className="imgLayer"
+            onClick={() => enlarge("")}
+          >
+            <button onClick={() => enlarge("")}>
+              <X /> 关闭
+            </button>
+            <div className="zoomBar" onClick={(e) => e.stopPropagation()}>
+              <button
+                aria-label="缩小"
+                disabled={scale <= 50}
+                onClick={() => magnify((v) => v - 25)}
+              >
+                −
+              </button>
+              <span>{scale}%</span>
+              <button
+                aria-label="放大"
+                disabled={scale >= 350}
+                onClick={() => magnify((v) => v + 25)}
+              >
+                ＋
+              </button>
+            </div>
+            <img
+              style={{ width: scale + "%" }}
+              src={zoom}
+              onClick={(e) => e.stopPropagation()}
+              alt="放大查看拓扑材料"
+            />
+          </div>
+        )}
+      </div>
+    </ProjectGuide>
   );
 }
 createRoot(document.getElementById("root")!).render(

@@ -123,3 +123,6 @@ xlsxwriter==3.3.6
     # via
     #   -c requirements.txt
     #   python-pptx
+cffi==2.1.1
+cryptography==51.0.1
+pycparser==3.12 ; implementation_name != 'PyPy'

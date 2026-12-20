@@ -40,15 +40,19 @@ async def fake(profile, system, user, images=(), probe=False):
             assert len(images) > 0
             title = "虚构实验室接入拓扑"
             where = "图 1 · 中间"
-            details = "PC1 和 PC2 通过 SW1 接入，SW1 仅画出一条到 R1 的上联。"
+            details = "PC1 和 PC2 直接连接到 SW1，SW1 另有一条到 R1 的上联。"
         elif op == "document":
-            title = "机房地址规划"
+            title = (
+                "门诊网络打印方案" if "门诊电脑" in p["material"] else "机房地址规划"
+            )
             where = "文本第 1 行"
             details = p["material"][:80]
         else:
             title = p["topic"] or "虚构机房扩容"
             where = "业务区域"
             details = "虚构教学区有 27 个终端和 1 个网关，地址规划为 192.0.2.0/27。"
+        if op == "generate" and "5-3 VLAN" in system and "1-1 概述" not in system:
+            details = "教学区和访客区需要通过 VLAN 隔离。"
         d = dict(
             title=title,
             brief="说明终端的访问路径，并验证关键业务可用。",
@@ -56,6 +60,16 @@ async def fake(profile, system, user, images=(), probe=False):
             unknown=["网关配置与实际连通性有待确认。"],
             steps=["列出终端和业务。", "画出请求与回程。", "核对模拟结果。"],
         )
+        if op == "image":
+            d["facts"][0]["links"] = [
+                dict(
+                    a="SW1",
+                    kind_a="交换机",
+                    b=k,
+                    kind_b=("路由器" if k == "R1" else "终端"),
+                )
+                for k in ("PC1", "PC2", "R1")
+            ]
     elif op == "diagnose":
         d = dict(
             verdict="共享接入适合小规模教学，但需核对单链路中断时的业务要求。",
@@ -65,25 +79,64 @@ async def fake(profile, system, user, images=(), probe=False):
             topics=["访问路径", "上联影响", "地址容量", "扩容条件", "对照验证"],
         )
     elif op == "ask":
-        n = len(p["history"])
-        q = (
-            (
-                "从 PC1 访问 R1 时，SW1 负责什么？"
-                if p["mode"] == "拓扑图答辩"
-                else "哪些终端需要同时访问这项业务？"
+        n = p["completed_count"]
+        focus = p["anchor"]
+        detail = p["project"]["facts"][0]["detail"]
+        what = "教学区" if "教学区" in detail else ("机房" if "机房" in detail else "")
+        if "图书检索" in detail:
+            what = "图书检索"
+        if p.get("structure") and p["follow"]:
+            q = "SW1 连接 PC1 时负责什么？"
+        elif p.get("structure"):
+            q = (
+                "从这些连接看，SW1 属于哪一层？"
+                if p.get("rewrite")
+                else "SW1 直接连接 PC1 和 PC2，更像哪一层的设备？"
             )
-            if not n
-            else (
-                "你提到了网关，怎样判断地址需求是否包含它？"
-                if p["follow"] and n == 1
-                else f"第 {n + 1} 轮，你将如何验证{p['topic']}？"
+        elif "门诊电脑" in detail:
+            q = [
+                "门诊电脑共用一台网络打印机，交换机在这里起什么作用？",
+                "门诊电脑发出打印数据后，交换机对这份数据做什么？",
+                "想验证门诊电脑真的能打印，你会做什么测试？",
+            ][n]
+        elif p.get("rewrite"):
+            q = f"在{what or '这个项目'}中，{focus}能帮用户做什么？"
+        elif not n and "SW1" in detail and "R1" in detail and "PC1" in detail:
+            q = "从 PC1 访问 R1 时，SW1 负责什么？"
+        elif not n and "VLAN" in detail:
+            q = f"在{what or '这个项目'}中，划分 VLAN 有什么用？"
+        elif "叫号" in detail:
+            q = (
+                "门诊叫号时，交换机起什么作用？"
+                if not n
+                else "门诊叫号时交换机要怎样处理收到的数据？"
             )
-        )
+        elif p["follow"] and "网关" in detail:
+            q = (
+                "机房电脑把数据交给网关后，网关要做什么？"
+                if "机房" in detail
+                else "教学区电脑访问外网时网关起什么作用？"
+            )
+        else:
+            intents = [
+                "有什么作用",
+                "能怎样帮助用户通信",
+                "出了问题会影响什么",
+                "怎样验证运行情况",
+                "怎样支持用户访问",
+                "需要什么条件才能工作",
+                "还能怎样检查",
+                "失效会影响谁",
+                "能解决什么困难",
+                "可以如何验证",
+            ]
+            q = f"{what or '项目'}中的{focus}{intents[n]}？"
         d = dict(
-            ref=1,
+            ref=p["ref"],
             question=q,
-            hint="先沿图中一条路径依次说出经过的设备。",
-            change="新增六个终端" if p["index"] == 3 else "",
+            hint="想想数据要从哪里发到哪里。",
+            accept="说明设备在这项通信中的具体作用。",
+            change="",
         )
     elif op in ("evaluate", "resolve"):
         need = len(p["history"][-1]["answer"]) < 14
@@ -96,6 +149,17 @@ async def fake(profile, system, user, images=(), probe=False):
             if op == "evaluate" and "192.0.2.0/27" in p["history"][-1]["answer"]
             else [],
         )
+        if "门诊电脑" in p["history"][-1]["question"]:
+            explained = "转发" in p["history"][-1]["answer"]
+            d.update(
+                status="已说明" if explained else "需补充",
+                comment="你说清了交换机会在门诊电脑和打印机之间转发数据。"
+                if explained
+                else "你说出了连接设备的作用，再想想数据是怎样送到打印机的。",
+                gap="" if explained else "试着说出一个转发动作。",
+                action="推进" if explained else "追问",
+                reference="交换机把电脑和打印机连接起来，在二者之间转发数据。",
+            )
     else:
         d = dict(
             summary="已尝试说明访问路径。请把验证记录与判断对应。",

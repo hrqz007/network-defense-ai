@@ -54,11 +54,12 @@ export default function Admin() {
       >
         <Btn onClick={() => run(reload)}>刷新</Btn>
       </Heading>
-      <div className="tabs">
+      <div className="tabs adminTabs" role="group" aria-label="管理栏目">
         {["用户管理", "模型与限额", "操作日志", "模型日志", "备份恢复"].map(
           (v, i) => (
             <button
               key={v}
+              aria-pressed={page === i}
               className={page === i ? "active" : ""}
               onClick={() => set(i)}
             >
@@ -67,7 +68,7 @@ export default function Admin() {
           ),
         )}
       </div>
-      <section className="panel">
+      <section className="panel adminPane">
         {page === 0 && (
           <>
             <div className="sectionHead">
@@ -81,7 +82,7 @@ export default function Admin() {
                 创建用户
               </Btn>
             </div>
-            <div className="scroll">
+            <div className="scroll accountTable">
               <table>
                 <thead>
                   <tr>
@@ -101,6 +102,7 @@ export default function Admin() {
                       <td>{v.enabled ? "正常" : "停用"}</td>
                       <td>
                         <Btn
+                          aria-label={"管理 " + v.name + "（" + v.login + "）"}
                           disabled={v.id === h.user.id}
                           onClick={() => user({ ...v, password: "" })}
                         >
@@ -153,7 +155,7 @@ export default function Admin() {
                           ][n]
                         }
                         check={j === "stream"}
-                        type={j === "secret" ? "password" : "text"}
+                        {...(j === "secret" ? { type: "password" } : {})}
                         placeholder={
                           j === "secret" && settings[k].configured
                             ? "已设置，留空保留"
@@ -187,24 +189,31 @@ export default function Admin() {
                 />
               ))}
             </div>
-            <Btn
-              kind="primary"
-              onClick={() =>
-                run(async () => {
-                  const x = structuredClone(settings);
-                  delete x.text.configured;
-                  delete x.vision.configured;
-                  await api("admin/settings", x, "PUT");
-                  await reload();
-                }, "已更新设置")
-              }
-            >
-              保存系统配置
-            </Btn>
+            <div className="courseActions">
+              <Btn
+                kind="primary"
+                onClick={() =>
+                  run(async () => {
+                    const x = structuredClone(settings);
+                    delete x.text.configured;
+                    delete x.vision.configured;
+                    await api("admin/settings", x, "PUT");
+                    await reload();
+                  }, "已更新设置")
+                }
+              >
+                保存系统配置
+              </Btn>
+            </div>
           </>
         )}
         {page === 2 && (
-          <div className="scroll">
+          <div
+            className="scroll logTable"
+            aria-label="操作日志"
+            role="region"
+            tabIndex={0}
+          >
             <table>
               <thead>
                 <tr>
@@ -228,7 +237,12 @@ export default function Admin() {
           </div>
         )}
         {page === 3 && (
-          <div className="scroll">
+          <div
+            className="scroll logTable"
+            aria-label="模型日志"
+            role="region"
+            tabIndex={0}
+          >
             <table>
               <thead>
                 <tr>

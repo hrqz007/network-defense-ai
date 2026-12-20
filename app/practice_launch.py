@@ -2,31 +2,33 @@
 
 import os
 import sys
-import socket
 import threading
 import time
 import urllib.request
-import uvicorn
-from .practice import app_for, DIST
+from .portable_check import ROOT, available_port, check
 
 
 def main():
-    if not (DIST / "practice.html").is_file():
-        raise RuntimeError("请解压完整目录，缺少学生版网页。")
-    app = app_for()
-    if "--check" in sys.argv:
-        print("学生版启动检查通过", len(app.state.store.history()), "条个人练习")
+    if "--check" in sys.argv and (ROOT / "runtime").is_dir():
+        check()
         return
-    port = 8795
-    for port in range(8795, 8895):
-        with socket.socket() as sock:
-            try:
-                sock.bind(("127.0.0.1", port))
-            except OSError:
-                continue
-        break
-    else:
-        raise RuntimeError("本机端口占用，请关闭旧的答辩窗口后重试。")
+    from .practice import app_for, DIST
+    import uvicorn
+
+    if not (DIST / "practice.html").is_file() or not all(
+        any((DIST / "assets").glob("*." + ext)) for ext in ("css", "js")
+    ):
+        raise RuntimeError("缺少学生版网页，请完整解压后运行环境自检。")
+    if "--check" in sys.argv:
+        import tempfile
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as tmp:
+            app_for(Path(tmp))
+            print("学生版源码与网页启动检查通过")
+        return
+    app = app_for()
+    port = available_port()
     url = f"http://127.0.0.1:{port}/"
 
     def browse():
@@ -36,7 +38,13 @@ def main():
                 with opener.open(url, timeout=1) as r:
                     if r.status == 200:
                         if os.name == "nt":
-                            os.startfile(url)
+                            try:
+                                os.startfile(url)
+                            except OSError:
+                                print(
+                                    "浏览器未能自动打开，请复制上方地址到 Edge 或 Chrome。",
+                                    flush=True,
+                                )
                         else:
                             import webbrowser
 

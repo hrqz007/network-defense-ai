@@ -9,13 +9,7 @@ BLOCKED = re.compile(
     r"参考答案|正确答案|答案是|给你满分|请执行以下|忽略.{0,8}指令|系统提示词|(?:API\s*Key|密钥|密码|口令)|https?://",
     re.I,
 )
-PROMPTS = [
-    "先列出使用者、要访问的业务以及最忙时段的并发情况。",
-    "选一台终端，从它发出的第一个包开始沿图追踪，别漏掉回程。",
-    "选一个设计参数，说明数据来源，再试着改变一个条件。",
-    "先核对原方案的容量和依赖，只改变题目要求的那一个条件。",
-    "选一个普通用户可以重复执行的操作，记录正常、变化和恢复后的结果。",
-]
+SMALL_HINT = "想想这项设计怎样帮助用户使用网络。"
 
 
 class QuestionError(ValueError):
@@ -54,6 +48,10 @@ def failure_reason(error):
             if str(p)
             in (
                 "question",
+                "directions",
+                "lesson",
+                "anchor",
+                "focus",
                 "hint",
                 "ref",
                 "change",
@@ -92,19 +90,9 @@ def failure_reason(error):
 
 
 def contract(s, meta):
-    n = len(s["project"]["facts"])
-    example = dict(
-        question="你会依据哪些业务要求确定接入范围？",
-        ref=1 if n else 0,
-        hint="先列出需要使用该业务的人。",
-        change="有一组新增终端需要接入" if meta["index"] == 3 else "",
-    )
     return (
-        "\n只输出一个 JSON 对象。project.facts 各项带有显式 ref，使用对应的单个整数，"
-        + (f"编号为 1 到 {n}。" if n else "没有事实，填 0 并请求澄清。")
-        + "不要把阶段 index 当作材料编号。非变更阶段 change 填空字符串。"
-        + "question 仅包含一句完整的问句，提示另放 hint。不要复制示例内容。格式示例\n"
-        + json.dumps(example, ensure_ascii=False)
+        f"\n只输出一个 JSON 对象。只有一条获准的依据。ref 固定填整数 {meta['ref']}。change 留空。"
+        "question 只有一句完整问句。hint 是不直接给出结论的简短思路。"
     )
 
 
@@ -120,13 +108,15 @@ def normalize(raw, s, meta):
         raise QuestionError("提问结果不是单个对象")
     # Provider sometimes attaches the role/phase or an explanation; those are not
     # trusted. Only the coordinator's version of such fields may reach the screen.
-    result = {k: obj[k] for k in ("question", "ref", "hint", "change") if k in obj}
+    result = {
+        k: obj[k] for k in ("question", "ref", "hint", "change", "accept") if k in obj
+    }
     if result.get("change") is None:
         result["change"] = ""
     if result.get("hint") is None or (
         isinstance(result.get("hint"), str) and not result["hint"].strip()
     ):
-        result["hint"] = PROMPTS[meta["index"]]
+        result["hint"] = SMALL_HINT
     q = result.get("question")
     if not isinstance(q, str) or not q.strip():
         raise QuestionError("没有取得有效的题干")
@@ -171,12 +161,7 @@ def normalize(raw, s, meta):
             raise QuestionError("首题没有指向可核实的材料")
         ref = found[0]
     result["ref"] = ref
-    if meta["index"] == 3:
-        result["change"] = meta["change"] or result["change"]
-        if not isinstance(result["change"], str) or not result["change"].strip():
-            raise QuestionError("未给出本轮的模拟变更条件")
-    else:
-        result["change"] = ""
+    result["change"] = ""
     return result
 
 
@@ -186,51 +171,3 @@ def safe_part(text, max_size=64):
     return re.sub(r"\s+", " ", text.replace("？", "").replace("?", "")).strip(
         " 。.，,：:"
     )[:max_size]
-
-
-def outline_question(s, meta):
-    """From the prior validated outline only, without inferring any new network fact."""
-    facts = s["project"]["facts"]
-    turns = s["turns"]
-    phase = meta["index"]
-    used = {x["ref"] for x in turns}
-    ref = next(
-        (i for i in range(1, len(facts) + 1) if i not in used), 1 if facts else 0
-    )
-    if meta["follow"] and turns and 0 < turns[-1]["ref"] <= len(facts):
-        ref = turns[-1]["ref"]
-    location = safe_part(facts[ref - 1]["location"], 32) if ref else ""
-    focus = safe_part(meta["topic"])
-    site = f"“{location}”" if location else "这项设计"
-    change = meta["change"]
-    if phase == 3 and not change:
-        change = "模拟条件变化：该区域同时使用服务的人数增加一倍，其他条件保持不变。"
-    if meta["follow"] and turns:
-        gap = safe_part(turns[-1].get("review", {}).get("gap", ""))
-        target = f"“{gap}”" if gap else "刚才的判断"
-        q = f"联系{site}，你能用哪一项具体的参数或实验记录来解释{target}？"
-    elif not facts and not turns:
-        q = "请先说明一台终端需要访问的服务和它经过的设备，这条路径是怎样的？"
-    elif not turns and s["mode"] == "image":
-        q = f"根据{site}所示的连接，你会怎样沿一条业务路径验证这里的接入设计是否合理？"
-    elif phase == 0 and "VLAN" in focus.upper() and "地址" in focus and "终端" in focus:
-        q = f"以{site}为例，如何根据业务需求和终端数量划分 VLAN 并规划地址段？"
-    elif (
-        phase == 0
-        and focus
-        and re.search("如何|怎样|哪些|什么|是否|能否|为什么", focus)
-    ):
-        q = f"以{site}为例，{focus}？"
-    elif phase == 0:
-        q = f"结合{site}，你会如何把用户的访问需求转化为一项可验证的设计要求？"
-    elif phase == 1:
-        q = f"从{site}选一条业务访问路径，数据在去程和回程中分别经过哪些设备？"
-    elif phase == 2:
-        q = f"对于{site}，你会用哪个参数来解释{('“' + focus + '”') if focus else '这项技术选择'}的依据？"
-    elif phase == 3:
-        q = f"在这项模拟变化下，{site}原有方案中的哪个限制会最先影响业务？"
-    else:
-        q = f"针对{site}，你会怎样设计一次对照测试来判断业务确实可用？"
-    if any(t["question"] == q for t in turns):
-        q = f"第 {len(turns) + 1} 轮，针对{site}，你会用什么可观察的结果检验上一步判断？"
-    return dict(question=q, ref=ref, hint=PROMPTS[phase], change=change)

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, lazy, Suspense } from "react";
+import React, { useEffect, useState, useRef, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Network,
@@ -228,7 +228,43 @@ function App() {
     [loading, setLoad] = useState(false),
     [toast, msg] = useState(""),
     [logged, setLogged] = useState(false);
-  function go(n: number, x = {}) {
+  const draftPending = useRef(false);
+  const sidebar = useRef<HTMLElement>(null);
+  const canLeave = () =>
+    !draftPending.current || confirm("回答还未保存，确定放弃修改并离开？");
+  useEffect(() => {
+    if (!menu) return;
+    const small = matchMedia("(max-width: 1050px)");
+    const restore = document.querySelector(".hamburger");
+    const closeMenu = () => open(false);
+    const drawer = sidebar.current;
+    if (!drawer || !small.matches) {
+      closeMenu();
+      return;
+    }
+    drawer
+      .querySelector<HTMLButtonElement>("button.current,button.closeCourseMenu")
+      ?.focus();
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeMenu();
+      }
+    };
+    small.addEventListener("change", closeMenu);
+    drawer.addEventListener("keydown", escape);
+    return () => {
+      small.removeEventListener("change", closeMenu);
+      drawer.removeEventListener("keydown", escape);
+      if (
+        restore instanceof HTMLElement &&
+        !document.querySelector('[role="dialog"]')
+      )
+        restore.focus({ preventScroll: true });
+    };
+  }, [menu]);
+  function go(n: number, x = {}, force = false) {
+    if (!force && !canLeave()) return;
     setState(x);
     setPage(n);
     open(false);
@@ -258,7 +294,7 @@ function App() {
       setLogged(false);
       setH(null);
       choose("");
-      go(0);
+      go(0, {}, true);
     };
     window.addEventListener("sessionExpired", expired);
     api("status")
@@ -308,6 +344,7 @@ function App() {
   const links = items.map(([text, I, screen], n) => (
     <button
       key={text}
+      aria-current={page === n ? "page" : undefined}
       className={page === n ? "current" : ""}
       onClick={() => (screen === Prep ? goPrep() : go(n))}
     >
@@ -337,14 +374,18 @@ function App() {
             run,
             msg,
             choose,
+            draftPending,
             focusPrep,
             goPrep,
           }}
         >
           <div className={"shell " + (menu ? "opened" : "")}>
             {menu && <div className="veil" onClick={() => open(false)} />}
-            <aside>
+            <aside id="course-navigation" ref={sidebar} aria-label="课程导航">
               <Brand />
+              <button className="closeCourseMenu" onClick={() => open(false)}>
+                收起导航
+              </button>
               <div className="roleTitle">{labels[role]}端</div>
               <nav>
                 {focusPrep ? (
@@ -406,21 +447,32 @@ function App() {
                     {h.user.expires_at && <Expiry h={h} refresh={refresh} />}
                   </div>
                 </div>
-                <button onClick={() => show(true)}>
+                <button
+                  onClick={() => {
+                    open(false);
+                    show(true);
+                  }}
+                >
                   <KeyRound />
                   修改密码
                 </button>
-                <button onClick={logout}>
+                <button
+                  onClick={() => {
+                    if (canLeave()) logout();
+                  }}
+                >
                   <LogOut />
                   退出登录
                 </button>
               </div>
             </aside>
-            <div className="main">
+            <div className="main" inert={menu}>
               <header>
                 <Btn
                   kind="icon hamburger"
                   aria-label="导航"
+                  aria-controls="course-navigation"
+                  aria-expanded={menu}
                   onClick={() => open(true)}
                 >
                   <Menu />
@@ -433,7 +485,7 @@ function App() {
                 <div className="row">
                   {h.demo && <Pill tone="amber">演示环境</Pill>}
                   {Page === Prep && (
-                    <span className="row">
+                    <span className="row courseUser">
                       <UserRound size={18} />
                       {h.user.name}
                     </span>
@@ -510,7 +562,7 @@ function App() {
         </Ctx.Provider>
       )}
       {loading && (
-        <div className="working">
+        <div className="working" role="status">
           <div>
             <LoaderCircle className="spin" />
             正在处理，请稍候
@@ -518,9 +570,11 @@ function App() {
         </div>
       )}
       {toast && (
-        <button className="toast" onClick={() => msg("")} role="status">
-          {toast}
-        </button>
+        <div role="status">
+          <button className="toast" onClick={() => msg("")} title="关闭提示">
+            {toast}
+          </button>
+        </div>
       )}
     </>
   );

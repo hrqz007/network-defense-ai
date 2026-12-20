@@ -1,6 +1,6 @@
 {
   "name": "network-defense-ai",
-  "version": "2.2.2",
+  "version": "7.0.0",
   "license": "MIT",
   "private": true,
   "type": "module",
@@ -12,17 +12,19 @@
     "build:all": "npm run build && vite build --config vite.practice.config.ts"
   },
   "dependencies": {
+    "echarts": "^6.0.0",
     "lucide-react": "^0.552.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "echarts": "^6.0.0"
+    "saxes": "6.0.0",
+    "twofish-ts": "1.0.2"
   },
   "devDependencies": {
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
-    "typescript": "~5.9.3",
-    "vite": "^7.2.2",
     "@vitejs/plugin-react": "^5.1.0",
-    "prettier": "^3.7.4"
+    "prettier": "^3.7.4",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.2"
   }
 }

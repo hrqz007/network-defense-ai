@@ -87,7 +87,7 @@ def main():
             str(target / "python.exe"),
             "-B",
             "-c",
-            'import fastapi,sqlite3,httpx,uvicorn,docx,pptx,openpyxl,pypdfium2,PIL,ctypes; print("portable imports OK")',
+            'import cryptography,fastapi,sqlite3,httpx,uvicorn,docx,pptx,openpyxl,pypdfium2,PIL,ctypes; print("portable imports OK")',
         ],
         check=True,
     )

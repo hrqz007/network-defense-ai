@@ -2,7 +2,7 @@
 
 import re
 from .catalog import scenarios
-from .syllabus import CARDS
+from . import scaffold, syllabus
 
 GUIDES = [
     (
@@ -125,17 +125,56 @@ def example(op, p, s):
     """Rule-based examples only. Real student practice uses the external workflow."""
     guide = guide_for(s["topic"] + "\n" + s["text"])
     g = guide["steps"]
+    if s["mode"] == "image" and s.get("project"):
+        g = s["project"]["steps"]
     if op == "generate":
         title = s["topic"][:75] or guide["title"]
+        goal = guide["goal"]
+        scope = s.get("scope")
+        if scope and not any(
+            syllabus.match(syllabus.CARDS[k], guide["sample"] + goal) for k in scope
+        ):
+            card = syllabus.CARDS[scope[0]]
+            tag = next(
+                (
+                    tag
+                    for tag in card["tags"]
+                    if not scaffold.too_hard(tag, 0)
+                    and not syllabus.contains_unselected_topic(scope, tag)
+                ),
+                card["name"],
+            )
+            goal = (
+                "机房终端需要通过 DHCP 自动获取地址。"
+                if tag == "DHCP" and "机房" in title
+                else f"终端需要通过 {tag} 完成一次通信测试。"
+            )
         return dict(
             title=title,
-            brief="教学示例 · " + guide["goal"],
+            brief="教学示例 · " + goal,
             facts=[
                 dict(location="模拟条件", detail=guide["sample"]),
-                dict(location="验收目标", detail=guide["goal"]),
+                dict(location="验收目标", detail=goal),
             ],
             unknown=["说明自己的设计边界和假设。"],
             steps=g,
+        )
+    if op == "image":
+        return dict(
+            title=s["topic"][:75] or "看图自练",
+            brief="图片供你自己观察。练习只使用你写的说明，没有调用 AI 识图。",
+            facts=[
+                dict(location=f"看图笔记 {i + 1}", detail=line[:280])
+                for i, line in enumerate(
+                    [line for line in s["text"].splitlines() if line.strip()][:12]
+                )
+            ],
+            unknown=["请自行对照原图核对设备名称、连线和配置。"],
+            steps=[
+                "说清希望实现的一项业务。",
+                "说明接入设备在通信中的作用。",
+                "说一个可以在模拟器中验证的操作。",
+            ],
         )
     if op == "document":
         lines = [v for v in s["text"].splitlines() if v.strip()]
@@ -151,92 +190,27 @@ def example(op, p, s):
         )
     if op == "diagnose":
         return dict(
-            verdict="示例练习仅按材料关键词组织问题，设计合理性请结合实测核对。",
+            verdict=s["overview"]["design"] + "。" + s["overview"]["rationale"]
+            if s.get("overview")
+            else "工程自练按文件内的直连关系出题。可在工程明细里核对端口，连通性需要另做仿真。"
+            if s.get("packet")
+            else "看图自练不判断拓扑是否合理。你可以放大图片，逐条核对自己写的连线。"
+            if s["mode"] == "image"
+            else "示例练习仅按材料关键词组织问题，设计合理性请结合实测核对。",
             strengths=[],
-            risks=[g[0]],
-            tests=[c["verify"] for c in p.get("lab_checks", [])] or [g[2]],
+            risks=[] if s["mode"] == "image" else [g[0]],
+            tests=[c["verify"] for c in p.get("lab_checks", [])]
+            or (s["project"]["steps"][-1:] if s["mode"] == "image" else [g[2]]),
             topics=[guide["goal"], g[1], guide["knowledge"], "分析单一条件变化", g[2]],
             tools=[],
         )
-    if op == "ask":
-        prev = s["turns"][-1] if s["turns"] else {}
-        n = len(s["turns"])
-        j = p["index"]
-        k = 1 if prev.get("index") == j else 0
-        info = s["project"]["facts"]
-        ref = (
-            next(
-                (
-                    i + 1
-                    for i, f in enumerate(info)
-                    if "/" in f["detail"] or "VLAN" in f["detail"]
-                ),
-                1,
-            )
-            if j in [1, 2, 3]
-            else 1
-        )
-        what = info[ref - 1]["detail"][:42]
-        ques = [
-            [
-                "在「"
-                + s["project"]["title"][:36]
-                + "」里，用户完成什么操作才算项目可用？",
-                "你准备怎样把这个需求转化为可测量的验收条件？",
-            ],
-            [
-                "结合「" + what + "」，请说明一台终端到目标服务的访问路径？",
-                "如果路径中有多个网段，响应数据如何返回原终端？",
-            ],
-            [
-                "结合「" + what + "」，哪项参数最影响你刚才的技术选择？",
-                "如果采用另一种设计，你将付出什么代价？",
-            ],
-            ["这项变化最先影响原方案的哪个环节？", "调整以后，你怎样保留原有业务？"],
-            ["你准备用什么实验验证这套方案？", "恢复原始条件后，你将对照哪两份记录？"],
-        ][j][k]
-        if p["follow"]:
-            ques = (
-                "你刚才说「"
-                + prev["answer"][:36].replace("？", "").replace("?", "")
-                + "」，"
-                + (
-                    "能举一个具体验证现象吗？"
-                    if p["depth"] == 2
-                    else "能用项目里的一个参数或路径说明理由吗？"
-                )
-            )
-        ques = ques[:-1].replace("?", "").replace("？", "") + "？"
-        if any(t["question"] == ques for t in s["turns"]):
-            ques = f"第 {n + 1} 轮，请换一个具体业务场景验证刚才的判断，先看哪项记录？"
-        return dict(
-            question=ques,
-            hint=g[0 if j == 0 else 1 if j < 3 else 2],
-            ref=ref,
-            change=guide["change"] if j == 3 else "",
-        )
     if op in ("evaluate", "resolve"):
         t = s["turns"][-1]
-        a = t["answer"]
-        need = len(a) < 22 or not re.search(
-            r"\d|因为|因此|先|验证|记录|考虑|路径|网关|对照", a
-        )
-        comment = (
-            "请补充一个实际用户、关键参数或具体验证现象。"
-            if need
-            else "已记录你的说明，下一步可用一组对照实验检验它。"
-        )
-        if re.search(r"/27.{0,12}32.{0,6}可用", a):
-            comment = "请区分地址总数和普通局域网中的可分配地址数。"
-            need = True
+        need = scaffold.stuck(t)
         return dict(
             status="需补充" if need else "待验证",
-            comment=comment,
-            gap=(
-                CARDS[t["lesson"]]["verify"]
-                if s.get("scope") or t.get("lesson", "").startswith("R")
-                else g[min(t["index"], 2)]
-            ),
+            comment="已记录。展开参考回答，看看你有没有说到这个要点。",
+            gap=t["hint"] if need else "",
             action="追问" if need else "推进",
             tools=[],
         )
@@ -253,6 +227,6 @@ def example(op, p, s):
                 "试着用一分钟讲清一个选择和一项验证。",
             ]
         ],
-        retry="如果" + guide["change"] + "，你准备先验证什么？",
+        retry=s["turns"][-1]["question"],
         resources=[guide["lab"]],
     )

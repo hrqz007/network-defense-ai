@@ -133,7 +133,10 @@ def extract(name, raw, save, preview_size=(1600, 2000)):
                 tab += 1
                 loc = f"表 {tab}"
                 for j, r in enumerate(part.rows, 1):
-                    put(f"{loc} · 第 {j} 行", " | ".join(c.text for c in r.cells))
+                    put(
+                        f"{loc} · 第 {j} 行",
+                        " | ".join(" ".join(c.text.splitlines()) for c in r.cells),
+                    )
             else:
                 para += 1
                 loc = f"第 {para} 段"

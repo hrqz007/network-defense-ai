@@ -1,0 +1,11 @@
+upstream/
+worker.cjs
+*.test.cjs
+OPL-LICENSE
+OPL-NOTICE
+reports/
+node_modules/
+*.pkt
+*.pka
+*.log
+__pycache__/

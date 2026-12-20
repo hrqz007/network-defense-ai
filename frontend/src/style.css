@@ -408,7 +408,7 @@ header,
 .empty svg {
   color: #7b9cb6;
 }
-.shell aside {
+.shell > aside {
   width: var(--side);
   position: fixed;
   inset: 0 auto var(--credit-height) 0;
@@ -1251,6 +1251,42 @@ pre {
   font-size: 13px;
   font-weight: 500;
 }
+.drop {
+  position: relative;
+  overflow-wrap: anywhere;
+}
+.drop input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.drop:focus-within {
+  outline: 3px solid #00796f;
+  outline-offset: 2px;
+}
+.shade:has(.dialog) {
+  grid-template-columns: minmax(0,1fr);
+  grid-template-rows: minmax(0,1fr);
+}
+.shade .dialog {
+  max-height: 100%;
+  overflow-wrap: anywhere;
+}
+.shade .dialog > .sectionHead {
+  flex: 0 0 auto;
+}
+.shade .dialogbody {overscroll-behavior: contain}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
 .shade,
 .veil,
 .working {
@@ -1347,11 +1383,11 @@ pre {
   :root {
     --side: 0px;
   }
-  .shell aside {
+  .shell > aside {
     display: none;
     width: 218px;
   }
-  .opened aside {
+  .shell.opened > aside {
     display: flex;
   }
   .hamburger.btn {
@@ -1561,5 +1597,166 @@ pre {
   * {
     animation: none !important;
     transition: none !important;
+  }
+}
+/* course pages */
+.shell .closeCourseMenu {
+  display: none;
+}
+.shell .courseUser {
+  min-width: 0;
+  flex-wrap: nowrap;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+.shell .heading > div,
+.shell h2,
+.shell .taskLine > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.shell .crumb {
+  min-width: 0;
+  overflow: hidden;
+}
+.shell .courseActions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 0;
+  margin: 12px 0 0;
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+.shell .courseActions > small {
+  margin-right: auto;
+  color: #435a70;
+}
+.shell
+  :is(.panel, .dialogbody):has(.courseActions)
+  :is(input, textarea, select, [tabindex], button) {
+  scroll-margin-bottom: 100px;
+}
+.shell .courseActions .btn {
+  min-height: 40px;
+  scroll-margin-bottom: 0;
+}
+.shell .courseCalcRow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.shell .courseCalcRow .field {
+  margin: 0;
+}
+.shell .courseCalcRow .btn {
+  align-self: end;
+  height: 40px;
+}
+.shell .courseAttach {
+  position: relative;
+  min-height: 40px;
+}
+.shell .courseAttach:focus-within {
+  outline: 2px solid var(--accent);
+}
+.shell .courseAttach input {
+  opacity: 0;
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  height: 100%;
+}
+.shell .adminTabs {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.shell .adminPane .two > div {
+  min-width: 0;
+}
+@media (max-width: 1050px) {
+  .shell .closeCourseMenu {
+    display: block;
+    text-align: center;
+    padding: 9px;
+    border: 1px solid #698aa8;
+    border-radius: 7px;
+    margin: 16px 0 0;
+    color: #fff;
+  }
+  .shell .roleTitle {
+    margin-top: 18px;
+  }
+  .shell.opened .main {
+    pointer-events: none;
+  }
+}
+@media (max-width: 740px) {
+  .shell .adminTabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(86px, 1fr));
+    gap: 5px;
+    border-bottom: 0;
+  }
+  .shell .adminTabs button {
+    border: 1px solid #d5e0ec;
+    background: white;
+    border-radius: 7px;
+    text-align: center;
+    padding: 8px 5px;
+    min-height: 40px;
+    font-size: 13px;
+    color: #435a70;
+  }
+  .shell .adminTabs button.active {
+    border-color: #158779;
+    background: #e2f5f2;
+    color: #006860;
+  }
+  .adminPane .accountTable td,
+  .adminPane .accountTable th {
+    padding: 8px 4px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-width: 34px;
+  }
+  .adminPane .accountTable td:nth-child(3) {
+    min-width: 48px;
+  }
+  .adminPane .accountTable th:last-child,
+  .adminPane .accountTable td:last-child {
+    text-align: right;
+  }
+  .adminPane .accountTable td .btn {
+    padding-inline: 8px;
+  }
+  .adminPane .logTable table {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .adminPane .logTable th {
+    white-space: nowrap;
+  }
+  .adminPane .logTable :is(td, th) {
+    padding: 8px 5px;
+  }
+  .shell .room:has(.compose) .chat {
+    grid-row: 1;
+  }
+  .shell .courseActions {
+    gap: 7px;
+    padding: 10px 0;
+  }
+}
+@media (max-height: 420px) {
+  .shell .courseActions {
+    position: static;
   }
 }

@@ -1,0 +1,611 @@
+/* Shared project workspace. Keep the guide and next action in the first viewport. */
+.pd {
+  min-width: 0;
+  margin: 0 0 26px;
+  color: #15334b;
+}
+.pdTools,
+.pdResume,
+.pdActions,
+.pd .pgHome h2,
+.pdEvent > div,
+.pgOptions,
+.pgOptions label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.pdTools {
+  margin: 0 0 12px;
+  color: #006e66;
+}
+.pdTools select {
+  width: auto;
+  max-width: min(350px, 65%);
+  min-width: 100px;
+  min-height: 34px;
+  padding: 3px 26px 3px 0;
+  background-color: transparent;
+  border: none;
+  font-weight: 700;
+  font-size: 17px;
+  color: #16344b;
+  text-overflow: ellipsis;
+}
+.pdTools button,
+.pdResume button,
+.pdEvent button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  font-size: 14px;
+  font-weight: 550;
+  color: #006c65;
+  padding: 5px;
+  border-radius: 6px;
+}
+.pdTools button:hover,
+.pdResume button:hover,
+.pdEvent button:hover {
+  background: #daf4ed;
+}
+.pdTools button svg,
+.pdResume button svg,
+.pdEvent button svg {
+  width: 17px;
+  height: 17px;
+}
+.pdTools .pdNew {
+  margin-left: auto;
+}
+.pd .pgHome {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 0;
+  border-radius: 14px;
+  padding: 17px 20px;
+  background: linear-gradient(115deg, #e0f6ef, #f2f8ff);
+  border-color: #aadbd4;
+}
+.pd .pgHome h2 {
+  font-size: 19px;
+  color: #163950;
+  gap: 8px;
+}
+.pd .pgHome h2 svg {
+  color: teal;
+}
+.pd .pgHome textarea {
+  display: block;
+  width: 100%;
+  min-height: 66px;
+  height: 66px;
+  max-height: 190px;
+  resize: vertical;
+  padding: 12px 14px;
+  line-height: 1.5;
+  font-size: 15px;
+  border-color: #b8d8d8;
+  background: white;
+  color: #173553;
+  border-radius: 9px;
+}
+.pd .pgHome .pgChoices {
+  min-width: 0;
+}
+.pd .pgChoices button {
+  padding: 7px 11px;
+  min-height: 35px;
+  line-height: 1.4;
+  font-size: 14px;
+}
+.pd .pgChoices button:last-child {
+  margin-left: auto;
+}
+.pdSteps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 47%), 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.pdSteps button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 14px 17px;
+  border: 1px solid #d6e2ea;
+  background: white;
+  border-radius: 12px;
+  min-width: 0;
+}
+.pdSteps button:hover {
+  border-color: teal;
+  background: #f9fffe;
+}
+.pdSteps b {
+  font-size: 16px;
+  color: #143750;
+  display: block;
+}
+.pdSteps small {
+  display: block;
+  font-size: 13px;
+  color: #536d80;
+  margin-top: 4px;
+}
+.pdSteps svg:first-child {
+  color: #006e66;
+  background: #e0f5ef;
+  border-radius: 10px;
+  padding: 8px;
+  width: 40px;
+  height: 40px;
+  flex: none;
+}
+.pdSteps button:first-child svg:first-child {
+  color: #1b5896;
+  background: #e5f0ff;
+}
+.pdSteps button:nth-child(2) svg:first-child {
+  color: #68568a;
+  background: #eeeafb;
+}
+.pdSteps svg:last-child {
+  margin-left: auto;
+  width: 16px;
+  height: 16px;
+  color: #42667a;
+}
+.pdResume {
+  margin: 0 0 12px;
+  font-size: 14px;
+  gap: 8px;
+  padding: 9px 15px;
+  border-radius: 9px;
+  background: #eaf0f6;
+  min-width: 0;
+}
+.pdResume > div {
+  flex: 1 1 200px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.pdResume b {
+  font-size: 12px;
+  color: #526d7c;
+}
+.pdResume p {
+  margin: 3px 0 0;
+  line-height: 1.45;
+}
+.pdDialog {
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.pdDialog p {
+  margin: 6px 0 12px;
+}
+.pdDialog .field {
+  margin: 8px 0;
+}
+.pdLatest {
+  padding: 12px 14px;
+  margin: 14px 0;
+  background: #edf8f6;
+  border-radius: 10px;
+}
+.pdLatest .btn + .btn {
+  margin-left: 8px;
+}
+.pdEvent {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.pdEvent > div {
+  justify-content: space-between;
+}
+.pdEvent small {
+  color: #597286;
+  font-size: 13px;
+}
+.pdEvent p {
+  margin: 5px 0;
+}
+.pdActions {
+  margin: 10px 0;
+}
+.pgOptions {
+  justify-content: space-between;
+  padding: 7px 16px;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: #386070;
+}
+.pgOptions select {
+  padding: 3px 19px 3px 7px;
+  border-color: #c7dedb;
+  color: #00645c;
+  min-height: 30px;
+  font-size: 13px;
+  width: auto;
+}
+.pgOptions label {
+  gap: 5px;
+  cursor: pointer;
+}
+.pgOptions input {
+  width: 15px;
+  height: 15px;
+  accent-color: teal;
+}
+#practiceSetup {
+  scroll-margin-top: 82px;
+}
+@media (max-width: 890px) {
+  .pdSteps button {
+    padding: 10px;
+    gap: 7px;
+  }
+  .pdSteps svg:last-child {
+    display: none;
+  }
+  .pdSteps b {
+    font-size: 14px;
+  }
+  .pdSteps small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 650px) {
+  .pdTools {
+    gap: 5px;
+  }
+  .pdTools select {
+    font-size: 15px;
+    max-width: 48%;
+  }
+  .pdTools button {
+    font-size: 13px;
+  }
+  .pd .pgHome {
+    padding: 12px;
+    gap: 8px;
+  }
+  .pd .pgChoices button {
+    font-size: 12px;
+    padding: 6px;
+  }
+  .pd .pgHome textarea {
+    font-size: 14px;
+  }
+  .pdSteps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    margin: 10px 0;
+  }
+  .pdSteps button {
+    flex-direction: row;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 3px;
+    text-align: center;
+  }
+  .pdSteps button:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .pdSteps b {
+    font-size: 13px;
+  }
+  .pdSteps small {
+    display: none;
+  }
+  .pdSteps svg:first-child {
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+  }
+  .pdResume {
+    padding: 10px;
+  }
+  .pdResume > div {
+    flex-basis: 100%;
+  }
+  .pd {
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 390px) {
+  .pdSteps b {
+    font-size: 12px;
+    letter-spacing: -0.35px;
+  }
+  .pdTools select {
+    max-width: 60%;
+  }
+  .pd .pgChoices button:last-child {
+    flex-grow: 1;
+    justify-content: center;
+  }
+  .pd .pgChoices button {
+    padding: 5px;
+  }
+}
+
+.pdPreview {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pdResume .pdExpand {
+  padding: 2px 0;
+  min-height: 26px;
+  font-size: 13px;
+}
+.pdTools button,
+.pdResume button,
+.pdEvent button {
+  min-height: 36px;
+  min-width: 36px;
+  justify-content: center;
+}
+.pdSteps button span {
+  min-width: 0;
+}
+@media (max-width: 650px) {
+  .pdTools {
+    margin-bottom: 8px;
+    gap: 2px 5px;
+  }
+  .pdTools select {
+    flex: 1;
+    max-width: calc(100% - 164px);
+    min-width: calc(100% - 178px);
+    font-size: 15px;
+  }
+  .pdResume {
+    gap: 2px 8px;
+    margin-bottom: 8px;
+    padding: 8px 12px 4px;
+  }
+  .pdResume .pdExpand {
+    min-height: 32px;
+  }
+  .pdSteps b {
+    font-size: 14px;
+  }
+  .pd .pgChoices button {
+    font-size: 13px;
+    min-height: 40px;
+    padding: 6px 8px;
+  }
+  .pd .pgHome textarea {
+    height: 68px;
+    font-size: 16px;
+    padding: 9px 10px;
+  }
+}
+@media (max-width: 370px) {
+  .pd .pgChoices button {
+    flex: 1 1 auto;
+  }
+  .pd .pgChoices button:last-child {
+    flex-basis: 100%;
+  }
+  .pdSteps svg:first-child {
+    display: none;
+  }
+}
+
+.studyHeader,
+.studyBar,
+.studyBar label,
+.studyLedger button,
+.studyOther button,
+.studyBar button,
+.studyAdd,
+.studyRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.studyHeader {
+  justify-content: space-between;
+  margin: 20px 0 16px;
+  flex-wrap: wrap;
+}
+.studyHeader h1 {
+  font-size: clamp(22px, 2vw, 28px);
+  margin: 0;
+  line-height: 1.4;
+  color: #112e49;
+}
+.studyBar {
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  font-size: 14px;
+}
+.studyBar label {
+  font-weight: 600;
+}
+.studyNote {
+  color: #566f81;
+  font-size: 13px;
+}
+.studyBar select,
+.studyAdd select,
+.studyRow select {
+  width: auto;
+  background: #fff;
+  border: 1px solid #c6d6df;
+  border-radius: 8px;
+  color: #173856;
+  font-size: 14px;
+  padding: 6px 7px;
+  min-height: 34px;
+}
+.studyLedger button,
+.studyOther button,
+.studyBar button {
+  border: 0;
+  color: #006960;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 7px;
+  padding: 7px 3px;
+  cursor: pointer;
+  min-height: 35px;
+}
+.studyLedger button:hover,
+.studyOther button:hover,
+.studyBar button:hover {
+  background: #e8f5ee;
+}
+.studyOther {
+  display: flex;
+  justify-content: flex-end;
+  margin: 8px 0;
+}
+.studyLedger {
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.studyLedger p {
+  margin: 8px 0;
+  color: #496679;
+}
+.studyAdd,
+.studyRow {
+  flex-wrap: wrap;
+  padding: 9px 0;
+  border-bottom: 1px solid #dce6ed;
+}
+.studyRow span {
+  flex: 1;
+  font-size: 13px;
+  color: #506779;
+}
+.studyRow b {
+  min-width: 88px;
+}
+.studyAdd button {
+  background: #007464;
+  color: #fff;
+  padding: 6px 12px;
+}
+.studyAdd button:hover {
+  background: #006459;
+}
+.pdSteps.pdMentor {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.pdSteps.pdMentor button {
+  padding: 17px 14px;
+  gap: 10px;
+  border-radius: 12px;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+  line-height: 1.5;
+  min-height: 92px;
+}
+.pdSteps.pdMentor button:hover {
+  background: #f1fcfa;
+  border-color: #168274;
+}
+.pdSteps.pdMentor button:first-child svg:first-child {
+  background: #dff5ed;
+  color: #00776a;
+}
+.pdSteps.pdMentor button:nth-child(2) svg:first-child {
+  background: #e5effc;
+  color: #1c5d9c;
+}
+.pdSteps.pdMentor button:nth-child(3) svg:first-child {
+  background: #f9efe2;
+  color: #96530f;
+}
+.pdSteps.pdMentor button:nth-child(4) svg:first-child {
+  background: #eeebff;
+  color: #604695;
+}
+.pdSteps.pdMentor svg:last-child {
+  flex: none;
+}
+.pdSteps.pdMentor button:focus-visible,
+.studyBar button:focus-visible {
+  outline: 3px solid #248d84;
+  outline-offset: 2px;
+}
+.pd {
+  container-type: inline-size;
+  container-name: project;
+}
+@container project (max-width:1100px) {
+  .pdSteps.pdMentor {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pdSteps.pdMentor button {
+    padding: 12px;
+    min-height: 80px;
+  }
+}
+@container project (max-width:600px) {
+  .pdSteps.pdMentor {
+    gap: 9px;
+  }
+  .pdSteps.pdMentor button {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: flex-start;
+    gap: 6px;
+    padding: 12px;
+    min-height: 110px;
+  }
+  .pdSteps.pdMentor svg:first-child {
+    width: 31px;
+    height: 31px;
+    padding: 5px;
+  }
+  .pdSteps.pdMentor svg:last-child,
+  .studyNote {
+    display: none;
+  }
+  .pdSteps.pdMentor b {
+    font-size: 15px;
+  }
+  .pdSteps.pdMentor small {
+    font-size: 12px;
+  }
+  .studyHeader {
+    margin: 12px 0;
+  }
+  .studyBar {
+    gap: 5px;
+  }
+  .studyBar label {
+    gap: 4px;
+  }
+  .studyBar button {
+    font-size: 13px;
+  }
+  .pdTools {
+    gap: 5px;
+  }
+}
+
+@media (max-width:540px) {
+ .studyRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(104px,auto);row-gap:4px}
+ .studyRow select{max-width:145px}
+}

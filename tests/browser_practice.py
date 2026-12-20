@@ -1,15 +1,24 @@
 """UI smoke test of the personal workbench. The only provider is an in-process fixture."""
 
-import sys, os, socket, time, tempfile, subprocess
+import os
+import socket
+import subprocess
+import sys
+import tempfile
+import time
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(root))
 if __name__ == "__main__" and "--serve" in sys.argv:
     import uvicorn
+    from browser_locator import add_fixture_positions
+    from studio_fixtures import fake, topology
+
     from app import providers
     from app.practice import app_for
-    from studio_fixtures import fake, topology
+
+    add_fixture_positions()
 
     providers.complete = fake
     providers.public_host = lambda _: (_ for _ in ()).throw(
@@ -30,8 +39,11 @@ if __name__ == "__main__" and "--serve" in sys.argv:
 
 def add_interrupted_run(temp_history):
     """Create an isolated 2.0 checkpoint from the sample exercise, never a real profile."""
-    import sqlite3, json, secrets
+    import json
+    import secrets
+    import sqlite3
     from contextlib import closing
+
     from app.questioning import LEGACY_ERROR
 
     with closing(sqlite3.connect(temp_history / "practice.sqlite3")) as db, db:
@@ -51,7 +63,7 @@ def add_interrupted_run(temp_history):
             limit=5,
             level="引导练习",
             calls=[
-                dict(step=v, model="mock", tokens=10)
+                {"step": v, "model": "mock", "tokens": 10}
                 for v in ["generate", "diagnose", "ask", "ask"]
             ],
         )
@@ -60,7 +72,7 @@ def add_interrupted_run(temp_history):
             title="旧版中断练习",
             brief="为虚构阅览室规划终端接入。",
             facts=[
-                dict(location="阅览区", detail="新增三台公共查询终端，提供图书检索。")
+                {"location": "阅览区", "detail": "新增三台公共查询终端，提供图书检索。"}
             ],
         )
         s["diagnosis"]["topics"][0] = "业务需求、终端数量与 VLAN 地址规划"
@@ -81,7 +93,8 @@ def add_interrupted_run(temp_history):
 
 def run():
     import httpx
-    from playwright.sync_api import sync_playwright, expect
+    from browser_locator import check_locator, check_packet
+    from playwright.sync_api import expect, sync_playwright
 
     qa = Path(tempfile.mkdtemp(prefix="student-smoke-"))
     print(qa, flush=True)
@@ -133,8 +146,9 @@ def run():
                 p.wait_for_timeout(145)
                 p.screenshot(path=qa / (x + ".png"))
                 assert p.evaluate("document.body.scrollWidth<=window.innerWidth"), x
-                assert p.locator("footer.projectCredit").inner_text() == (
-                    (root / "LICENSE").read_text(encoding="utf8").splitlines()[2]
+                assert (
+                    p.locator("footer.projectCredit").inner_text()
+                    == ((root / "LICENSE").read_text(encoding="utf8").splitlines()[2])
                 )
                 assert p.locator("#appViewport").evaluate(
                     """el => {
@@ -158,11 +172,39 @@ def run():
                 )
 
             try:
+                from browser_review import check_review
+
                 p.goto(url)
+                check_review(p, qa)
                 see("AI 出项目")
+                expect(p.locator(".difficultyChoices .on")).to_have_text("入门")
                 snap("学生首页")
+                # Earlier material types must not follow the student into a new project.
+                p.get_by_label("自拟题目").fill("原项目的题目")
+                click("方案答辩")
+                p.locator(".inputNotes").fill("只应在原项目出现的设计报告")
+                click("拓扑图答辩")
+                click("新建项目")
+                p.get_by_label("项目名称", exact=True).fill("新项目")
+                click("保存项目")
+                expect(p.locator(".pdDialog")).to_have_count(0)
+                expect(p.get_by_label("自拟题目")).to_have_value("")
+                click("方案答辩")
+                expect(p.locator(".inputNotes")).to_have_value("")
+                click("AI 出项目")
+                click("提高")
+                click("方案答辩")
+                expect(p.locator(".difficultyChoices .on")).to_have_text("提高")
+                click("AI 出项目")
+                click("基础应用")
+                snap("选择难度")
+                click("入门")
                 p.set_viewport_size({"width": 1366, "height": 768})
                 snap("笔记本首页")
+                click("开始模拟答辩")
+                snap("笔记本练习")
+                box = p.locator(".actionArea .primary").bounding_box()
+                assert 0 < box["y"] < 685, box
                 mobile(True)
                 snap("手机首页")
                 mobile(False)
@@ -192,21 +234,64 @@ def run():
                 p.locator(".imgLayer>button").click()
                 snap("粘贴拓扑")
                 click("点评拓扑并开始答辩")
-                see("从 PC1 访问 R1 时，SW1 负责什么？")
+                see("SW1 直接连接 PC1 和 PC2，更像哪一层的设备？")
+                expect(p.locator(".edgeList")).to_contain_text("SW1 — PC1")
+                check_locator(p)
+                snap("拓扑定位")
+                mobile(True)
+                snap("手机拓扑定位")
+                mobile(False)
                 snap("拓扑点评")
-                click("识别有误？补充或更正材料")
+                click("查看材料")
+                p.locator(".networkMap summary").click()
+                expect(p.locator(".networkMap")).to_contain_text("PC1 → SW1 → R1")
+                expect(p.locator(".netPair")).to_have_count(3)
+                snap("核对网络结构")
+                p.get_by_role("button", name="关闭", exact=True).click()
+                p.get_by_label("我的回答").fill("保留我的草稿")
+                click("换个简单问法")
+                see("查看原题")
+                expect(p.locator(".edgeFocus")).to_have_count(1)
+                expect(p.locator(".edgeFocus[open]")).to_have_count(0)
+                expect(p.get_by_label("我的回答")).to_have_value("保留我的草稿")
+                expect(p.locator(".question")).to_have_count(1)
+                snap("入门简化")
+
+                click("更正材料")
+                click("补充或更正材料")
                 p.get_by_label("更正说明").fill("PC1 位于模拟机房，网关是 R1。")
                 click("更正后重新提问")
-                see("已根据你的 1 条补充重新点评。")
+                see("材料已更新 1 次")
+                expect(p.locator(".edgeFocus")).to_have_count(0)
                 click("给我提示")
-                see("先沿图中一条路径依次说出经过的设备。")
-                answer("网关")
-                see("你提到了网关，怎样判断地址需求是否包含它？")
+                expect(p.locator('.compose .method[role="status"]')).to_contain_text(
+                    "想想数据要从哪里发到哪里。"
+                )
+                box = p.get_by_label("我的回答")
+                box.fill("网")
+                box.dispatch_event("compositionstart")
+                box.press("Enter")
+                box.dispatch_event("compositionend")
+                expect(p.locator(".question")).to_have_count(1)
+                box.fill("机房")
+                box.press("Shift+Enter")
+                expect(box).to_have_value("机房\n")
+                box.fill("网关")
+                box.press("Enter")
+                see("机房电脑把数据交给网关后，网关要做什么？")
+                expect(p.locator(".question")).to_have_count(1)
+                expect(p.locator(".compose textarea")).to_have_count(1)
+                expect(p.locator(".compose textarea")).to_have_value("")
+                expect(p.locator(".lastFeedback")).to_be_visible()
+                click("作答记录 1")
+                expect(p.locator('[role="dialog"] .myAnswer')).to_have_text("网关")
+                p.get_by_role("button", name="关闭", exact=True).click()
                 snap("连续追问")
                 mobile(True)
                 snap("手机答辩")
-                assert p.locator(".thread").evaluate(
-                    "el=>el.scrollHeight-el.scrollTop-el.clientHeight<4"
+                assert (
+                    p.locator(".question").bounding_box()["y"]
+                    < p.locator(".compose textarea").bounding_box()["y"]
                 )
                 mobile(False)
                 p.get_by_label("我的回答").fill("在 192.0.2.0/27 内核对 28 个接口")
@@ -218,16 +303,20 @@ def run():
                 click("提前复盘")
                 see("五项自查")
                 snap("复盘")
+                p.get_by_role("button", name="回放第 1 轮", exact=True).click()
+                expect(p.locator("#question-1")).to_be_focused()
+                p.locator("#question-1 .reviewTop").click()
+                expect(p.locator("#reviewStart")).to_be_focused()
                 p.pdf(path=qa / "复盘.pdf", format="A4", print_background=True)
                 click("再练一次")
                 click("方案答辩")
-                p.locator("input[type=file]").set_input_files(
+                p.get_by_label("上传方案", exact=True).set_input_files(
                     str(root / "demo/机房方案.md")
                 )
                 see("移除")
                 snap("文档预览")
                 click("开始 AI 答辩")
-                see("方案点评")
+                see("查看材料")
                 snap("方案答辩")
                 click("项目指南")
                 see("可以按这三步准备")
@@ -236,13 +325,14 @@ def run():
                 click("教室模拟")
                 click("3 轮")
                 click("生成项目并开始答辩")
-                see("项目委托")
+                expect(p.locator(".question")).to_be_visible()
                 snap("AI出题")
                 assert not p.get_by_text("给我提示", exact=True).count()
+                assert not p.get_by_text("换个简单问法", exact=True).count()
                 answer("先核对地址和端口数量，再用业务终端逐一验证。")
-                see("2 / 3 轮")
+                see("第 2 / 3 轮")
                 answer("检查回程和链路，再对一项服务做使用对照。")
-                see("3 / 3 轮")
+                see("第 3 / 3 轮")
                 p.get_by_label("我的回答").fill("用新终端验证后保留证据。")
                 click("提交并复盘")
                 see("五项自查")
@@ -255,7 +345,7 @@ def run():
                 click("清除密钥")
                 click("模拟答辩")
                 click("免密钥体验示例流程")
-                see("项目委托")
+                expect(p.locator(".question")).to_be_visible()
                 uid = add_interrupted_run(qa / "history")
                 requests = []
                 p.on(
@@ -266,13 +356,11 @@ def run():
                 )
                 click("练习记录")
                 click("旧版中断练习")
-                see("已按项目提纲整理本题，未重复请求模型")
-                see(
-                    "以“阅览区”为例，如何根据业务需求和终端数量划分 VLAN 并规划地址段？"
-                )
+                expect(p.locator(".question")).to_be_visible()
+                expect(p.locator(".question")).to_contain_text("检索")
                 snap("恢复首题")
                 p.reload()
-                see("已按项目提纲整理本题，未重复请求模型")
+                expect(p.locator(".question")).to_be_visible()
                 expect(p.locator(".question")).to_have_count(1)
                 assert len(requests) == 1 and requests[0].endswith(
                     uid + "/continue?recover_only=true"
@@ -286,7 +374,82 @@ def run():
                     "按检索业务和并发量估算地址。"
                 )
                 click("提交回答")
-                see("2 / 5 轮")
+                see("第 2 / 5 轮")
+                click("模拟答辩")
+                click("方案答辩")
+                p.locator(".inputNotes").fill(
+                    "门诊电脑与网络打印机在同一局域网，通过交换机直接打印。"
+                )
+                p.set_viewport_size({"width": 1366, "height": 768})
+                click("开始 AI 答辩")
+                see("门诊电脑共用一台网络打印机，交换机在这里起什么作用？")
+                snap("门诊第一轮")
+                box = p.get_by_label("我的回答", exact=True)
+                box.fill("把电脑和打印机连在一起。")
+                box.press("Enter")
+                see("门诊电脑发出打印数据后，交换机对这份数据做什么？")
+                expect(p.locator(".compose textarea")).to_have_count(1)
+                expect(box).to_have_value("")
+                assert not p.locator(".courseRef").count()
+                snap("门诊追问")
+                box.fill("交换机将电脑发来的数据转发给打印机。")
+                box.press("Enter")
+                see("想验证门诊电脑真的能打印，你会做什么测试？")
+                expect(p.locator(".question")).to_have_count(1)
+                expect(p.locator(".compose textarea")).to_have_count(1)
+                expect(box).to_have_value("")
+                assert p.locator(".compose .primary").bounding_box()["y"] < 670
+                snap("门诊第三轮")
+                mobile(True)
+                snap("门诊移动端")
+                mobile(False)
+                click("模拟答辩")
+                click("基础应用")
+                click("方案答辩")
+                click("3 轮")
+                p.locator(".inputNotes").fill(
+                    "门诊电脑与网络打印机在同一局域网，通过交换机直接打印。"
+                )
+                click("免密钥体验示例流程")
+                see("第 1 / 3 轮")
+                expect(p.locator(".question")).to_contain_text("好处")
+                snap("基础应用题")
+                box.fill("我的草稿")
+                opt = p.get_by_label("后续难度", exact=True)
+                opt.select_option("提高")
+                expect(opt).to_have_value("提高")
+                expect(box).to_have_value("我的草稿")
+                expect(p.locator(".question")).to_contain_text("好处")
+                expect(box).to_be_enabled()
+                box.press("Enter")
+                see("第 2 / 3 轮")
+                expect(p.locator(".question")).to_contain_text("如果")
+                snap("提高题")
+                opt.select_option("入门")
+                expect(opt).to_have_value("入门")
+                box.fill("无法打印测试页。")
+                box.press("Enter")
+                see("第 3 / 3 轮")
+                expect(opt).to_have_count(0)
+                expect(p.locator(".roundTitle")).to_contain_text("入门")
+                click("模拟答辩")
+                click("拓扑图答辩")
+                check_packet(p)
+                snap("工程答辩")
+                p.set_viewport_size({"width": 320, "height": 640})
+                tabs = p.get_by_role("group", name="拓扑工作区视图")
+                tabs.get_by_role("button", name="拓扑", exact=True).click()
+                expect(p.locator(".twMap")).to_be_in_viewport()
+                tabs.get_by_role("button", name="答辩", exact=True).click()
+                expect(p.get_by_label("我的回答")).to_have_value(
+                    "保留输入，再核对交换机"
+                )
+                submit = p.get_by_role("button", name="提交回答", exact=True)
+                expect(submit).to_be_enabled()
+                click("去回答")
+                expect(p.get_by_label("我的回答")).to_be_focused()
+                expect(submit).to_be_in_viewport(ratio=0.97)
+                snap("窄屏答题")
                 assert not errors, errors
                 print("console", errors)
             except Exception:

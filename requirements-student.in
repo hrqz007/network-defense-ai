@@ -9,3 +9,4 @@ pypdfium2>=5.15.2,<6
 openpyxl
 Pillow
 defusedxml
+cryptography>=45
