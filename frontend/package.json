@@ -1,7 +1,7 @@
 {
   "name": "network-defense-ai",
   "version": "7.0.0",
-  "license": "MIT",
+  "license": "SEE LICENSE IN ../LICENSE",
   "private": true,
   "type": "module",
   "scripts": {

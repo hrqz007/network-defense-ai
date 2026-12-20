@@ -7,6 +7,13 @@
 !migrations/versions/
 !migrations/versions/*.py
 !requirements.txt
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!frontend/licenses/
+!frontend/licenses/OpenPacketLab/
+!frontend/licenses/OpenPacketLab/LICENSE
+!frontend/licenses/OpenPacketLab/NOTICE
+!frontend/licenses/OpenPacketLab/PROBES-LICENSE
 !frontend/
 !frontend/index.html
 !frontend/package*.json

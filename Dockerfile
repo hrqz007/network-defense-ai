@@ -11,6 +11,8 @@ COPY requirements.txt ./
 RUN python -m pip install --no-cache-dir -r requirements.txt
 COPY app ./app
 COPY alembic.ini ./
+COPY LICENSE THIRD_PARTY_NOTICES.md ./
+COPY frontend/licenses/OpenPacketLab/ ./frontend/licenses/OpenPacketLab/
 COPY migrations ./migrations
 COPY --from=ui /ui/dist ./frontend/dist
 RUN mkdir -p /srv/storage && chown nda /srv/storage

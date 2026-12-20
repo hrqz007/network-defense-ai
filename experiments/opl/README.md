@@ -37,6 +37,6 @@ python -m unittest test_compare
 node worker.cjs capabilities
 ```
 
-构建只读取固定提交的引擎与导入器。上游保留 Apache-2.0 许可证与 NOTICE，运行时保留 Node.js 原许可证。自研文件采用随附 MIT 协议。未分发 Cisco 软件或学生作品。
+构建只读取固定提交的引擎与导入器。上游保留 Apache-2.0 许可证与 NOTICE，运行时保留 Node.js 原许可证。本项目自研文件采用 [MITNC-1.0](../../LICENSE)。未分发 Cisco 软件或学生作品。
 
 Copyright (c) 2026 包头师范学院-人工智能科研虚拟教研室、计算机网络课程教学团队

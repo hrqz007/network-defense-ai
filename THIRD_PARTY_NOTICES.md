@@ -1,6 +1,6 @@
 # 第三方软件声明
 
-网络问辩的原创代码和随附原创资料按 MIT 许可证提供。第三方组件保留各自的版权、许可和声明。使用云端服务还需遵守相应服务商的条款。
+网络问辩的原创代码和随附原创资料按 MITNC-1.0 许可证提供。第三方组件保留各自的版权、许可和声明。使用云端服务还需遵守相应服务商的条款。
 
 ## Windows 学生便携版
 
@@ -142,5 +142,5 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## OpenPacketLab teaching engine
 
-The bundled offline simulation library in frontend/src/opl.js is a modified build of OpenPacketLab (Apache-2.0), based on Lin8x/OpenPacketLab 38aff47724178091911491c5fc2221f8007c941c. Copyright 2026 The OpenPacketLab contributors. Teaching simulation changes by 包头师范学院-人工智能科研虚拟教研室、计算机网络课程教学团队 (2026). Service probes are MIT licensed. The library retains its separate licenses. See frontend/licenses/OpenPacketLab for LICENSE, NOTICE and PROBES-LICENSE (资料/第三方许可/OpenPacketLab in the student distribution). This independent model is not endorsed by Cisco. No Cisco software is included.
+The bundled offline simulation library in frontend/src/opl.js is a modified build of OpenPacketLab (Apache-2.0), based on Lin8x/OpenPacketLab 38aff47724178091911491c5fc2221f8007c941c. Copyright 2026 The OpenPacketLab contributors. Teaching simulation changes by 包头师范学院-人工智能科研虚拟教研室、计算机网络课程教学团队 (2026). The teaching team’s own service probes are licensed under MITNC-1.0. The library retains its separate licenses. See frontend/licenses/OpenPacketLab for LICENSE, NOTICE and PROBES-LICENSE (资料/第三方许可/OpenPacketLab in the student distribution). This independent model is not endorsed by Cisco. No Cisco software is included.
 

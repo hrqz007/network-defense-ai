@@ -1,7 +1,8 @@
 /*
  * NetworkDefenseAI optional Packet Tracer Script Module, ES3/Qt Script.
  * Copyright (c) 2026 包头师范学院-人工智能科研虚拟教研室、计算机网络课程教学团队
- * MIT. No network, file, clipboard, credential, or configuration operations.
+ * SPDX-License-Identifier: LicenseRef-MITNC-1.0
+ * See the repository LICENSE. No network, file, clipboard, credential, or configuration operations.
  * Explicit calls only. See README.md for the optional nda-pt-1 transfer format.
  */
 var ndaSession = null;
